@@ -14,6 +14,9 @@ import {
 } from 'lucide-react'
 import { formatDate } from '@/lib/utils'
 
+// Reads live data, so render on each request instead of once at build time.
+export const dynamic = 'force-dynamic'
+
 async function getAssignments() {
   const allAssignments = await db.select().from(assignments).orderBy(desc(assignments.createdAt))
 

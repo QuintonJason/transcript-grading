@@ -335,31 +335,31 @@ export function interpretScore(score: number): {
     return {
       label: 'Excellent',
       description: 'Strong collaboration process across the rubric',
-      color: 'text-green-600',
+      color: 'text-green-800',
     }
   } else if (score >= 75) {
     return {
       label: 'Good',
       description: 'Solid collaboration process overall',
-      color: 'text-blue-600',
+      color: 'text-blue-800',
     }
   } else if (score >= 60) {
     return {
       label: 'Satisfactory',
       description: 'Adequate collaboration process, with clear gaps',
-      color: 'text-yellow-600',
+      color: 'text-yellow-800',
     }
   } else if (score >= 40) {
     return {
       label: 'Needs Improvement',
       description: 'Limited engagement in the collaboration process',
-      color: 'text-orange-600',
+      color: 'text-orange-800',
     }
   } else {
     return {
       label: 'Poor',
       description: 'Little evidence of a collaboration process, possible copy-paste approach',
-      color: 'text-red-600',
+      color: 'text-red-800',
     }
   }
 }

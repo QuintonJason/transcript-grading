@@ -15,6 +15,9 @@ import {
   LogOut
 } from 'lucide-react'
 
+// Reads live data, so render on each request instead of once at build time.
+export const dynamic = 'force-dynamic'
+
 async function getStats() {
   const allAssignments = await db.select().from(assignments).orderBy(desc(assignments.createdAt))
   const allSubmissions = await db.select().from(submissions)
@@ -120,7 +123,7 @@ export default async function Dashboard() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-orange-500">{stats.pendingSubmissions}</div>
+              <div className="text-3xl font-bold text-orange-600">{stats.pendingSubmissions}</div>
             </CardContent>
           </Card>
         </div>

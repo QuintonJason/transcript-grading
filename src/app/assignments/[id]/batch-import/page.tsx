@@ -415,7 +415,7 @@ export default function BatchImportPage() {
                             </Badge>
                           )}
                           {match.status === 'imported' && (
-                            <Badge className="bg-blue-500 text-xs">
+                            <Badge className="bg-blue-600 hover:bg-blue-700 text-xs">
                               <Check className="w-3 h-3 mr-1" />
                               Imported
                             </Badge>
@@ -427,7 +427,7 @@ export default function BatchImportPage() {
                             </Badge>
                           )}
                           {match.status === 'missing_code' && (
-                            <Badge variant="outline" className="text-xs text-orange-600">
+                            <Badge variant="outline" className="text-xs text-orange-700">
                               <AlertTriangle className="w-3 h-3 mr-1" />
                               Missing Code
                             </Badge>
@@ -455,7 +455,7 @@ export default function BatchImportPage() {
                               : `${match.codeFiles.length} files from ${commonFolder(match.codeFiles)}`}
                           </div>
                           {match.errorMessage && (
-                            <div className="text-red-600">{match.errorMessage}</div>
+                            <div className="text-red-700">{match.errorMessage}</div>
                           )}
                         </div>
                       </div>

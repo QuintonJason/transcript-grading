@@ -137,7 +137,7 @@ export default function NewAssignmentPage() {
               <CardTitle>Rubric Weights</CardTitle>
               <CardDescription>
                 Configure how much each dimension contributes to the score.
-                Total: <span className={totalWeight === 100 ? 'text-green-600 font-medium' : 'text-orange-500 font-medium'}>
+                Total: <span className={totalWeight === 100 ? 'text-green-700 font-medium' : 'text-orange-700 font-medium'}>
                   {totalWeight}%
                 </span>
                 {totalWeight !== 100 && ' (should be 100%)'}
