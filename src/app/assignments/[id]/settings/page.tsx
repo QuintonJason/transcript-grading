@@ -175,7 +175,7 @@ export default function AssignmentSettingsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-violet-50/30 to-slate-50">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-accent/30 to-slate-50">
       {/* Header */}
       <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4">
@@ -241,7 +241,7 @@ export default function AssignmentSettingsPage() {
                     <Label>{DIMENSION_LABELS[key].label}</Label>
                     <p className="text-xs text-muted-foreground">{DIMENSION_LABELS[key].description}</p>
                   </div>
-                  <span className="text-sm font-medium text-violet-600 tabular-nums">
+                  <span className="text-sm font-medium text-primary tabular-nums">
                     {rubricConfig[key]}%
                   </span>
                 </div>
@@ -260,7 +260,7 @@ export default function AssignmentSettingsPage() {
         <Card className="border-0 shadow-lg mb-6">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <GraduationCap className="w-4 h-4 text-violet-600" />
+              <GraduationCap className="w-4 h-4 text-primary" />
               Curriculum Scope
             </CardTitle>
             <CardDescription>
@@ -280,7 +280,7 @@ export default function AssignmentSettingsPage() {
                     id={`technique-${technique.id}`}
                     checked={taught}
                     onChange={(e) => handleTechniqueToggle(technique.id, e.target.checked)}
-                    className="h-4 w-4 rounded border-input accent-violet-600"
+                    className="h-4 w-4 rounded border-input accent-primary"
                   />
                   <Label htmlFor={`technique-${technique.id}`} className="flex-1 font-normal cursor-pointer">
                     {technique.label}
@@ -365,7 +365,7 @@ export default function AssignmentSettingsPage() {
           <Button
             onClick={handleSave}
             disabled={saving || !name.trim()}
-            className="bg-gradient-to-r from-violet-500 to-violet-600 hover:from-violet-600 hover:to-violet-700"
+            className="bg-primary text-primary-foreground hover:bg-primary/90"
           >
             <Save className="w-4 h-4 mr-2" />
             {saving ? 'Saving...' : 'Save Changes'}

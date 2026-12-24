@@ -213,7 +213,7 @@ export default function BatchImportPage() {
   const importedCount = matches.filter(m => m.status === 'imported').length
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-violet-50/30 to-slate-50">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-accent/30 to-slate-50">
       {/* Header */}
       <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4">
@@ -297,7 +297,7 @@ export default function BatchImportPage() {
                 <div
                   onDrop={handleFileDrop}
                   onDragOver={(e) => e.preventDefault()}
-                  className="border-2 border-dashed rounded-lg p-8 text-center hover:border-violet-400 hover:bg-violet-50/50 transition-colors cursor-pointer"
+                  className="border-2 border-dashed rounded-lg p-8 text-center hover:border-primary hover:bg-accent/50 transition-colors cursor-pointer"
                 >
                   <input
                     type="file"
@@ -486,7 +486,7 @@ export default function BatchImportPage() {
                   <Button
                     onClick={handleImportAll}
                     disabled={readyCount === 0 || importing}
-                    className="flex-1 bg-gradient-to-r from-violet-500 to-violet-600"
+                    className="flex-1 bg-primary text-primary-foreground"
                   >
                     {importing ? (
                       <>

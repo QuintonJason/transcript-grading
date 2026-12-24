@@ -251,7 +251,7 @@ export default function SubmissionReviewPage() {
   const isCodeOnly = submission.submissionMode === 'code_only'
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-violet-50/30 to-slate-50">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-accent/30 to-slate-50">
       {/* Header */}
       <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4">
@@ -508,7 +508,7 @@ export default function SubmissionReviewPage() {
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <PenLine className="w-4 h-4 text-violet-600" />
+                    <PenLine className="w-4 h-4 text-primary" />
                     <CardTitle className="text-base">Student Reflection</CardTitle>
                   </div>
                   {submission.selfReflection ? (

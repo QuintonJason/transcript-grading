@@ -99,7 +99,7 @@ export function FlaggedMessages({ submissionId, chats, overrides, onUpdated, onQ
                 <button
                   type="button"
                   onClick={() => onQuoteClick(message.anchor)}
-                  className="text-left text-xs italic text-muted-foreground hover:text-violet-700 hover:underline break-words focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded-sm"
+                  className="text-left text-xs italic text-muted-foreground hover:text-primary hover:underline break-words focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
                   title="Show in chat"
                 >
                   &ldquo;{text}&rdquo;

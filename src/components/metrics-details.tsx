@@ -69,7 +69,7 @@ export function MetricsDetails({ metrics, className }: MetricsDetailsProps) {
   return (
     <div className={className ?? 'grid sm:grid-cols-2 gap-2'}>
       <MetricItem
-        icon={<MessageSquare className="w-4 h-4 text-violet-600" />}
+        icon={<MessageSquare className="w-4 h-4 text-primary" />}
         label="Total Messages"
         value={metrics.totalMessages}
         description={`${metrics.userMessages} student / ${metrics.assistantMessages} AI`}

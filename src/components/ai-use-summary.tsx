@@ -67,7 +67,7 @@ export function AiUseSummary({ chats, finalCode, onQuoteClick, gradeRecords, cla
       <CardHeader className="flex flex-row items-start justify-between gap-4 space-y-0">
         <div>
           <CardTitle className="text-base flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-violet-600" />
+            <Sparkles className="w-4 h-4 text-primary" />
             How they used AI
           </CardTitle>
           <CardDescription>
@@ -175,7 +175,7 @@ function Section({
                           <button
                             type="button"
                             onClick={() => onQuoteClick(example.anchor)}
-                            className="text-left italic hover:text-violet-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded-sm"
+                            className="text-left italic hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
                             title="Show in chat"
                           >
                             &ldquo;{example.text}&rdquo;

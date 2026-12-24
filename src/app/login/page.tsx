@@ -78,21 +78,21 @@ export default function LoginPage() {
 
   if (isSetup === null) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-violet-50 to-slate-100">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-accent to-slate-100">
         <div className="animate-pulse text-muted-foreground">Loading...</div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-violet-50 to-slate-100 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-accent to-slate-100 p-4">
       <div className="w-full max-w-md">
         {/* Logo */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-500 to-violet-600 text-white shadow-lg shadow-violet-500/25 mb-4">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-primary/80 text-primary-foreground shadow-lg shadow-primary/25 mb-4">
             <FileText className="w-8 h-8" />
           </div>
-          <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-violet-600 to-violet-800 bg-clip-text text-transparent">
+          <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-primary to-primary/80 bg-clip-text text-transparent">
             Transcript
           </h1>
           <p className="text-muted-foreground mt-1">
@@ -102,11 +102,11 @@ export default function LoginPage() {
 
         <Card className="border-0 shadow-xl shadow-slate-200/50">
           <CardHeader className="text-center pb-4">
-            <div className="mx-auto w-12 h-12 rounded-full bg-violet-100 flex items-center justify-center mb-2">
+            <div className="mx-auto w-12 h-12 rounded-full bg-accent flex items-center justify-center mb-2">
               {isSetup ? (
-                <Lock className="w-5 h-5 text-violet-600" />
+                <Lock className="w-5 h-5 text-accent-foreground" />
               ) : (
-                <KeyRound className="w-5 h-5 text-violet-600" />
+                <KeyRound className="w-5 h-5 text-accent-foreground" />
               )}
             </div>
             <CardTitle className="text-xl">
@@ -155,7 +155,7 @@ export default function LoginPage() {
 
               <Button
                 type="submit"
-                className="w-full bg-gradient-to-r from-violet-500 to-violet-600 hover:from-violet-600 hover:to-violet-700"
+                className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
                 disabled={loading}
               >
                 {loading ? 'Please wait...' : isSetup ? 'Sign In' : 'Create Password'}

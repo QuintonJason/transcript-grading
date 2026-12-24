@@ -88,7 +88,7 @@ export function CodeUpload({ onBundle }: CodeUploadProps) {
         }}
         onDragLeave={() => setDragging(false)}
         className={`border-2 border-dashed rounded-lg p-6 text-center transition-colors ${
-          dragging ? 'border-violet-400 bg-violet-50/50' : 'border-muted-foreground/25'
+          dragging ? 'border-primary bg-accent/50' : 'border-muted-foreground/25'
         }`}
       >
         <Upload className="w-8 h-8 mx-auto mb-2 text-muted-foreground" />

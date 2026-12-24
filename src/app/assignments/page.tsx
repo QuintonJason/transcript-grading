@@ -38,7 +38,7 @@ export default async function AssignmentsPage() {
   const assignmentList = await getAssignments()
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-violet-50/30 to-slate-50">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-accent/30 to-slate-50">
       {/* Header */}
       <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4">
@@ -63,7 +63,7 @@ export default async function AssignmentsPage() {
             {assignmentList.length} assignment{assignmentList.length !== 1 ? 's' : ''}
           </p>
           <Link href="/assignments/new">
-            <Button className="bg-gradient-to-r from-violet-500 to-violet-600 hover:from-violet-600 hover:to-violet-700">
+            <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
               <Plus className="w-4 h-4 mr-2" />
               New Assignment
             </Button>
@@ -93,7 +93,7 @@ export default async function AssignmentsPage() {
                   <CardContent className="p-6">
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
-                        <h3 className="text-lg font-semibold group-hover:text-violet-600 transition-colors">
+                        <h3 className="text-lg font-semibold group-hover:text-primary transition-colors">
                           {assignment.name}
                         </h3>
                         {assignment.description && (
@@ -126,7 +126,7 @@ export default async function AssignmentsPage() {
                             Avg: {assignment.averageScore}%
                           </span>
                         )}
-                        <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-violet-600 transition-colors mt-2" />
+                        <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors mt-2" />
                       </div>
                     </div>
                   </CardContent>

@@ -75,7 +75,7 @@ export function ManualGradePanel({ currentScore, teacherNotes: initialNotes, onS
         <Button
           onClick={handleSave}
           disabled={saving || notesRequired}
-          className="w-full bg-gradient-to-r from-violet-500 to-violet-600 hover:from-violet-600 hover:to-violet-700"
+          className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
         >
           <Save className="w-4 h-4 mr-2" />
           {saving ? 'Saving...' : currentScore !== null ? 'Update Grade' : 'Save Grade'}
