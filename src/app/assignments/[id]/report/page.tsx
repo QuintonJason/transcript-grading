@@ -166,7 +166,7 @@ export default function ReportPage() {
                 <div className="text-xs text-muted-foreground">Pending</div>
               </div>
               <div className="text-center p-3 bg-slate-50 rounded-lg print:bg-gray-100">
-                <div className="text-2xl font-bold text-violet-600">
+                <div className="text-2xl font-bold text-primary">
                   {data.stats.avgScore !== null ? `${data.stats.avgScore}%` : '—'}
                 </div>
                 <div className="text-xs text-muted-foreground">Average Score</div>
@@ -184,7 +184,7 @@ export default function ReportPage() {
                     return (
                       <div key={i} className="flex-1 flex flex-col items-center">
                         <div
-                          className="w-full bg-violet-500 rounded-t"
+                          className="w-full bg-primary rounded-t"
                           style={{ height: `${height}%`, minHeight: d.count > 0 ? '4px' : '0' }}
                         />
                         <span className="text-xs mt-1">{d.count}</span>

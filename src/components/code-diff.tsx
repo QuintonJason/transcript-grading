@@ -87,10 +87,10 @@ function ModificationSummary({ analysis }: { analysis: ModificationAnalysis }) {
           {Math.round(analysis.studentFirstPercentage)}% the student pasted before the AI repeated it
         </span>
       )}
-      <span className="text-sm text-green-600">
+      <span className="text-sm text-green-700">
         +{analysis.addedLines} added
       </span>
-      <span className="text-sm text-red-600">
+      <span className="text-sm text-red-700">
         -{analysis.removedLines} removed
       </span>
     </div>

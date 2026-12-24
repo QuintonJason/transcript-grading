@@ -121,8 +121,8 @@ export function ScoringPanel({
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Total Score */}
-        <div className="text-center p-4 rounded-lg bg-gradient-to-br from-violet-50 to-violet-100 border border-violet-200">
-          <div className="text-4xl font-bold text-violet-700">{totalScore}%</div>
+        <div className="text-center p-4 rounded-lg bg-gradient-to-br from-accent to-accent/60 border border-primary/20">
+          <div className="text-4xl font-bold text-primary">{totalScore}%</div>
           <div className={`text-sm font-medium ${interpretation.color}`}>
             {interpretation.label}
           </div>
@@ -209,7 +209,7 @@ export function ScoringPanel({
         <Button
           onClick={handleSave}
           disabled={saving || reasonRequired}
-          className="w-full bg-gradient-to-r from-violet-500 to-violet-600 hover:from-violet-600 hover:to-violet-700"
+          className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
         >
           <Save className="w-4 h-4 mr-2" />
           {saving ? 'Saving...' : currentScore !== null ? 'Update Grade' : 'Save Grade'}

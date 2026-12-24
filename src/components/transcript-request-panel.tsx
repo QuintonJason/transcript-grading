@@ -153,7 +153,7 @@ export function TranscriptRequestPanel({
         )}
 
         <label className="block">
-          <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-4 text-center hover:border-violet-400 hover:bg-violet-50/50 transition-colors cursor-pointer">
+          <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-4 text-center hover:border-primary hover:bg-accent/50 transition-colors cursor-pointer">
             <FileJson className="w-5 h-5 mx-auto mb-1 text-muted-foreground" />
             <p className="text-xs font-medium">Upload chat export (JSON)</p>
           </div>
@@ -170,7 +170,7 @@ export function TranscriptRequestPanel({
           <Button
             type="button"
             size="sm"
-            className="w-full bg-gradient-to-r from-violet-500 to-violet-600 hover:from-violet-600 hover:to-violet-700"
+            className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
             onClick={handleSubmitTranscript}
             disabled={uploading}
           >

@@ -170,25 +170,25 @@ export function interpretAiLikelihood(score: number): {
     return {
       label: 'Strong indicators',
       description: 'Multiple signals consistent with AI-generated code. Not sufficient on its own to support an academic-integrity finding — use it to decide whether to have a conversation with the student, not as the basis for one.',
-      color: 'text-red-600',
+      color: 'text-red-800',
     }
   } else if (score >= 45) {
     return {
       label: 'Some indicators',
       description: 'A few signals worth a closer look, but well within what an attentive student could produce on their own.',
-      color: 'text-orange-600',
+      color: 'text-orange-800',
     }
   } else if (score >= 20) {
     return {
       label: 'Few indicators',
       description: 'Mostly consistent with independent work, with a couple of minor signals.',
-      color: 'text-yellow-600',
+      color: 'text-yellow-800',
     }
   } else {
     return {
       label: 'Minimal indicators',
       description: 'Little in the code itself suggests AI generation.',
-      color: 'text-green-600',
+      color: 'text-green-800',
     }
   }
 }

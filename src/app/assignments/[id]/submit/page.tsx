@@ -119,7 +119,7 @@ export default function SubmitPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-violet-50/30 to-slate-50">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-accent/30 to-slate-50">
       {/* Header */}
       <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4">
@@ -174,12 +174,12 @@ export default function SubmitPage() {
                   onClick={() => setSubmissionMode('chat')}
                   className={`text-left p-4 rounded-lg border-2 transition-colors ${
                     submissionMode === 'chat'
-                      ? 'border-violet-500 bg-violet-50'
-                      : 'border-muted hover:border-violet-200'
+                      ? 'border-primary bg-primary/5'
+                      : 'border-muted hover:border-primary/40'
                   }`}
                 >
                   <div className="flex items-center gap-2 font-medium">
-                    <FileJson className="w-4 h-4 text-violet-600" />
+                    <FileJson className="w-4 h-4 text-primary" />
                     Chat transcript
                   </div>
                   <p className="text-xs text-muted-foreground mt-1">
@@ -191,12 +191,12 @@ export default function SubmitPage() {
                   onClick={() => setSubmissionMode('code_only')}
                   className={`text-left p-4 rounded-lg border-2 transition-colors ${
                     submissionMode === 'code_only'
-                      ? 'border-violet-500 bg-violet-50'
-                      : 'border-muted hover:border-violet-200'
+                      ? 'border-primary bg-primary/5'
+                      : 'border-muted hover:border-primary/40'
                   }`}
                 >
                   <div className="flex items-center gap-2 font-medium">
-                    <ShieldAlert className="w-4 h-4 text-violet-600" />
+                    <ShieldAlert className="w-4 h-4 text-primary" />
                     Code only — no transcript
                   </div>
                   <p className="text-xs text-muted-foreground mt-1">
@@ -223,7 +223,7 @@ export default function SubmitPage() {
           <Card className="border-0 shadow-lg mb-6">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <FileJson className="w-5 h-5 text-violet-600" />
+                <FileJson className="w-5 h-5 text-primary" />
                 Chat Export *
               </CardTitle>
               <CardDescription>
@@ -260,7 +260,7 @@ export default function SubmitPage() {
 
               {/* Upload area */}
               <label className="block">
-                <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-8 text-center hover:border-violet-400 hover:bg-violet-50/50 transition-colors cursor-pointer">
+                <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-8 text-center hover:border-primary hover:bg-accent/50 transition-colors cursor-pointer">
                   <Upload className="w-8 h-8 mx-auto mb-2 text-muted-foreground" />
                   <p className="text-sm font-medium">
                     {chatFiles.length > 0 ? 'Add more chat files' : 'Upload chat export'}
@@ -285,7 +285,7 @@ export default function SubmitPage() {
           <Card className="border-0 shadow-lg mb-6">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <FileCode className="w-5 h-5 text-violet-600" />
+                <FileCode className="w-5 h-5 text-primary" />
                 Final Code *
               </CardTitle>
               <CardDescription>
@@ -325,7 +325,7 @@ export default function SubmitPage() {
                 !studentName.trim() ||
                 (submissionMode === 'code_only' ? !codeContent.trim() : chatFiles.length === 0)
               }
-              className="bg-gradient-to-r from-violet-500 to-violet-600 hover:from-violet-600 hover:to-violet-700"
+              className="bg-primary text-primary-foreground hover:bg-primary/90"
             >
               <Upload className="w-4 h-4 mr-2" />
               {loading ? 'Processing...' : 'Submit & Analyze'}

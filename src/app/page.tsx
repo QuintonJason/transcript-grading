@@ -15,6 +15,9 @@ import {
   LogOut
 } from 'lucide-react'
 
+// Reads live data, so render on each request instead of once at build time.
+export const dynamic = 'force-dynamic'
+
 async function getStats() {
   const allAssignments = await db.select().from(assignments).orderBy(desc(assignments.createdAt))
   const allSubmissions = await db.select().from(submissions)
@@ -51,12 +54,12 @@ export default async function Dashboard() {
   const stats = await getStats()
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-violet-50/30 to-slate-50">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-accent/30 to-slate-50">
       {/* Header */}
       <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-violet-600 flex items-center justify-center text-white shadow-lg shadow-violet-500/25">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center text-primary-foreground shadow-lg shadow-primary/25">
               <FileText className="w-5 h-5" />
             </div>
             <div>
@@ -120,7 +123,7 @@ export default async function Dashboard() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-orange-500">{stats.pendingSubmissions}</div>
+              <div className="text-3xl font-bold text-orange-600">{stats.pendingSubmissions}</div>
             </CardContent>
           </Card>
         </div>
@@ -128,7 +131,7 @@ export default async function Dashboard() {
         {/* Quick Actions */}
         <div className="flex gap-4 mb-8">
           <Link href="/assignments/new">
-            <Button className="bg-gradient-to-r from-violet-500 to-violet-600 hover:from-violet-600 hover:to-violet-700 shadow-lg shadow-violet-500/25">
+            <Button className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/25">
               <Plus className="w-4 h-4 mr-2" />
               New Assignment
             </Button>
@@ -169,7 +172,7 @@ export default async function Dashboard() {
                   >
                     <div className="flex items-center justify-between p-4 rounded-lg border bg-slate-50/50 hover:bg-slate-100/80 transition-colors group">
                       <div className="flex-1">
-                        <h3 className="font-medium group-hover:text-violet-600 transition-colors">
+                        <h3 className="font-medium group-hover:text-primary transition-colors">
                           {assignment.name}
                         </h3>
                         {assignment.description && (
@@ -193,7 +196,7 @@ export default async function Dashboard() {
                             )}
                           </div>
                         </div>
-                        <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-violet-600 transition-colors" />
+                        <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
                       </div>
                     </div>
                   </Link>

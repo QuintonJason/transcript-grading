@@ -45,7 +45,7 @@ export function AiLikelihoodPanel({ score, signals, scorerVersion, className }: 
           <div className={`text-sm font-medium ${interpretation.color}`}>
             {interpretation.label}
           </div>
-          <p className="text-xs text-muted-foreground mt-1">{interpretation.description}</p>
+          <p className="text-xs text-foreground/80 mt-1">{interpretation.description}</p>
         </div>
 
         <div className="flex items-start gap-2 text-xs text-muted-foreground bg-muted/40 rounded-lg p-3">

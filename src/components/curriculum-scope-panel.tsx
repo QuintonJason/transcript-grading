@@ -20,7 +20,7 @@ export function CurriculumScopePanel({ flags, configured, className }: Curriculu
       <Card className={className}>
         <CardHeader className="pb-3">
           <CardTitle className="text-base flex items-center gap-2">
-            <GraduationCap className="w-4 h-4 text-violet-600" />
+            <GraduationCap className="w-4 h-4 text-primary" />
             Curriculum Scope
           </CardTitle>
           <CardDescription>
@@ -36,7 +36,7 @@ export function CurriculumScopePanel({ flags, configured, className }: Curriculu
     <Card className={className}>
       <CardHeader className="pb-3">
         <CardTitle className="text-base flex items-center gap-2">
-          <GraduationCap className="w-4 h-4 text-violet-600" />
+          <GraduationCap className="w-4 h-4 text-primary" />
           Curriculum Scope
         </CardTitle>
         <CardDescription>

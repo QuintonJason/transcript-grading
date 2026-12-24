@@ -30,9 +30,9 @@ interface MetricItemProps {
 function MetricItem({ icon, label, value, description, variant = 'default' }: MetricItemProps) {
   const variantColors = {
     default: 'text-slate-600',
-    success: 'text-green-600',
-    warning: 'text-yellow-600',
-    danger: 'text-red-600',
+    success: 'text-green-700',
+    warning: 'text-yellow-700',
+    danger: 'text-red-700',
   }
 
   return (
@@ -69,7 +69,7 @@ export function MetricsDetails({ metrics, className }: MetricsDetailsProps) {
   return (
     <div className={className ?? 'grid sm:grid-cols-2 gap-2'}>
       <MetricItem
-        icon={<MessageSquare className="w-4 h-4 text-violet-600" />}
+        icon={<MessageSquare className="w-4 h-4 text-primary" />}
         label="Total Messages"
         value={metrics.totalMessages}
         description={`${metrics.userMessages} student / ${metrics.assistantMessages} AI`}

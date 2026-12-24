@@ -66,7 +66,7 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
     : null
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-violet-50/30 to-slate-50">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-accent/30 to-slate-50">
       {/* Header */}
       <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4">
@@ -117,8 +117,8 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
           <Card className="border-0 shadow-md">
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-violet-100 flex items-center justify-center">
-                  <Users className="w-5 h-5 text-violet-600" />
+                <div className="w-10 h-10 rounded-lg bg-accent flex items-center justify-center">
+                  <Users className="w-5 h-5 text-accent-foreground" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{assignment.submissions.length}</p>
@@ -193,7 +193,7 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
                     </Button>
                   </Link>
                   <Link href={`/assignments/${assignmentId}/submit`}>
-                    <Button size="sm" className="bg-gradient-to-r from-violet-500 to-violet-600">
+                    <Button size="sm" className="bg-primary text-primary-foreground">
                       <Plus className="w-4 h-4 mr-2" />
                       Add Submission
                     </Button>
@@ -224,7 +224,7 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
                       >
                         <div className="flex items-center justify-between p-4 rounded-lg border bg-slate-50/50 hover:bg-slate-100/80 transition-colors group">
                           <div>
-                            <p className="font-medium group-hover:text-violet-600 transition-colors">
+                            <p className="font-medium group-hover:text-primary transition-colors">
                               {submission.studentName}
                             </p>
                             <p className="text-xs text-muted-foreground">
@@ -260,7 +260,7 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
                             ) : (
                               <Badge variant="outline">Pending</Badge>
                             )}
-                            <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-violet-600" />
+                            <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary" />
                           </div>
                         </div>
                       </Link>
