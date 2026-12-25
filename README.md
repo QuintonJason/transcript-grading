@@ -56,7 +56,7 @@ so a submission imported before a parser fix keeps whatever the old parser produ
 
 ### Prerequisites
 
-- Node.js 20.9+
+- Node.js 20.19+
 - npm or yarn
 
 ### Installation
