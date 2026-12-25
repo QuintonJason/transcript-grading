@@ -6,7 +6,7 @@
  * client cannot mint a session it was not given.
  *
  * Uses Web Crypto rather than node:crypto so a single implementation runs in
- * both the Edge middleware and the Node route handlers.
+ * both the proxy (src/proxy.ts) and the route handlers.
  */
 
 export const SESSION_COOKIE_NAME = 'transcript_session'
