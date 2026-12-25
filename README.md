@@ -56,7 +56,7 @@ so a submission imported before a parser fix keeps whatever the old parser produ
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 20.9+
 - npm or yarn
 
 ### Installation
@@ -109,7 +109,7 @@ a school drive). To restore, stop the app and copy a backup over
 
 ## Tech Stack
 
-- **Next.js 14** (App Router)
+- **Next.js 16** (App Router)
 - **SQLite** via Drizzle ORM
 - **Tailwind CSS** + shadcn/ui
 - **bcrypt** for password hashing
