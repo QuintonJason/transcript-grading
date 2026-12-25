@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "predev": "node scripts/backup-db.js before-schema-update && node scripts/migrate-db.js",
-    "dev": "next dev -p 3200",
+    "dev": "next dev -p 3200 -H localhost",
     "build": "next build",
     "start": "next start",
     "test": "vitest run",
