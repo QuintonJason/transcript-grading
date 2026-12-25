@@ -33,7 +33,7 @@ If sign-in fails with a server error, `.env.local` is missing or its `SESSION_SE
 - **Suggestions never replace grades.** A rescore may change only derived values: the suggested score, metrics and suggested dimension scores. It must not touch the final grade, sliders, notes, reflection or grade records.
 - **`gradeRecords` is append-only.** It keeps the evidence behind each saved grade.
 - **The AI-likelihood score is evidence, not a grade.** Don't word it as proof of cheating.
-- **Scoring changes need a version bump.** If scores move, bump `TRANSCRIPT_SCORER_VERSION` in `src/lib/scorer/pipeline.ts`, run `npm run test:update-scores`, and review the snapshot diff. The AI-likelihood score has its own version, `CODE_SMELL_SCORER_VERSION`, and no test catches a missed bump. On Windows that script needs Git Bash. Never update the snapshot just to make a test pass.
+- **Scoring changes need a version bump.** If scores move, bump `TRANSCRIPT_SCORER_VERSION` in `src/lib/scorer/pipeline.ts`, run `npm run test:update-scores`, and review the snapshot diff. The AI-likelihood score has its own version, `CODE_SMELL_SCORER_VERSION`, and no test catches a missed bump. Never update the snapshot just to make a test pass.
 
 ## Changing the database
 
