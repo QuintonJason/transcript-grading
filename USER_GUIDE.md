@@ -23,7 +23,7 @@ Transcript helps educators assess how effectively students collaborate with AI t
 
 ### First-Time Setup
 
-1. Navigate to `http://localhost:3001` in your browser
+1. Navigate to `http://localhost:3200` in your browser
 2. On first visit, you'll be prompted to create a password
 3. This password protects your local data
 
@@ -456,7 +456,7 @@ Use these to test the submission and review workflow.
 
 Make sure the development server is running:
 ```bash
-cd blue-pants
+cd transcript-grading
 npm run dev
 ```
 
