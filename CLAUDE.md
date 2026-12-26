@@ -18,6 +18,8 @@ npm run build
 
 There is no linter. Before opening a pull request, run the type check, tests and build; all three also run on GitHub. When Claude finishes with code that differs from `main`, a hook (`.claude/hooks/test-on-stop.mjs`) runs the tests and sends Claude back if they fail.
 
+If the change touches styles, markup or Quebert tokens, also run the `design-review` skill once the checks pass, before opening the pull request and without being asked. Fix or report what it finds, and say in the summary that it ran. It's Quinton's personal skill, so if it isn't available (in a cloud session, for example), say it was skipped.
+
 If sign-in fails with a server error, `.env.local` is missing or its `SESSION_SECRET` is shorter than 32 characters. See `.env.example`.
 
 ## Student data and grades
