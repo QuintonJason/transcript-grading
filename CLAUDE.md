@@ -6,7 +6,7 @@ Transcript Grading: a local app Quinton uses to grade how well students worked w
 
 ## Commands
 
-Needs Node 20.19 or newer.
+Needs Node 20 (20.19 or newer), the version GitHub uses; `.tool-versions` has the exact one. The SQLite package is compiled for one Node version, so on another one npm stops with an error. On Windows, run `nvm use 20.20.0` first (the switch affects every terminal).
 
 ```sh
 npm run dev                          # http://localhost:3200 (use localhost, not 127.0.0.1)
@@ -24,7 +24,7 @@ If sign-in fails with a server error, `.env.local` is missing or its `SESSION_SE
 
 `data/transcript.db` holds real grades and student work.
 
-- Never test against it. Tests use their own database. To try something in the running app, set `TRANSCRIPT_DB_FILE=scratch.db` and `TRANSCRIPT_BACKUPS=off`.
+- Never test against it. Tests use their own database. To try something in the running app, set `TRANSCRIPT_DB_FILE=scratch.db` and `TRANSCRIPT_BACKUPS=off`. The Claude preview (`.claude/launch.json`) already sets both; plain `npm run dev` opens the real database.
 - Don't put student names, transcripts or grades in code, tests, commits or pull requests. The repo is public. Use the made-up samples in `docs/`.
 - Never commit `data/` or `.env.local`.
 
