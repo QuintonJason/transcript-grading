@@ -1,0 +1,15 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3200,
+      "env": {
+        "TRANSCRIPT_DB_FILE": "scratch.db",
+        "TRANSCRIPT_BACKUPS": "off"
+      }
+    }
+  ]
+}

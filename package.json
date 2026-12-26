@@ -2,6 +2,13 @@
   "name": "transcript",
   "version": "0.1.0",
   "private": true,
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "20.x",
+      "onFail": "error"
+    }
+  },
   "scripts": {
     "predev": "node scripts/backup-db.js before-schema-update && node scripts/migrate-db.js",
     "dev": "next dev -p 3200 -H localhost",
