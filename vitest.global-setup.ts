@@ -1,4 +1,4 @@
-// Provisions a disposable SQLite database for integration tests by running the checked-in migrations from scratch, the same script `npm run dev` uses (see TRANSCRIPT_DB_FILE in vitest.config.ts), so every test run also proves the migrations build the schema.
+// Provisions a disposable SQLite database for integration tests by running the checked-in migrations from scratch, the same script `npm run dev` uses (see TRANSCRIPT_DB_FILE in vitest.config.mts), so every test run also proves the migrations build the schema.
 import { execFileSync } from 'child_process'
 import { existsSync, mkdirSync, rmSync } from 'fs'
 import path from 'path'
