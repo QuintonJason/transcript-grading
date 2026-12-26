@@ -16,7 +16,7 @@ npx tsc --noEmit                     # type check
 npm run build
 ```
 
-There is no linter. Before opening a pull request, run the type check, tests and build; all three also run on GitHub.
+There is no linter. Before opening a pull request, run the type check, tests and build; all three also run on GitHub. When Claude finishes with code that differs from `main`, a hook (`.claude/hooks/test-on-stop.mjs`) runs the tests and sends Claude back if they fail.
 
 If sign-in fails with a server error, `.env.local` is missing or its `SESSION_SECRET` is shorter than 32 characters. See `.env.example`.
 
