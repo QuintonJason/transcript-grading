@@ -46,11 +46,11 @@ export default async function AssignmentsPage() {
       <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-4">
-            <Link href="/">
-              <Button variant="ghost" size="icon">
+            <Button variant="ghost" size="icon" asChild>
+              <Link href="/" aria-label="Back to dashboard">
                 <ArrowLeft className="w-4 h-4" />
-              </Button>
-            </Link>
+              </Link>
+            </Button>
             <div>
               <h1 className="text-xl font-bold">Assignments</h1>
               <p className="text-sm text-muted-foreground">Manage your assignments and view submissions</p>

@@ -72,11 +72,11 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <Link href="/assignments">
-                <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" asChild>
+                <Link href="/assignments" aria-label="Back to assignments">
                   <ArrowLeft className="w-4 h-4" />
-                </Button>
-              </Link>
+                </Link>
+              </Button>
               <div>
                 <h1 className="text-xl font-bold">{assignment.name}</h1>
                 <p className="text-sm text-muted-foreground">
