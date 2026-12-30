@@ -22,6 +22,7 @@ import { TECHNIQUE_LIBRARY, type CurriculumScopeConfig } from '@/lib/analyzer/cu
 import type { RubricConfig, Assignment } from '@/lib/db/schema'
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -283,7 +284,7 @@ export default function AssignmentSettingsPage() {
                     onChange={(e) => handleTechniqueToggle(technique.id, e.target.checked)}
                     className="h-4 w-4 rounded border-input accent-primary"
                   />
-                  <Label htmlFor={`technique-${technique.id}`} className="flex-1 font-normal cursor-pointer">
+                  <Label htmlFor={`technique-${technique.id}`} className="min-w-0 flex-1 break-words font-normal cursor-pointer">
                     {technique.label}
                   </Label>
                   {!taught && (
@@ -337,7 +338,9 @@ export default function AssignmentSettingsPage() {
                     </DialogDescription>
                   </DialogHeader>
                   <DialogFooter>
-                    <Button variant="outline">Cancel</Button>
+                    <DialogClose asChild>
+                      <Button variant="outline">Cancel</Button>
+                    </DialogClose>
                     <Button
                       variant="destructive"
                       onClick={handleDelete}

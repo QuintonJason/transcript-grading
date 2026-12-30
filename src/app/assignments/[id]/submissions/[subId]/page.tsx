@@ -42,6 +42,7 @@ import type { Submission, Assignment, DimensionScores, RubricConfig, CodeSmellSi
 import type { ParsedChat, CodeBlock } from '@/lib/parser/chatgpt'
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -328,7 +329,9 @@ export default function SubmissionReviewPage() {
                   </DialogDescription>
                 </DialogHeader>
                 <DialogFooter>
-                  <Button variant="outline">Cancel</Button>
+                  <DialogClose asChild>
+                    <Button variant="outline">Cancel</Button>
+                  </DialogClose>
                   <Button variant="destructive" onClick={handleDelete} disabled={deleting}>
                     {deleting ? 'Deleting...' : 'Delete'}
                   </Button>
