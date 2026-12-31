@@ -176,9 +176,9 @@ export default function AssignmentSettingsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-accent/30 to-slate-50">
+    <div className="min-h-screen bg-gradient-to-br from-background via-accent/30 to-background">
       {/* Header */}
-      <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-40">
+      <header className="border-b bg-card/80 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-4">
             <Button variant="ghost" size="icon" asChild>
@@ -228,7 +228,7 @@ export default function AssignmentSettingsPage() {
           <CardHeader>
             <CardTitle>Rubric Weights</CardTitle>
             <CardDescription>
-              Total: <span className={totalWeight === 100 ? 'text-green-700 font-medium' : 'text-orange-700 font-medium'}>
+              Total: <span className={totalWeight === 100 ? 'text-success font-medium' : 'text-caution font-medium'}>
                 {totalWeight}%
               </span>
               {totalWeight !== 100 && ' (should be 100%)'}

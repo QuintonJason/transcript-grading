@@ -36,9 +36,28 @@
 
     --radius: var(--qds-radius-lg);
 
+    /* Status colors: plain for text and icons, -soft for fills, -border for outlines */
+    --destructive-soft: 9 70% 96%;
+    --destructive-border: 9 55% 85%;
+    --success: 142 72% 27%;
+    --success-soft: 141 70% 94%;
+    --success-border: 141 55% 80%;
+    --warning: 35 92% 28%;
+    --warning-soft: 48 96% 93%;
+    --warning-border: 45 85% 74%;
+    --caution: 17 88% 38%;
+    --caution-soft: 32 100% 94%;
+    --caution-border: 30 90% 80%;
+    --info: 221 76% 48%;
+    --info-foreground: 0 0% 100%;
+    --info-soft: 214 95% 97%;
+    --info-border: 213 90% 85%;
+    --code: 144 16% 11%;
+    --code-foreground: 135 33% 97%;
+
     /* Highlight colors */
     --highlight-question: 210 100% 95%;
-    --highlight-error: 25 100% 95%;
+    --highlight-error: var(--caution-soft);
     --highlight-warning: 0 100% 96%;
   }
 
@@ -71,9 +90,28 @@
     --input: var(--qds-hsl-input);
     --ring: var(--qds-hsl-ring);
 
+    /* Status colors: plain for text and icons, -soft for fills, -border for outlines */
+    --destructive-soft: 9 40% 15%;
+    --destructive-border: 9 35% 32%;
+    --success: 142 60% 64%;
+    --success-soft: 142 45% 14%;
+    --success-border: 142 35% 28%;
+    --warning: 43 90% 66%;
+    --warning-soft: 40 50% 13%;
+    --warning-border: 40 45% 29%;
+    --caution: 24 95% 70%;
+    --caution-soft: 20 50% 14%;
+    --caution-border: 20 45% 31%;
+    --info: 214 95% 74%;
+    --info-foreground: 140 60% 5%;
+    --info-soft: 216 50% 16%;
+    --info-border: 216 45% 34%;
+    --code: 142 40% 9%;
+    --code-foreground: 135 33% 97%;
+
     /* Highlight colors - dark mode */
     --highlight-question: 210 60% 20%;
-    --highlight-error: 25 60% 20%;
+    --highlight-error: var(--caution-soft);
     --highlight-warning: 0 60% 18%;
   }
 }
@@ -129,18 +167,18 @@ code {
 
 /* Highlight classes */
 .highlight-question {
-  @apply bg-highlight-question border-l-4 border-blue-500;
+  @apply bg-highlight-question border-l-4 border-info;
 }
 
 .highlight-error {
-  @apply bg-highlight-error border-l-4 border-orange-500;
+  @apply bg-highlight-error border-l-4 border-caution;
 }
 
 .highlight-warning {
-  @apply bg-highlight-warning border-l-4 border-red-400;
+  @apply bg-highlight-warning border-l-4 border-destructive;
 }
 
 /* Off-topic requests: still shown, visibly set apart from what was scored */
 .highlight-muted {
-  @apply opacity-60 border-l-4 border-dashed border-slate-300;
+  @apply opacity-60 border-l-4 border-dashed border-muted-foreground/40;
 }

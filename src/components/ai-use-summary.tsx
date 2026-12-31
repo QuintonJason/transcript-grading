@@ -100,7 +100,7 @@ export function AiUseSummary({ chats, finalCode, onQuoteClick, gradeRecords, cla
           </div>
         )}
         {graded && records.length === 0 && (
-          <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+          <div className="flex items-start gap-2 rounded-lg border border-warning-border bg-warning-soft px-3 py-2 text-xs text-warning">
             <Lock className="w-3.5 h-3.5 mt-px shrink-0" />
             <span>
               Graded before the evidence behind grades was recorded, so this is the current analysis,
@@ -113,14 +113,14 @@ export function AiUseSummary({ chats, finalCode, onQuoteClick, gradeRecords, cla
             heading="Doing well"
             points={feedback.strengths}
             empty="Nothing stood out yet."
-            icon={<CheckCircle className="w-4 h-4 text-green-600 shrink-0 mt-0.5" />}
+            icon={<CheckCircle className="w-4 h-4 text-success shrink-0 mt-0.5" />}
             onQuoteClick={onQuoteClick}
           />
           <Section
             heading="To work on"
             points={feedback.improvements}
             empty="Nothing to flag."
-            icon={<ArrowUpRight className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />}
+            icon={<ArrowUpRight className="w-4 h-4 text-warning shrink-0 mt-0.5" />}
             onQuoteClick={onQuoteClick}
           />
         </div>

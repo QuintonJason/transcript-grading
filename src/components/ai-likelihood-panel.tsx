@@ -40,8 +40,8 @@ export function AiLikelihoodPanel({ score, signals, scorerVersion, className }: 
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="text-center p-4 rounded-lg bg-gradient-to-br from-amber-50 to-orange-100 border border-orange-200">
-          <div className="text-4xl font-bold text-orange-700">{Math.round(score)}</div>
+        <div className="text-center p-4 rounded-lg bg-gradient-to-br from-warning-soft to-caution-soft border border-caution-border">
+          <div className="text-4xl font-bold text-caution">{Math.round(score)}</div>
           <div className={`text-sm font-medium ${interpretation.color}`}>
             {interpretation.label}
           </div>
@@ -49,7 +49,7 @@ export function AiLikelihoodPanel({ score, signals, scorerVersion, className }: 
         </div>
 
         <div className="flex items-start gap-2 text-xs text-muted-foreground bg-muted/40 rounded-lg p-3">
-          <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0 text-amber-600" />
+          <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0 text-warning" />
           <span>
             Heuristic evidence only — not a determination of academic dishonesty, and not
             sufficient on its own to support one. Use it to decide whether to ask the

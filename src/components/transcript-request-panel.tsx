@@ -133,10 +133,10 @@ export function TranscriptRequestPanel({
             {files.map((file, index) => (
               <div
                 key={index}
-                className="flex items-center justify-between p-2 bg-green-50 border border-green-200 rounded-lg text-sm"
+                className="flex items-center justify-between p-2 bg-success-soft border border-success-border rounded-lg text-sm"
               >
                 <div className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-green-600" />
+                  <CheckCircle className="w-4 h-4 text-success" />
                   <span className="font-medium">{file.name}</span>
                 </div>
                 <Button

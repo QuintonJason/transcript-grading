@@ -30,7 +30,7 @@ function CodeBlock({ code, language }: { code: string; language: string }) {
           {language}
         </div>
       )}
-      <pre className="overflow-x-auto p-4 bg-slate-900 text-slate-100 rounded-lg text-sm">
+      <pre className="overflow-x-auto p-4 bg-code text-code-foreground rounded-lg text-sm">
         <code>{code}</code>
       </pre>
     </div>
@@ -88,14 +88,14 @@ function Message({ message, anchor, focused }: { message: HighlightedMessage; an
   return (
     <div id={anchor} className={cn(
       'chat-message p-4 rounded-lg scroll-mt-24 transition-shadow',
-      isUser ? 'bg-primary/5 border border-primary/20' : 'bg-white border border-slate-200',
+      isUser ? 'bg-primary/5 border border-primary/20' : 'bg-card border border-border',
       highlightClass && `${highlightClass}`,
       focused && 'ring-2 ring-ring ring-offset-2'
     )}>
       <div className="flex items-start gap-3">
         <div className={cn(
           'w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0',
-          isUser ? 'bg-primary text-primary-foreground' : 'bg-slate-200 text-slate-600'
+          isUser ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground'
         )}>
           {isUser ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
         </div>

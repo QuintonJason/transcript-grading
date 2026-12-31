@@ -66,7 +66,7 @@ export function ManualGradePanel({ currentScore, teacherNotes: initialNotes, onS
             rows={3}
           />
           {notesRequired && (
-            <p className="flex items-center gap-1 text-xs text-amber-700">
+            <p className="flex items-center gap-1 text-xs text-warning">
               <AlertCircle className="w-3.5 h-3.5" />
               Required before saving — there's no rubric here, so notes are the only record of why.
             </p>

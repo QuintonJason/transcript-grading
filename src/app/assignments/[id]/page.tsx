@@ -66,9 +66,9 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
     : null
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-accent/30 to-slate-50">
+    <div className="min-h-screen bg-gradient-to-br from-background via-accent/30 to-background">
       {/* Header */}
-      <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-40">
+      <header className="border-b bg-card/80 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-4">
@@ -131,8 +131,8 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
           <Card className="border-0 shadow-md">
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center">
-                  <CheckCircle className="w-5 h-5 text-green-600" />
+                <div className="w-10 h-10 rounded-lg bg-success-soft flex items-center justify-center">
+                  <CheckCircle className="w-5 h-5 text-success" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{gradedCount}</p>
@@ -145,8 +145,8 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
           <Card className="border-0 shadow-md">
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-orange-100 flex items-center justify-center">
-                  <Clock className="w-5 h-5 text-orange-600" />
+                <div className="w-10 h-10 rounded-lg bg-caution-soft flex items-center justify-center">
+                  <Clock className="w-5 h-5 text-caution" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{pendingCount}</p>
@@ -159,8 +159,8 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
           <Card className="border-0 shadow-md">
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
-                  <BarChart3 className="w-5 h-5 text-blue-600" />
+                <div className="w-10 h-10 rounded-lg bg-info-soft flex items-center justify-center">
+                  <BarChart3 className="w-5 h-5 text-info" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{avgScore !== null ? `${avgScore}%` : '—'}</p>
@@ -192,7 +192,7 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
                       Batch Import
                     </Link>
                   </Button>
-                  <Button asChild size="sm" className="bg-primary text-primary-foreground">
+                  <Button asChild size="sm">
                     <Link href={`/assignments/${assignmentId}/submit`}>
                       <Plus className="w-4 h-4 mr-2" />
                       Add Submission
@@ -222,7 +222,7 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
                         href={`/assignments/${assignmentId}/submissions/${submission.id}`}
                         className="block"
                       >
-                        <div className="flex items-center gap-3 p-4 rounded-lg border bg-slate-50/50 hover:bg-slate-100/80 transition-colors group">
+                        <div className="flex items-center gap-3 p-4 rounded-lg border bg-muted/50 hover:bg-muted transition-colors group">
                           <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-2 sm:flex-nowrap">
                             <div>
                               <p className="font-medium group-hover:text-primary transition-colors">
@@ -232,7 +232,7 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
                                 {formatDateTime(submission.submittedAt)}
                               </p>
                               {flag && (
-                                <p className="text-xs text-amber-700 flex items-center gap-1 mt-0.5" title={flag.label}>
+                                <p className="text-xs text-warning flex items-center gap-1 mt-0.5" title={flag.label}>
                                   <AlertTriangle className="w-3 h-3" />
                                   {flag.tag}
                                 </p>

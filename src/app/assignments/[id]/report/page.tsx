@@ -106,9 +106,9 @@ export default function ReportPage() {
   )
 
   return (
-    <div className="min-h-screen bg-white print:bg-white">
+    <div className="min-h-screen bg-card print:bg-white">
       {/* Header - Hidden in print */}
-      <header className="border-b bg-white sticky top-0 z-40 print:hidden">
+      <header className="border-b bg-card sticky top-0 z-40 print:hidden">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
@@ -151,21 +151,21 @@ export default function ReportPage() {
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="text-center p-3 bg-slate-50 rounded-lg print:bg-gray-100">
+              <div className="text-center p-3 bg-muted/50 rounded-lg print:bg-muted">
                 <div className="text-2xl font-bold">{data.stats.total}</div>
                 <div className="text-xs text-muted-foreground">Total Submissions</div>
               </div>
-              <div className="text-center p-3 bg-slate-50 rounded-lg print:bg-gray-100">
-                <div className="text-2xl font-bold text-green-600">{data.stats.graded}</div>
+              <div className="text-center p-3 bg-muted/50 rounded-lg print:bg-muted">
+                <div className="text-2xl font-bold text-success">{data.stats.graded}</div>
                 <div className="text-xs text-muted-foreground">Graded</div>
               </div>
-              <div className="text-center p-3 bg-slate-50 rounded-lg print:bg-gray-100">
-                <div className="text-2xl font-bold text-orange-600">
+              <div className="text-center p-3 bg-muted/50 rounded-lg print:bg-muted">
+                <div className="text-2xl font-bold text-caution">
                   {data.stats.total - data.stats.graded}
                 </div>
                 <div className="text-xs text-muted-foreground">Pending</div>
               </div>
-              <div className="text-center p-3 bg-slate-50 rounded-lg print:bg-gray-100">
+              <div className="text-center p-3 bg-muted/50 rounded-lg print:bg-muted">
                 <div className="text-2xl font-bold text-primary">
                   {data.stats.avgScore !== null ? `${data.stats.avgScore}%` : '—'}
                 </div>
@@ -209,7 +209,7 @@ export default function ReportPage() {
           </CardHeader>
           <CardContent>
             {staleSubmissions.length > 0 && (
-              <div className="mb-3 rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900 print:border-gray-300 print:bg-gray-50">
+              <div className="mb-3 rounded border border-warning-border bg-warning-soft p-3 text-sm text-warning print:border-border print:bg-muted">
                 {staleSubmissions.length} of {data.submissions.length} submissions were
                 suggested under different weights than those shown here, or by older
                 scoring rules. Rescore the assignment to bring every suggestion up to date.
@@ -217,7 +217,7 @@ export default function ReportPage() {
             )}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2 text-sm">
               {Object.entries(rubricConfig).map(([key, weight]) => (
-                <div key={key} className="flex justify-between p-2 bg-slate-50 rounded print:bg-gray-100">
+                <div key={key} className="flex justify-between p-2 bg-muted/50 rounded print:bg-muted">
                   <span className="capitalize">{key.replace(/([A-Z])/g, ' $1').trim()}</span>
                   <span className="font-medium">{weight}%</span>
                 </div>
@@ -272,7 +272,7 @@ export default function ReportPage() {
                           </td>
                           <td className="py-2 px-2 text-center">
                             {sub.finalScore !== null ? (
-                              <Badge variant="success" className="print:bg-green-100 print:text-green-800">
+                              <Badge variant="success">
                                 Graded
                               </Badge>
                             ) : (

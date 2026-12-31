@@ -41,9 +41,9 @@ export default async function AssignmentsPage() {
   const assignmentList = await getAssignments()
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-accent/30 to-slate-50">
+    <div className="min-h-screen bg-gradient-to-br from-background via-accent/30 to-background">
       {/* Header */}
-      <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-40">
+      <header className="border-b bg-card/80 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-4">
             <Button variant="ghost" size="icon" asChild>
@@ -65,7 +65,7 @@ export default async function AssignmentsPage() {
           <p className="text-muted-foreground">
             {assignmentList.length} assignment{assignmentList.length !== 1 ? 's' : ''}
           </p>
-          <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90">
+          <Button asChild>
             <Link href="/assignments/new">
               <Plus className="w-4 h-4 mr-2" />
               New Assignment
