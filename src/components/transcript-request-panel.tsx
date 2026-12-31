@@ -3,6 +3,7 @@
 import { useState, useCallback } from 'react'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
+import { FilePicker } from '@/components/ui/file-picker'
 import { Badge } from '@/components/ui/badge'
 import { MessageSquarePlus, Upload, CheckCircle, X, FileJson, Loader2 } from 'lucide-react'
 import { formatDateTime } from '@/lib/utils'
@@ -143,6 +144,7 @@ export function TranscriptRequestPanel({
                   variant="ghost"
                   size="icon"
                   className="h-6 w-6"
+                  aria-label={`Remove ${file.name}`}
                   onClick={() => setFiles(prev => prev.filter((_, i) => i !== index))}
                 >
                   <X className="w-3.5 h-3.5" />
@@ -152,19 +154,17 @@ export function TranscriptRequestPanel({
           </div>
         )}
 
-        <label className="block">
+        <FilePicker
+          accept=".json,application/json"
+          multiple
+          className="block rounded-lg"
+          onChange={handleUpload}
+        >
           <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-4 text-center hover:border-primary hover:bg-accent/50 transition-colors cursor-pointer">
             <FileJson className="w-5 h-5 mx-auto mb-1 text-muted-foreground" />
             <p className="text-xs font-medium">Upload chat export (JSON)</p>
           </div>
-          <input
-            type="file"
-            accept=".json,application/json"
-            multiple
-            className="hidden"
-            onChange={handleUpload}
-          />
-        </label>
+        </FilePicker>
 
         {files.length > 0 && (
           <Button

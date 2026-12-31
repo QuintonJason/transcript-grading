@@ -5,6 +5,7 @@ import { useRouter, useParams } from 'next/navigation'
 import Link from 'next/link'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
+import { FilePicker } from '@/components/ui/file-picker'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
@@ -249,6 +250,7 @@ export default function SubmitPage() {
                         variant="ghost"
                         size="icon"
                         className="h-8 w-8"
+                        aria-label={`Remove ${file.name}`}
                         onClick={() => removeChatFile(index)}
                       >
                         <X className="w-4 h-4" />
@@ -259,7 +261,12 @@ export default function SubmitPage() {
               )}
 
               {/* Upload area */}
-              <label className="block">
+              <FilePicker
+                accept=".json,application/json"
+                multiple
+                className="block rounded-lg"
+                onChange={handleChatUpload}
+              >
                 <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-8 text-center hover:border-primary hover:bg-accent/50 transition-colors cursor-pointer">
                   <Upload className="w-8 h-8 mx-auto mb-2 text-muted-foreground" />
                   <p className="text-sm font-medium">
@@ -269,14 +276,7 @@ export default function SubmitPage() {
                     JSON files from ChatGPT export
                   </p>
                 </div>
-                <input
-                  type="file"
-                  accept=".json,application/json"
-                  multiple
-                  className="hidden"
-                  onChange={handleChatUpload}
-                />
-              </label>
+              </FilePicker>
             </CardContent>
           </Card>
           )}

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
+import { FilePicker } from '@/components/ui/file-picker'
 import { Badge } from '@/components/ui/badge'
 import { Upload, FolderOpen, FileCode, X, Info } from 'lucide-react'
 import { bundleProject, type ProjectFile } from '@/lib/upload/project-bundle'
@@ -97,24 +98,22 @@ export function CodeUpload({ onBundle }: CodeUploadProps) {
           Linked CSS and JS are inlined into the HTML page. Images and node_modules are skipped.
         </p>
         <div className="flex justify-center gap-2 mt-4">
-          <label>
-            <input type="file" multiple className="hidden" onChange={handleInput} />
+          <FilePicker multiple onChange={handleInput}>
             <Button type="button" variant="outline" size="sm" asChild>
               <span className="cursor-pointer">
                 <FileCode className="w-4 h-4 mr-2" />
                 Choose files or zip
               </span>
             </Button>
-          </label>
-          <label>
-            <input type="file" className="hidden" onChange={handleInput} {...folderPickerProps} />
+          </FilePicker>
+          <FilePicker onChange={handleInput} {...folderPickerProps}>
             <Button type="button" variant="outline" size="sm" asChild>
               <span className="cursor-pointer">
                 <FolderOpen className="w-4 h-4 mr-2" />
                 Choose folder
               </span>
             </Button>
-          </label>
+          </FilePicker>
         </div>
       </div>
 

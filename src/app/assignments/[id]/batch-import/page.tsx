@@ -4,6 +4,7 @@ import { useState, useCallback, useEffect } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
+import { FilePicker } from '@/components/ui/file-picker'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Textarea } from '@/components/ui/textarea'
 import { Badge } from '@/components/ui/badge'
@@ -258,8 +259,7 @@ export default function BatchImportPage() {
                   className="font-mono text-sm"
                 />
                 <div className="flex items-center gap-2">
-                  <input
-                    type="file"
+                  <FilePicker
                     accept=".csv"
                     onChange={(e) => {
                       const file = e.target.files?.[0]
@@ -267,17 +267,14 @@ export default function BatchImportPage() {
                         file.text().then(setCsvText)
                       }
                     }}
-                    className="hidden"
-                    id="csv-upload"
-                  />
-                  <label htmlFor="csv-upload">
+                  >
                     <Button variant="outline" size="sm" asChild>
                       <span>
                         <Upload className="w-4 h-4 mr-2" />
                         Upload CSV
                       </span>
                     </Button>
-                  </label>
+                  </FilePicker>
                 </div>
               </CardContent>
             </Card>
@@ -299,21 +296,7 @@ export default function BatchImportPage() {
                   onDragOver={(e) => e.preventDefault()}
                   className="border-2 border-dashed rounded-lg p-8 text-center hover:border-primary hover:bg-accent/50 transition-colors cursor-pointer"
                 >
-                  <input
-                    type="file"
-                    multiple
-                    onChange={handleFileInput}
-                    className="hidden"
-                    id="file-upload"
-                  />
-                  <input
-                    type="file"
-                    onChange={handleFileInput}
-                    className="hidden"
-                    id="folder-upload"
-                    {...folderPickerProps}
-                  />
-                  <label htmlFor="file-upload" className="cursor-pointer">
+                  <FilePicker multiple className="block" onChange={handleFileInput}>
                     <Upload className="w-8 h-8 mx-auto mb-2 text-muted-foreground" />
                     <p className="text-sm text-muted-foreground">
                       Drop files here or click to browse
@@ -321,15 +304,15 @@ export default function BatchImportPage() {
                     <p className="text-xs text-muted-foreground mt-1">
                       Chat .json exports, code files, folders and .zip. Images and node_modules are skipped.
                     </p>
-                  </label>
-                  <label htmlFor="folder-upload" className="inline-block mt-3">
+                  </FilePicker>
+                  <FilePicker className="inline-block mt-3" onChange={handleFileInput} {...folderPickerProps}>
                     <Button variant="outline" size="sm" asChild>
                       <span className="cursor-pointer">
                         <FolderOpen className="w-4 h-4 mr-2" />
                         Choose folder
                       </span>
                     </Button>
-                  </label>
+                  </FilePicker>
                 </div>
 
                 {files.length > 0 && (
