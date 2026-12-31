@@ -159,7 +159,8 @@ export function ChatViewer({ chats, focus, className }: ChatViewerProps) {
   return (
     <div className={cn('space-y-8', className)}>
       {highlightedChats.map((chat, chatIndex) => (
-        <div key={chat.id}>
+        // Not chat.id: some exports have none, and the list never reorders.
+        <div key={chatIndex}>
           {highlightedChats.length > 1 && (
             <div className="flex items-center gap-2 mb-4">
               <MessageSquare className="w-4 h-4 text-muted-foreground" />
@@ -173,7 +174,7 @@ export function ChatViewer({ chats, focus, className }: ChatViewerProps) {
               const anchor = messageAnchor(chatIndex, msgIndex)
               return (
                 <Message
-                  key={`${chat.id}-${msgIndex}`}
+                  key={msgIndex}
                   message={message}
                   anchor={anchor}
                   focused={focused === anchor}

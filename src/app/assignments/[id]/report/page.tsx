@@ -112,11 +112,11 @@ export default function ReportPage() {
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <Link href={`/assignments/${assignmentId}`}>
-                <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" asChild>
+                <Link href={`/assignments/${assignmentId}`} aria-label="Back to assignment">
                   <ArrowLeft className="w-4 h-4" />
-                </Button>
-              </Link>
+                </Link>
+              </Button>
               <div>
                 <h1 className="text-xl font-bold">Assignment Report</h1>
                 <p className="text-sm text-muted-foreground">{data.assignment.name}</p>

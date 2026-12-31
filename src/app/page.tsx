@@ -129,7 +129,7 @@ export default async function Dashboard() {
         </div>
 
         {/* Quick Actions */}
-        <div className="flex gap-4 mb-8">
+        <div className="flex flex-wrap gap-4 mb-8">
           <Link href="/assignments/new">
             <Button className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/25">
               <Plus className="w-4 h-4 mr-2" />

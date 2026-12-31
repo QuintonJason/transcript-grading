@@ -42,6 +42,7 @@ import type { Submission, Assignment, DimensionScores, RubricConfig, CodeSmellSi
 import type { ParsedChat, CodeBlock } from '@/lib/parser/chatgpt'
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -255,15 +256,15 @@ export default function SubmissionReviewPage() {
       {/* Header */}
       <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-4">
-              <Link href={`/assignments/${assignmentId}`}>
-                <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" asChild>
+                <Link href={`/assignments/${assignmentId}`} aria-label="Back to assignment">
                   <ArrowLeft className="w-4 h-4" />
-                </Button>
-              </Link>
+                </Link>
+              </Button>
               <div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <h1 className="text-xl font-bold">{submission.studentName}</h1>
                   {submission.finalScore !== null ? (
                     <Badge variant="success">{submission.finalScore}%</Badge>
@@ -281,7 +282,7 @@ export default function SubmissionReviewPage() {
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               {rescoreNote && (
                 <span className="text-sm text-muted-foreground">{rescoreNote}</span>
               )}
@@ -328,7 +329,9 @@ export default function SubmissionReviewPage() {
                   </DialogDescription>
                 </DialogHeader>
                 <DialogFooter>
-                  <Button variant="outline">Cancel</Button>
+                  <DialogClose asChild>
+                    <Button variant="outline">Cancel</Button>
+                  </DialogClose>
                   <Button variant="destructive" onClick={handleDelete} disabled={deleting}>
                     {deleting ? 'Deleting...' : 'Delete'}
                   </Button>
@@ -359,7 +362,8 @@ export default function SubmissionReviewPage() {
 
         <div className="grid lg:grid-cols-3 gap-6">
           {/* Main Content - Chat & Code */}
-          <div className="lg:col-span-2 space-y-6">
+          {/* min-w-0 lets long code lines scroll inside their box instead of widening the page. */}
+          <div className="lg:col-span-2 min-w-0 space-y-6">
             {!isCodeOnly && submission.parsedChats.length > 0 && (
               <AiUseSummary
                 chats={submission.parsedChats}
@@ -370,7 +374,7 @@ export default function SubmissionReviewPage() {
               />
             )}
             <Tabs value={tab ?? (isCodeOnly ? 'code' : 'chat')} onValueChange={setTab} className="w-full">
-              <TabsList className="w-full justify-start">
+              <TabsList className="h-auto w-full flex-wrap justify-start">
                 {!isCodeOnly && (
                   <TabsTrigger value="chat" className="flex items-center gap-2">
                     <MessageSquare className="w-4 h-4" />

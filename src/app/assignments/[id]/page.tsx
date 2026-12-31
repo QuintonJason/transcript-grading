@@ -70,13 +70,13 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
       {/* Header */}
       <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-4">
-              <Link href="/assignments">
-                <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" asChild>
+                <Link href="/assignments" aria-label="Back to assignments">
                   <ArrowLeft className="w-4 h-4" />
-                </Button>
-              </Link>
+                </Link>
+              </Button>
               <div>
                 <h1 className="text-xl font-bold">{assignment.name}</h1>
                 <p className="text-sm text-muted-foreground">
@@ -175,12 +175,12 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
           {/* Submissions */}
           <div className="lg:col-span-2">
             <Card className="border-0 shadow-lg">
-              <CardHeader className="flex flex-row items-center justify-between">
+              <CardHeader className="gap-3 space-y-0 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <CardTitle>Submissions</CardTitle>
                   <CardDescription>Student submissions for this assignment</CardDescription>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
                   <RescoreAllButton
                     assignmentId={assignmentId}
                     submissionCount={assignment.submissions.length}

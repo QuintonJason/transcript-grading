@@ -22,6 +22,7 @@ import { TECHNIQUE_LIBRARY, type CurriculumScopeConfig } from '@/lib/analyzer/cu
 import type { RubricConfig, Assignment } from '@/lib/db/schema'
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -180,11 +181,11 @@ export default function AssignmentSettingsPage() {
       <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-4">
-            <Link href={`/assignments/${assignmentId}`}>
-              <Button variant="ghost" size="icon">
+            <Button variant="ghost" size="icon" asChild>
+              <Link href={`/assignments/${assignmentId}`} aria-label="Back to assignment">
                 <ArrowLeft className="w-4 h-4" />
-              </Button>
-            </Link>
+              </Link>
+            </Button>
             <div>
               <h1 className="text-xl font-bold">Assignment Settings</h1>
               <p className="text-sm text-muted-foreground">Edit assignment details and rubric</p>
@@ -246,6 +247,7 @@ export default function AssignmentSettingsPage() {
                   </span>
                 </div>
                 <Slider
+                  aria-label={`${DIMENSION_LABELS[key].label} weight`}
                   value={[rubricConfig[key]]}
                   onValueChange={(v) => handleWeightChange(key, v)}
                   max={50}
@@ -282,7 +284,7 @@ export default function AssignmentSettingsPage() {
                     onChange={(e) => handleTechniqueToggle(technique.id, e.target.checked)}
                     className="h-4 w-4 rounded border-input accent-primary"
                   />
-                  <Label htmlFor={`technique-${technique.id}`} className="flex-1 font-normal cursor-pointer">
+                  <Label htmlFor={`technique-${technique.id}`} className="min-w-0 flex-1 break-words font-normal cursor-pointer">
                     {technique.label}
                   </Label>
                   {!taught && (
@@ -336,7 +338,9 @@ export default function AssignmentSettingsPage() {
                     </DialogDescription>
                   </DialogHeader>
                   <DialogFooter>
-                    <Button variant="outline">Cancel</Button>
+                    <DialogClose asChild>
+                      <Button variant="outline">Cancel</Button>
+                    </DialogClose>
                     <Button
                       variant="destructive"
                       onClick={handleDelete}

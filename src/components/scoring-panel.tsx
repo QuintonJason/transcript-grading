@@ -170,6 +170,7 @@ export function ScoringPanel({
                   {rubricConfig[key]}%
                 </span>
                 <Slider
+                  aria-label={DIMENSION_LABELS[key]}
                   value={[dimensionScores[key]]}
                   onValueChange={(v) => handleDimensionChange(key, v)}
                   max={100}
