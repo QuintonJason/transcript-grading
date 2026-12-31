@@ -78,14 +78,14 @@ export default function LoginPage() {
 
   if (isSetup === null) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-accent to-slate-100">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-accent to-background">
         <div className="animate-pulse text-muted-foreground">Loading...</div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-accent to-slate-100 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-accent to-background p-4">
       <div className="w-full max-w-md">
         {/* Logo */}
         <div className="text-center mb-8">
@@ -100,7 +100,7 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <Card className="border-0 shadow-xl shadow-slate-200/50">
+        <Card className="border-0 shadow-xl shadow-border/50">
           <CardHeader className="text-center pb-4">
             <div className="mx-auto w-12 h-12 rounded-full bg-accent flex items-center justify-center mb-2">
               {isSetup ? (

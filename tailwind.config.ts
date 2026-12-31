@@ -2,6 +2,8 @@ import type { Config } from 'tailwindcss'
 
 const config: Config = {
   darkMode: ['class'],
+  // Nothing sets this class yet, so Tailwind would drop the dark values.
+  safelist: ['dark'],
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -41,6 +43,33 @@ const config: Config = {
         destructive: {
           DEFAULT: 'hsl(var(--destructive))',
           foreground: 'hsl(var(--destructive-foreground))',
+          soft: 'hsl(var(--destructive-soft))',
+          border: 'hsl(var(--destructive-border))',
+        },
+        success: {
+          DEFAULT: 'hsl(var(--success))',
+          soft: 'hsl(var(--success-soft))',
+          border: 'hsl(var(--success-border))',
+        },
+        warning: {
+          DEFAULT: 'hsl(var(--warning))',
+          soft: 'hsl(var(--warning-soft))',
+          border: 'hsl(var(--warning-border))',
+        },
+        caution: {
+          DEFAULT: 'hsl(var(--caution))',
+          soft: 'hsl(var(--caution-soft))',
+          border: 'hsl(var(--caution-border))',
+        },
+        info: {
+          DEFAULT: 'hsl(var(--info))',
+          foreground: 'hsl(var(--info-foreground))',
+          soft: 'hsl(var(--info-soft))',
+          border: 'hsl(var(--info-border))',
+        },
+        code: {
+          DEFAULT: 'hsl(var(--code))',
+          foreground: 'hsl(var(--code-foreground))',
         },
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',

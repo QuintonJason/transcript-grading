@@ -61,4 +61,4 @@ Import, batch import and rescoring all score through `pipeline.ts`. Change scori
 
 ## Styles
 
-Use the semantic Tailwind classes (`primary`, `muted`, `destructive`), not raw colors, except for the red, amber and green status colors already in use. They map to the `quebert-design-system` package in `src/app/globals.css`. Dark values exist, but nothing in the app turns dark mode on yet.
+Use the semantic Tailwind classes (`primary`, `muted`, `destructive`), not raw colors. For status, use `success`, `info`, `warning`, `caution` (between warning and destructive) and `destructive`: plain for text and icons, `-soft` for fills, `-border` for outlines. The status colors are defined in `src/app/globals.css`, and the rest there map to the `quebert-design-system` package. Dark values exist, but nothing in the app turns dark mode on yet.

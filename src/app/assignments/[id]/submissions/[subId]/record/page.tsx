@@ -50,7 +50,7 @@ export default function GradeRecordPage() {
   const back = `/assignments/${params.id}/submissions/${params.subId}`
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-card">
       <header className="border-b print:hidden">
         <div className="container mx-auto max-w-3xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
           <Button asChild variant="ghost" size="sm">
@@ -76,7 +76,7 @@ export default function GradeRecordPage() {
         </div>
 
         {!latest ? (
-          <p className="rounded border border-amber-200 bg-amber-50 p-3 text-amber-900">
+          <p className="rounded border border-warning-border bg-warning-soft p-3 text-warning">
             {submission.finalScore === null
               ? 'This submission has not been graded.'
               : `Graded ${submission.finalScore}% before grade records were kept, so what the grade was given on was not recorded. Saving the grade again records it.`}

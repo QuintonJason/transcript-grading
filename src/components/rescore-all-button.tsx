@@ -51,7 +51,7 @@ export function RescoreAllButton({ assignmentId, submissionCount, staleCount = 0
       {note ? (
         <span className="text-sm text-muted-foreground">{note}</span>
       ) : (
-        staleCount > 0 && <span className="text-sm text-amber-700">{staleCount} outdated</span>
+        staleCount > 0 && <span className="text-sm text-warning">{staleCount} outdated</span>
       )}
       <Button
         variant="outline"

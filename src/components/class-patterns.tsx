@@ -28,7 +28,7 @@ export function ClassPatterns({ submissions, className }: { submissions: Submiss
       </CardHeader>
       <CardContent className="space-y-5">
         {patterns.notAnalyzed > 0 && (
-          <div className="rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900 print:border-gray-300 print:bg-gray-50">
+          <div className="rounded border border-warning-border bg-warning-soft p-3 text-sm text-warning print:border-border print:bg-muted">
             {patterns.notAnalyzed} submission{patterns.notAnalyzed === 1 ? ' was' : 's were'} scored before
             this was tracked and {patterns.notAnalyzed === 1 ? "isn't" : "aren't"} included. Rescore the
             assignment to include {patterns.notAnalyzed === 1 ? 'it' : 'them'}.
@@ -81,16 +81,16 @@ function PatternList({
                     {pattern.students.length} of {total}
                   </span>
                 </div>
-                <div className="mt-1 h-1.5 rounded bg-slate-100 print:bg-gray-200">
+                <div className="mt-1 h-1.5 rounded bg-muted print:bg-border">
                   <div
-                    className={showTips ? 'h-1.5 rounded bg-amber-500' : 'h-1.5 rounded bg-green-500'}
+                    className={showTips ? 'h-1.5 rounded bg-warning' : 'h-1.5 rounded bg-success'}
                     style={{ width: `${Math.round(share * 100)}%` }}
                   />
                 </div>
                 <p className="mt-1 text-xs text-muted-foreground">{pattern.students.join(', ')}</p>
                 {showTips && copy.teachingTip && (
                   <p className="mt-1 text-xs flex items-start gap-1">
-                    <Lightbulb className="w-3.5 h-3.5 shrink-0 text-amber-600 mt-px" />
+                    <Lightbulb className="w-3.5 h-3.5 shrink-0 text-warning mt-px" />
                     {copy.teachingTip}
                   </p>
                 )}

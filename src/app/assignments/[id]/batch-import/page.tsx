@@ -214,9 +214,9 @@ export default function BatchImportPage() {
   const importedCount = matches.filter(m => m.status === 'imported').length
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-accent/30 to-slate-50">
+    <div className="min-h-screen bg-gradient-to-br from-background via-accent/30 to-background">
       {/* Header */}
-      <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-40">
+      <header className="border-b bg-card/80 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-4">
             <Button variant="ghost" size="icon" asChild>
@@ -320,13 +320,13 @@ export default function BatchImportPage() {
                     {files.map((file) => (
                       <div
                         key={file.path}
-                        className="flex items-center justify-between p-2 bg-slate-50 rounded text-sm"
+                        className="flex items-center justify-between p-2 bg-muted/50 rounded text-sm"
                       >
                         <div className="flex items-center gap-2 min-w-0">
                           {file.path.endsWith('.json') ? (
-                            <FileJson className="w-4 h-4 shrink-0 text-blue-500" />
+                            <FileJson className="w-4 h-4 shrink-0 text-info" />
                           ) : (
-                            <Code className="w-4 h-4 shrink-0 text-green-500" />
+                            <Code className="w-4 h-4 shrink-0 text-success" />
                           )}
                           <span className="truncate" title={file.path}>{file.path}</span>
                         </div>
@@ -381,12 +381,12 @@ export default function BatchImportPage() {
                         key={idx}
                         className={`p-3 rounded-lg border ${
                           match.status === 'ready'
-                            ? 'bg-green-50 border-green-200'
+                            ? 'bg-success-soft border-success-border'
                             : match.status === 'imported'
-                            ? 'bg-blue-50 border-blue-200'
+                            ? 'bg-info-soft border-info-border'
                             : match.status === 'error'
-                            ? 'bg-red-50 border-red-200'
-                            : 'bg-orange-50 border-orange-200'
+                            ? 'bg-destructive-soft border-destructive-border'
+                            : 'bg-caution-soft border-caution-border'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-2">
@@ -398,7 +398,7 @@ export default function BatchImportPage() {
                             </Badge>
                           )}
                           {match.status === 'imported' && (
-                            <Badge className="bg-blue-600 hover:bg-blue-700 text-xs">
+                            <Badge variant="info" className="text-xs">
                               <Check className="w-3 h-3 mr-1" />
                               Imported
                             </Badge>
@@ -410,7 +410,7 @@ export default function BatchImportPage() {
                             </Badge>
                           )}
                           {match.status === 'missing_code' && (
-                            <Badge variant="outline" className="text-xs text-orange-700">
+                            <Badge variant="caution" className="text-xs">
                               <AlertTriangle className="w-3 h-3 mr-1" />
                               Missing Code
                             </Badge>
@@ -438,7 +438,7 @@ export default function BatchImportPage() {
                               : `${match.codeFiles.length} files from ${commonFolder(match.codeFiles)}`}
                           </div>
                           {match.errorMessage && (
-                            <div className="text-red-700">{match.errorMessage}</div>
+                            <div className="text-destructive">{match.errorMessage}</div>
                           )}
                         </div>
                       </div>
@@ -452,7 +452,7 @@ export default function BatchImportPage() {
             <Card className="border-0 shadow-lg">
               <CardContent className="pt-6">
                 {importResults && (
-                  <div className="mb-4 p-4 rounded-lg bg-slate-50">
+                  <div className="mb-4 p-4 rounded-lg bg-muted/50">
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-medium">Import Complete</span>
                       <div className="space-x-2">

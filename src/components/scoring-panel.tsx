@@ -130,7 +130,7 @@ export function ScoringPanel({
             {interpretation.description}
           </p>
           {weak.length > 0 && (
-            <p className="text-xs font-medium text-amber-700 mt-1">
+            <p className="text-xs font-medium text-warning mt-1">
               {/* Not "held back by": at a 10% weight a weak dimension may cost only a few points. */}
               Low score in:{' '}
               {weak.map(key => `${DIMENSION_LABELS[key]} (${dimensionScores[key]}%)`).join(', ')}
@@ -198,7 +198,7 @@ export function ScoringPanel({
             rows={3}
           />
           {reasonRequired && (
-            <p className="flex items-start gap-1 text-xs text-amber-700">
+            <p className="flex items-start gap-1 text-xs text-warning">
               <AlertCircle className="w-3.5 h-3.5 mt-px shrink-0" />
               Your grade is {Math.abs(gap)} points {gap > 0 ? 'above' : 'below'} the suggestion. Say why
               in your notes; it&apos;s recorded with the grade.

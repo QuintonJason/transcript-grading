@@ -120,9 +120,9 @@ export default function SubmitPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-accent/30 to-slate-50">
+    <div className="min-h-screen bg-gradient-to-br from-background via-accent/30 to-background">
       {/* Header */}
-      <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-40">
+      <header className="border-b bg-card/80 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-4">
             <Button variant="ghost" size="icon" asChild>
@@ -207,7 +207,7 @@ export default function SubmitPage() {
                 </button>
               </div>
               {submissionMode === 'code_only' && (
-                <div className="flex items-start gap-2 text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-3 mt-3">
+                <div className="flex items-start gap-2 text-xs text-warning bg-warning-soft border border-warning-border rounded-lg p-3 mt-3">
                   <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
                   <span>
                     The signals this produces are heuristic evidence, not proof of AI use.
@@ -238,10 +238,10 @@ export default function SubmitPage() {
                   {chatFiles.map((file, index) => (
                     <div
                       key={index}
-                      className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-lg"
+                      className="flex items-center justify-between p-3 bg-success-soft border border-success-border rounded-lg"
                     >
                       <div className="flex items-center gap-2">
-                        <CheckCircle className="w-4 h-4 text-green-600" />
+                        <CheckCircle className="w-4 h-4 text-success" />
                         <span className="text-sm font-medium">{file.name}</span>
                         <Badge variant="outline" className="text-xs">JSON</Badge>
                       </div>

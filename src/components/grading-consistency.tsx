@@ -33,7 +33,7 @@ export function GradingConsistency({ submissions, className }: { submissions: Su
       </CardHeader>
       <CardContent className="space-y-3 text-sm">
         {c.scorerVersions.length > 1 && (
-          <div className="rounded border border-amber-200 bg-amber-50 p-3 text-amber-900 print:border-gray-300 print:bg-gray-50">
+          <div className="rounded border border-warning-border bg-warning-soft p-3 text-warning print:border-border print:bg-muted">
             Grades here were given under {c.scorerVersions.length} versions of the scoring rules (
             {c.scorerVersions.join(', ')}). Recompute the class and save the affected grades again so
             everyone is graded under the same rules.

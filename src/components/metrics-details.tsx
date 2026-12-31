@@ -29,15 +29,15 @@ interface MetricItemProps {
 
 function MetricItem({ icon, label, value, description, variant = 'default' }: MetricItemProps) {
   const variantColors = {
-    default: 'text-slate-600',
-    success: 'text-green-700',
-    warning: 'text-yellow-700',
-    danger: 'text-red-700',
+    default: 'text-muted-foreground',
+    success: 'text-success',
+    warning: 'text-warning',
+    danger: 'text-destructive',
   }
 
   return (
-    <div className="flex items-start gap-3 p-3 rounded-lg bg-slate-50/50">
-      <div className="w-8 h-8 rounded-lg bg-white shadow-sm flex items-center justify-center flex-shrink-0">
+    <div className="flex items-start gap-3 p-3 rounded-lg bg-muted/50">
+      <div className="w-8 h-8 rounded-lg bg-card shadow-sm flex items-center justify-center flex-shrink-0">
         {icon}
       </div>
       <div className="flex-1 min-w-0">
@@ -76,7 +76,7 @@ export function MetricsDetails({ metrics, className }: MetricsDetailsProps) {
       />
 
       <MetricItem
-        icon={<HelpCircle className="w-4 h-4 text-blue-600" />}
+        icon={<HelpCircle className="w-4 h-4 text-info" />}
         label="Questions Asked"
         value={metrics.questionCount}
         description={`${questionRate}% of messages`}
@@ -84,7 +84,7 @@ export function MetricsDetails({ metrics, className }: MetricsDetailsProps) {
       />
 
       <MetricItem
-        icon={<RefreshCw className="w-4 h-4 text-green-600" />}
+        icon={<RefreshCw className="w-4 h-4 text-success" />}
         label="Iterations"
         value={metrics.iterationCount}
         description="Follow-up refinements"
@@ -92,14 +92,14 @@ export function MetricsDetails({ metrics, className }: MetricsDetailsProps) {
       />
 
       <MetricItem
-        icon={<Code className="w-4 h-4 text-orange-600" />}
+        icon={<Code className="w-4 h-4 text-caution" />}
         label="Code Blocks"
         value={metrics.codeBlockCount}
         description={metrics.userCodeBlocks > 0 ? `${metrics.userCodeBlocks} from student` : 'All from AI'}
       />
 
       <MetricItem
-        icon={<Bug className="w-4 h-4 text-amber-600" />}
+        icon={<Bug className="w-4 h-4 text-warning" />}
         label="Error Discussions"
         value={metrics.errorMentions}
         description="Debugging conversations"
@@ -107,7 +107,7 @@ export function MetricsDetails({ metrics, className }: MetricsDetailsProps) {
       />
 
       <MetricItem
-        icon={<FileText className="w-4 h-4 text-slate-600" />}
+        icon={<FileText className="w-4 h-4 text-muted-foreground" />}
         label="Avg Prompt Length"
         value={`${metrics.averagePromptLength} chars`}
         description={metrics.longPromptCount > 0 ? `${metrics.longPromptCount} detailed prompts` : ''}
@@ -116,7 +116,7 @@ export function MetricsDetails({ metrics, className }: MetricsDetailsProps) {
 
       {metrics.shortPromptCount > 0 && (
         <MetricItem
-          icon={<AlertTriangle className="w-4 h-4 text-red-500" />}
+          icon={<AlertTriangle className="w-4 h-4 text-destructive" />}
           label="Short Prompts"
           value={metrics.shortPromptCount}
           description={`${shortPromptRate}% of messages`}
@@ -126,7 +126,7 @@ export function MetricsDetails({ metrics, className }: MetricsDetailsProps) {
 
       {(metrics.delegationCount ?? 0) > 0 && (
         <MetricItem
-          icon={<Hand className="w-4 h-4 text-red-500" />}
+          icon={<Hand className="w-4 h-4 text-destructive" />}
           label="Hand-offs"
           value={metrics.delegationCount ?? 0}
           description="Whole features, pages or files requested from the AI"
@@ -136,7 +136,7 @@ export function MetricsDetails({ metrics, className }: MetricsDetailsProps) {
 
       {(metrics.aiCodeDownloads ?? 0) > 0 && (
         <MetricItem
-          icon={<Download className="w-4 h-4 text-amber-500" />}
+          icon={<Download className="w-4 h-4 text-warning" />}
           label="AI Code Downloads"
           value={metrics.aiCodeDownloads ?? 0}
           description="Code files the AI handed over; not in the transcript, so the code comparison can't see them"

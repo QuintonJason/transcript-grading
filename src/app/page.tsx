@@ -54,9 +54,9 @@ export default async function Dashboard() {
   const stats = await getStats()
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-accent/30 to-slate-50">
+    <div className="min-h-screen bg-gradient-to-br from-background via-accent/30 to-background">
       {/* Header */}
-      <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-40">
+      <header className="border-b bg-card/80 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center text-primary-foreground shadow-lg shadow-primary/25">
@@ -79,7 +79,7 @@ export default async function Dashboard() {
       <main className="container mx-auto px-4 py-8">
         {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <Card className="border-0 shadow-md bg-white">
+          <Card className="border-0 shadow-md">
             <CardHeader className="pb-2">
               <CardDescription className="flex items-center gap-2">
                 <FileText className="w-4 h-4" />
@@ -91,7 +91,7 @@ export default async function Dashboard() {
             </CardContent>
           </Card>
 
-          <Card className="border-0 shadow-md bg-white">
+          <Card className="border-0 shadow-md">
             <CardHeader className="pb-2">
               <CardDescription className="flex items-center gap-2">
                 <Users className="w-4 h-4" />
@@ -103,7 +103,7 @@ export default async function Dashboard() {
             </CardContent>
           </Card>
 
-          <Card className="border-0 shadow-md bg-white">
+          <Card className="border-0 shadow-md">
             <CardHeader className="pb-2">
               <CardDescription className="flex items-center gap-2">
                 <BarChart3 className="w-4 h-4" />
@@ -111,11 +111,11 @@ export default async function Dashboard() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-green-600">{stats.gradedSubmissions}</div>
+              <div className="text-3xl font-bold text-success">{stats.gradedSubmissions}</div>
             </CardContent>
           </Card>
 
-          <Card className="border-0 shadow-md bg-white">
+          <Card className="border-0 shadow-md">
             <CardHeader className="pb-2">
               <CardDescription className="flex items-center gap-2">
                 <Clock className="w-4 h-4" />
@@ -123,14 +123,14 @@ export default async function Dashboard() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-orange-600">{stats.pendingSubmissions}</div>
+              <div className="text-3xl font-bold text-caution">{stats.pendingSubmissions}</div>
             </CardContent>
           </Card>
         </div>
 
         {/* Quick Actions */}
         <div className="flex flex-wrap gap-4 mb-8">
-          <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/25">
+          <Button asChild className="shadow-lg shadow-primary/25">
             <Link href="/assignments/new">
               <Plus className="w-4 h-4 mr-2" />
               New Assignment
@@ -144,7 +144,7 @@ export default async function Dashboard() {
         </div>
 
         {/* Recent Assignments */}
-        <Card className="border-0 shadow-lg bg-white">
+        <Card className="border-0 shadow-lg">
           <CardHeader>
             <CardTitle className="text-lg">Recent Assignments</CardTitle>
             <CardDescription>Your latest assignments and their submission status</CardDescription>
@@ -170,7 +170,7 @@ export default async function Dashboard() {
                     href={`/assignments/${assignment.id}`}
                     className="block"
                   >
-                    <div className="flex items-center gap-4 p-4 rounded-lg border bg-slate-50/50 hover:bg-slate-100/80 transition-colors group">
+                    <div className="flex items-center gap-4 p-4 rounded-lg border bg-muted/50 hover:bg-muted transition-colors group">
                       <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
                         <div className="min-w-0 sm:flex-1">
                           <h3 className="font-medium group-hover:text-primary transition-colors">

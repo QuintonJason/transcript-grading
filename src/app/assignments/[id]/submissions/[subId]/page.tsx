@@ -252,9 +252,9 @@ export default function SubmissionReviewPage() {
   const isCodeOnly = submission.submissionMode === 'code_only'
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-accent/30 to-slate-50">
+    <div className="min-h-screen bg-gradient-to-br from-background via-accent/30 to-background">
       {/* Header */}
-      <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-40">
+      <header className="border-b bg-card/80 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-4">
@@ -455,7 +455,7 @@ export default function SubmissionReviewPage() {
                         {/* Submitted code is untrusted. Scripts stay off unless asked for. */}
                         <div className="flex items-center justify-between gap-3 rounded-lg border bg-muted/40 px-3 py-2">
                           <div className="flex items-start gap-2 text-sm text-muted-foreground">
-                            <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-amber-600" />
+                            <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-warning" />
                             <span>
                               {allowPreviewScripts
                                 ? 'Scripts are running. This is student-submitted code.'
@@ -471,7 +471,7 @@ export default function SubmissionReviewPage() {
                             {allowPreviewScripts ? 'Disable scripts' : 'Enable scripts'}
                           </Button>
                         </div>
-                        <div className="border rounded-lg overflow-hidden bg-white">
+                        <div className="border rounded-lg overflow-hidden bg-card">
                           <iframe
                             key={allowPreviewScripts ? 'scripts-on' : 'scripts-off'}
                             srcDoc={submission.finalCode}
@@ -557,7 +557,7 @@ export default function SubmissionReviewPage() {
             </Card>
 
             {submission.evidenceChangedSinceGrade && (
-              <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-900">
+              <div className="rounded-lg border border-destructive-border bg-destructive-soft p-3 text-sm text-destructive">
                 <div className="flex items-start gap-2">
                   <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                   <div className="space-y-1">
@@ -574,7 +574,7 @@ export default function SubmissionReviewPage() {
             )}
 
             {submission.rulingsChangedSinceGrade && !submission.evidenceChangedSinceGrade && (
-              <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+              <div className="rounded-lg border border-warning-border bg-warning-soft p-3 text-sm text-warning">
                 <div className="flex items-start gap-2">
                   <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                   <p>
@@ -608,7 +608,7 @@ export default function SubmissionReviewPage() {
             ) : (
               <>
                 {stale.length > 0 && (
-                  <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+                  <div className="rounded-lg border border-warning-border bg-warning-soft p-3 text-sm text-warning">
                     <div className="flex items-start gap-2">
                       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                       <div className="space-y-1">

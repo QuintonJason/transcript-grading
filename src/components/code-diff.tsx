@@ -25,9 +25,9 @@ function DiffLine({ change, lineNumber }: { change: Change; lineNumber: number }
           key={`${lineNumber}-${i}`}
           className={cn(
             'font-mono text-sm px-4 py-0.5 flex',
-            change.added && 'bg-green-100 text-green-900 dark:bg-green-900/30 dark:text-green-300',
-            change.removed && 'bg-red-100 text-red-900 dark:bg-red-900/30 dark:text-red-300',
-            !change.added && !change.removed && 'bg-slate-50 dark:bg-slate-800'
+            change.added && 'bg-success-soft text-success',
+            change.removed && 'bg-destructive-soft text-destructive',
+            !change.added && !change.removed && 'bg-muted/50'
           )}
         >
           <span className="w-8 flex-shrink-0 text-muted-foreground text-xs text-right mr-4">
@@ -87,10 +87,10 @@ function ModificationSummary({ analysis }: { analysis: ModificationAnalysis }) {
           {Math.round(analysis.studentFirstPercentage)}% the student pasted before the AI repeated it
         </span>
       )}
-      <span className="text-sm text-green-700">
+      <span className="text-sm text-success">
         +{analysis.addedLines} added
       </span>
-      <span className="text-sm text-red-700">
+      <span className="text-sm text-destructive">
         -{analysis.removedLines} removed
       </span>
     </div>
@@ -119,12 +119,12 @@ export function CodeDiff({ aiCode, finalCode, chats, className }: CodeDiffProps)
   if (!aiCode) {
     return (
       <div className={cn('', className)}>
-        <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg mb-4">
-          <p className="text-sm text-yellow-800">
+        <div className="p-4 bg-warning-soft border border-warning-border rounded-lg mb-4">
+          <p className="text-sm text-warning">
             No AI-generated code found in the chat. Showing final code only.
           </p>
         </div>
-        <pre className="overflow-x-auto p-4 bg-slate-900 text-slate-100 rounded-lg text-sm">
+        <pre className="overflow-x-auto p-4 bg-code text-code-foreground rounded-lg text-sm">
           <code>{finalCode}</code>
         </pre>
       </div>
@@ -134,12 +134,12 @@ export function CodeDiff({ aiCode, finalCode, chats, className }: CodeDiffProps)
   if (!finalCode) {
     return (
       <div className={cn('', className)}>
-        <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg mb-4">
-          <p className="text-sm text-yellow-800">
+        <div className="p-4 bg-warning-soft border border-warning-border rounded-lg mb-4">
+          <p className="text-sm text-warning">
             No final code submitted. Showing AI-generated code only.
           </p>
         </div>
-        <pre className="overflow-x-auto p-4 bg-slate-900 text-slate-100 rounded-lg text-sm">
+        <pre className="overflow-x-auto p-4 bg-code text-code-foreground rounded-lg text-sm">
           <code>{aiCode}</code>
         </pre>
       </div>
@@ -155,11 +155,11 @@ export function CodeDiff({ aiCode, finalCode, chats, className }: CodeDiffProps)
           <span className="text-sm font-medium">Code Comparison</span>
           <div className="flex items-center gap-4 text-xs">
             <span className="flex items-center gap-1">
-              <span className="w-3 h-3 bg-red-200 rounded"></span>
+              <span className="w-3 h-3 border border-destructive bg-destructive-soft rounded"></span>
               AI Code (removed)
             </span>
             <span className="flex items-center gap-1">
-              <span className="w-3 h-3 bg-green-200 rounded"></span>
+              <span className="w-3 h-3 border border-success bg-success-soft rounded"></span>
               Final Code (added)
             </span>
           </div>
