@@ -501,11 +501,11 @@ export default function BatchImportPage() {
                     )}
                   </Button>
                   {importedCount > 0 && (
-                    <Link href={`/assignments/${assignmentId}`}>
-                      <Button variant="outline">
+                    <Button asChild variant="outline">
+                      <Link href={`/assignments/${assignmentId}`}>
                         View Submissions
-                      </Button>
-                    </Link>
+                      </Link>
+                    </Button>
                   )}
                 </div>
               </CardContent>

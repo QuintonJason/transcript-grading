@@ -130,17 +130,17 @@ export default async function Dashboard() {
 
         {/* Quick Actions */}
         <div className="flex flex-wrap gap-4 mb-8">
-          <Link href="/assignments/new">
-            <Button className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/25">
+          <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/25">
+            <Link href="/assignments/new">
               <Plus className="w-4 h-4 mr-2" />
               New Assignment
-            </Button>
-          </Link>
-          <Link href="/assignments">
-            <Button variant="outline">
+            </Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link href="/assignments">
               View All Assignments
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
 
         {/* Recent Assignments */}
@@ -155,12 +155,12 @@ export default async function Dashboard() {
                 <FileText className="w-12 h-12 mx-auto mb-4 opacity-50" />
                 <p className="text-lg font-medium">No assignments yet</p>
                 <p className="text-sm">Create your first assignment to get started</p>
-                <Link href="/assignments/new" className="mt-4 inline-block">
-                  <Button size="sm" className="mt-4">
+                <Button asChild size="sm" className="mt-8">
+                  <Link href="/assignments/new">
                     <Plus className="w-4 h-4 mr-2" />
                     Create Assignment
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             ) : (
               <div className="space-y-3">

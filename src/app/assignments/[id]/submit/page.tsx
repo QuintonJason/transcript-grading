@@ -315,9 +315,9 @@ export default function SubmitPage() {
 
           {/* Actions */}
           <div className="flex justify-end gap-4">
-            <Link href={`/assignments/${assignmentId}`}>
-              <Button variant="outline" type="button">Cancel</Button>
-            </Link>
+            <Button asChild variant="outline">
+              <Link href={`/assignments/${assignmentId}`}>Cancel</Link>
+            </Button>
             <Button
               type="submit"
               disabled={

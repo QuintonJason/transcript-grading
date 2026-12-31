@@ -85,18 +85,18 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <Link href={`/assignments/${assignmentId}/report`}>
-                <Button variant="outline" size="sm">
+              <Button asChild variant="outline" size="sm">
+                <Link href={`/assignments/${assignmentId}/report`}>
                   <BarChart3 className="w-4 h-4 mr-2" />
                   Report
-                </Button>
-              </Link>
-              <Link href={`/assignments/${assignmentId}/settings`}>
-                <Button variant="outline" size="sm">
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="sm">
+                <Link href={`/assignments/${assignmentId}/settings`}>
                   <Settings className="w-4 h-4 mr-2" />
                   Settings
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </div>
           </div>
         </div>
@@ -186,18 +186,18 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
                     submissionCount={assignment.submissions.length}
                     staleCount={staleCount}
                   />
-                  <Link href={`/assignments/${assignmentId}/batch-import`}>
-                    <Button size="sm" variant="outline">
+                  <Button asChild size="sm" variant="outline">
+                    <Link href={`/assignments/${assignmentId}/batch-import`}>
                       <Upload className="w-4 h-4 mr-2" />
                       Batch Import
-                    </Button>
-                  </Link>
-                  <Link href={`/assignments/${assignmentId}/submit`}>
-                    <Button size="sm" className="bg-primary text-primary-foreground">
+                    </Link>
+                  </Button>
+                  <Button asChild size="sm" className="bg-primary text-primary-foreground">
+                    <Link href={`/assignments/${assignmentId}/submit`}>
                       <Plus className="w-4 h-4 mr-2" />
                       Add Submission
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                 </div>
               </CardHeader>
               <CardContent>
@@ -205,12 +205,12 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
                   <div className="text-center py-12">
                     <FileText className="w-12 h-12 mx-auto mb-4 text-muted-foreground opacity-50" />
                     <p className="text-muted-foreground mb-4">No submissions yet</p>
-                    <Link href={`/assignments/${assignmentId}/submit`}>
-                      <Button size="sm">
+                    <Button asChild size="sm">
+                      <Link href={`/assignments/${assignmentId}/submit`}>
                         <Plus className="w-4 h-4 mr-2" />
                         Add First Submission
-                      </Button>
-                    </Link>
+                      </Link>
+                    </Button>
                   </div>
                 ) : (
                   <div className="space-y-2">
