@@ -287,12 +287,12 @@ export default function SubmissionReviewPage() {
                 <span className="text-sm text-muted-foreground">{rescoreNote}</span>
               )}
               {submission.finalScore !== null && (
-                <Link href={`/assignments/${assignmentId}/submissions/${submissionId}/record`}>
-                  <Button variant="outline" title="A printable record of this grade and what it was given on, for an appeal">
+                <Button asChild variant="outline" title="A printable record of this grade and what it was given on, for an appeal">
+                  <Link href={`/assignments/${assignmentId}/submissions/${submissionId}/record`}>
                     <ScrollText className="w-4 h-4 mr-2" />
                     Grade record
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               )}
               <Button
                 variant="outline"

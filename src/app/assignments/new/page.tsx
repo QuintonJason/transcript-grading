@@ -176,9 +176,9 @@ export default function NewAssignmentPage() {
 
           {/* Actions */}
           <div className="flex justify-end gap-4">
-            <Link href="/assignments">
-              <Button variant="outline" type="button">Cancel</Button>
-            </Link>
+            <Button asChild variant="outline">
+              <Link href="/assignments">Cancel</Link>
+            </Button>
             <Button
               type="submit"
               disabled={loading || !name.trim()}

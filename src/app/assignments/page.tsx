@@ -65,12 +65,12 @@ export default async function AssignmentsPage() {
           <p className="text-muted-foreground">
             {assignmentList.length} assignment{assignmentList.length !== 1 ? 's' : ''}
           </p>
-          <Link href="/assignments/new">
-            <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
+          <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90">
+            <Link href="/assignments/new">
               <Plus className="w-4 h-4 mr-2" />
               New Assignment
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
 
         {/* Assignments List */}
@@ -80,12 +80,12 @@ export default async function AssignmentsPage() {
               <FileText className="w-16 h-16 mx-auto mb-4 text-muted-foreground opacity-50" />
               <h3 className="text-lg font-medium mb-2">No assignments yet</h3>
               <p className="text-muted-foreground mb-6">Create your first assignment to start collecting submissions</p>
-              <Link href="/assignments/new">
-                <Button>
+              <Button asChild>
+                <Link href="/assignments/new">
                   <Plus className="w-4 h-4 mr-2" />
                   Create Assignment
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </CardContent>
           </Card>
         ) : (

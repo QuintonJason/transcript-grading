@@ -363,9 +363,9 @@ export default function AssignmentSettingsPage() {
 
         {/* Actions */}
         <div className="flex justify-end gap-4">
-          <Link href={`/assignments/${assignmentId}`}>
-            <Button variant="outline">Cancel</Button>
-          </Link>
+          <Button asChild variant="outline">
+            <Link href={`/assignments/${assignmentId}`}>Cancel</Link>
+          </Button>
           <Button
             onClick={handleSave}
             disabled={saving || !name.trim()}
