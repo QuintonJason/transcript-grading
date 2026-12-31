@@ -170,34 +170,32 @@ export default async function Dashboard() {
                     href={`/assignments/${assignment.id}`}
                     className="block"
                   >
-                    <div className="flex items-center justify-between p-4 rounded-lg border bg-slate-50/50 hover:bg-slate-100/80 transition-colors group">
-                      <div className="flex-1">
-                        <h3 className="font-medium group-hover:text-primary transition-colors">
-                          {assignment.name}
-                        </h3>
-                        {assignment.description && (
-                          <p className="text-sm text-muted-foreground line-clamp-1">
-                            {assignment.description}
-                          </p>
-                        )}
-                      </div>
-                      <div className="flex items-center gap-4">
-                        <div className="text-right">
-                          <div className="flex items-center gap-2">
-                            <Badge variant="secondary">
-                              {assignment.submissionCount} submissions
-                            </Badge>
-                            {assignment.submissionCount > 0 && (
-                              <Badge
-                                variant={assignment.gradedCount === assignment.submissionCount ? 'success' : 'outline'}
-                              >
-                                {assignment.gradedCount}/{assignment.submissionCount} graded
-                              </Badge>
-                            )}
-                          </div>
+                    <div className="flex items-center gap-4 p-4 rounded-lg border bg-slate-50/50 hover:bg-slate-100/80 transition-colors group">
+                      <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+                        <div className="min-w-0 sm:flex-1">
+                          <h3 className="font-medium group-hover:text-primary transition-colors">
+                            {assignment.name}
+                          </h3>
+                          {assignment.description && (
+                            <p className="text-sm text-muted-foreground line-clamp-1">
+                              {assignment.description}
+                            </p>
+                          )}
                         </div>
-                        <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                        <div className="flex shrink-0 flex-wrap items-center gap-2">
+                          <Badge variant="secondary">
+                            {assignment.submissionCount} submissions
+                          </Badge>
+                          {assignment.submissionCount > 0 && (
+                            <Badge
+                              variant={assignment.gradedCount === assignment.submissionCount ? 'success' : 'outline'}
+                            >
+                              {assignment.gradedCount}/{assignment.submissionCount} graded
+                            </Badge>
+                          )}
+                        </div>
                       </div>
+                      <ArrowRight className="w-4 h-4 shrink-0 text-muted-foreground group-hover:text-primary transition-colors" />
                     </div>
                   </Link>
                 ))}

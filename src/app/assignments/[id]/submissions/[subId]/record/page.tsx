@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft, Printer } from 'lucide-react'
@@ -52,7 +52,7 @@ export default function GradeRecordPage() {
   return (
     <div className="min-h-screen bg-white">
       <header className="border-b print:hidden">
-        <div className="container mx-auto max-w-3xl px-4 py-3 flex items-center justify-between">
+        <div className="container mx-auto max-w-3xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
           <Button asChild variant="ghost" size="sm">
             <Link href={back}>
               <ArrowLeft className="w-4 h-4 mr-2" />
@@ -91,21 +91,32 @@ export default function GradeRecordPage() {
                     <th className="py-1 pr-3 font-medium">Grade</th>
                     <th className="py-1 pr-3 font-medium">Suggested</th>
                     <th className="py-1 pr-3 font-medium">Scoring rules</th>
-                    <th className="py-1 font-medium">Notes</th>
+                    <th className="hidden py-1 font-medium sm:table-cell print:table-cell">Notes</th>
                   </tr>
                 </thead>
                 <tbody>
                   {records.map(record => (
-                    <tr key={record.recordedAt} className="border-b align-top">
-                      <td className="py-1 pr-3 whitespace-nowrap">{formatDateTime(record.recordedAt)}</td>
-                      <td className="py-1 pr-3 font-medium">{record.finalScore}%</td>
-                      <td className="py-1 pr-3">
-                        {record.suggestedScore === null ? '—' : `${Math.round(record.suggestedScore)}%`}
-                        {record.suggestionStale.length > 0 && ' (outdated)'}
-                      </td>
-                      <td className="py-1 pr-3 whitespace-nowrap">{record.scorerVersion}</td>
-                      <td className="py-1 whitespace-pre-wrap">{record.teacherNotes || '—'}</td>
-                    </tr>
+                    <Fragment key={record.recordedAt}>
+                      <tr className="align-top sm:border-b print:border-b">
+                        <td className="py-1 pr-3 sm:whitespace-nowrap">{formatDateTime(record.recordedAt)}</td>
+                        <td className="py-1 pr-3 font-medium">{record.finalScore}%</td>
+                        <td className="py-1 pr-3">
+                          {record.suggestedScore === null ? '—' : `${Math.round(record.suggestedScore)}%`}
+                          {record.suggestionStale.length > 0 && ' (outdated)'}
+                        </td>
+                        <td className="py-1 pr-3 sm:whitespace-nowrap">{record.scorerVersion}</td>
+                        <td className="hidden py-1 whitespace-pre-wrap [overflow-wrap:anywhere] sm:table-cell print:table-cell">
+                          {record.teacherNotes || '—'}
+                        </td>
+                      </tr>
+                      {/* Too narrow for a notes column on a phone, so they get a row of their own. */}
+                      <tr className="border-b sm:hidden print:hidden">
+                        <td colSpan={4} className="pb-2 whitespace-pre-wrap [overflow-wrap:anywhere]">
+                          <span className="text-muted-foreground">Notes: </span>
+                          {record.teacherNotes || '—'}
+                        </td>
+                      </tr>
+                    </Fragment>
                   ))}
                 </tbody>
               </table>
@@ -181,7 +192,7 @@ function RecordedSummary({ record, chats }: { record: GradeRecord; chats: Parsed
   return (
     <>
       <Section title="How they used AI (as recorded with the latest grade)">
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid gap-4 sm:grid-cols-2 print:grid-cols-2">
           <Points heading="Doing well" points={feedback.strengths} />
           <Points heading="To work on" points={feedback.improvements} />
         </div>
