@@ -94,8 +94,8 @@ export default async function AssignmentsPage() {
               <Link key={assignment.id} href={`/assignments/${assignment.id}`}>
                 <Card className="border-0 shadow-md hover:shadow-lg transition-shadow cursor-pointer group">
                   <CardContent className="p-6">
-                    <div className="flex items-start justify-between">
-                      <div className="flex-1">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-0">
+                      <div className="min-w-0 sm:flex-1">
                         <h3 className="text-lg font-semibold group-hover:text-primary transition-colors">
                           {assignment.name}
                         </h3>
@@ -111,8 +111,8 @@ export default async function AssignmentsPage() {
                           </span>
                         </div>
                       </div>
-                      <div className="flex flex-col items-end gap-2 ml-4">
-                        <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 sm:ml-4 sm:shrink-0 sm:flex-col sm:items-end">
+                        <div className="flex flex-wrap items-center gap-2">
                           <Badge variant="secondary">
                             {assignment.submissionCount} submissions
                           </Badge>
@@ -129,7 +129,7 @@ export default async function AssignmentsPage() {
                             Avg: {assignment.averageScore}%
                           </span>
                         )}
-                        <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors mt-2" />
+                        <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors ml-auto shrink-0 sm:ml-0 sm:mt-2" />
                       </div>
                     </div>
                   </CardContent>

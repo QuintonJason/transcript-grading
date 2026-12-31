@@ -180,7 +180,7 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
                   <CardTitle>Submissions</CardTitle>
                   <CardDescription>Student submissions for this assignment</CardDescription>
                 </div>
-                <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
+                <div className="flex flex-wrap items-center gap-2 md:flex-nowrap">
                   <RescoreAllButton
                     assignmentId={assignmentId}
                     submissionCount={assignment.submissions.length}
@@ -222,46 +222,48 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
                         href={`/assignments/${assignmentId}/submissions/${submission.id}`}
                         className="block"
                       >
-                        <div className="flex items-center justify-between p-4 rounded-lg border bg-slate-50/50 hover:bg-slate-100/80 transition-colors group">
-                          <div>
-                            <p className="font-medium group-hover:text-primary transition-colors">
-                              {submission.studentName}
-                            </p>
-                            <p className="text-xs text-muted-foreground">
-                              {formatDateTime(submission.submittedAt)}
-                            </p>
-                            {flag && (
-                              <p className="text-xs text-amber-700 flex items-center gap-1 mt-0.5" title={flag.label}>
-                                <AlertTriangle className="w-3 h-3" />
-                                {flag.tag}
+                        <div className="flex items-center gap-3 p-4 rounded-lg border bg-slate-50/50 hover:bg-slate-100/80 transition-colors group">
+                          <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-2 sm:flex-nowrap">
+                            <div>
+                              <p className="font-medium group-hover:text-primary transition-colors">
+                                {submission.studentName}
                               </p>
-                            )}
-                          </div>
-                          <div className="flex items-center gap-3">
-                            {submission.submissionMode === 'code_only' && (
-                              <Badge variant="warning">No Transcript</Badge>
-                            )}
-                            {submission.finalScore !== null ? (
-                              <Badge variant="success">{submission.finalScore}%</Badge>
-                            ) : submission.submissionMode === 'code_only' ? (
-                              submission.aiLikelihoodScore !== null && (
-                                // A bare number in a list reads like a verdict; the label says what it is.
-                                <Badge
-                                  variant="secondary"
-                                  title="Code-only heuristic: a reason to ask for their process, not evidence of misconduct"
-                                >
-                                  Code signals: {interpretAiLikelihood(submission.aiLikelihoodScore).label.toLowerCase()}
+                              <p className="text-xs text-muted-foreground">
+                                {formatDateTime(submission.submittedAt)}
+                              </p>
+                              {flag && (
+                                <p className="text-xs text-amber-700 flex items-center gap-1 mt-0.5" title={flag.label}>
+                                  <AlertTriangle className="w-3 h-3" />
+                                  {flag.tag}
+                                </p>
+                              )}
+                            </div>
+                            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:shrink-0">
+                              {submission.submissionMode === 'code_only' && (
+                                <Badge variant="warning">No Transcript</Badge>
+                              )}
+                              {submission.finalScore !== null ? (
+                                <Badge variant="success">{submission.finalScore}%</Badge>
+                              ) : submission.submissionMode === 'code_only' ? (
+                                submission.aiLikelihoodScore !== null && (
+                                  // A bare number in a list reads like a verdict; the label says what it is.
+                                  <Badge
+                                    variant="secondary"
+                                    title="Code-only heuristic: a reason to ask for their process, not evidence of misconduct"
+                                  >
+                                    Code signals: {interpretAiLikelihood(submission.aiLikelihoodScore).label.toLowerCase()}
+                                  </Badge>
+                                )
+                              ) : submission.suggestedScore !== null ? (
+                                <Badge variant="secondary">
+                                  ~{Math.round(submission.suggestedScore)}%
                                 </Badge>
-                              )
-                            ) : submission.suggestedScore !== null ? (
-                              <Badge variant="secondary">
-                                ~{Math.round(submission.suggestedScore)}%
-                              </Badge>
-                            ) : (
-                              <Badge variant="outline">Pending</Badge>
-                            )}
-                            <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary" />
+                              ) : (
+                                <Badge variant="outline">Pending</Badge>
+                              )}
+                            </div>
                           </div>
+                          <ArrowRight className="w-4 h-4 shrink-0 text-muted-foreground group-hover:text-primary" />
                         </div>
                       </Link>
                       )
