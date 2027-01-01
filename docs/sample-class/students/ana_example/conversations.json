@@ -1,0 +1,314 @@
+[
+ {
+  "title": "Help with my cafe page",
+  "create_time": 1791226800,
+  "update_time": 1791227160,
+  "mapping": {
+   "sample-3-1-0": {
+    "id": "sample-3-1-0",
+    "message": null,
+    "parent": null,
+    "children": [
+     "sample-3-1-1"
+    ]
+   },
+   "sample-3-1-1": {
+    "id": "sample-3-1-1",
+    "message": {
+     "id": "sample-3-1-1",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-3-1-0",
+    "children": [
+     "sample-3-1-2"
+    ]
+   },
+   "sample-3-1-2": {
+    "id": "sample-3-1-2",
+    "message": {
+     "id": "sample-3-1-2",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791226840,
+     "update_time": null,
+     "content": {
+      "content_type": "user_editable_context",
+      "user_profile": "",
+      "user_instructions": ""
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-3-1-1",
+    "children": [
+     "sample-3-1-3"
+    ]
+   },
+   "sample-3-1-3": {
+    "id": "sample-3-1-3",
+    "message": {
+     "id": "sample-3-1-3",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791226880,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi, I'm new to CSS. I'm making a cafe page and my menu items are stacked on top of each other, but I want three across. I tried float: left and it got messy. What should I learn for this?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-3-1-2",
+    "children": [
+     "sample-3-1-4"
+    ]
+   },
+   "sample-3-1-4": {
+    "id": "sample-3-1-4",
+    "message": {
+     "id": "sample-3-1-4",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791226920,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "CSS Grid is made for this. Put `display: grid` on the parent and say how many columns you want:\n\n```css\nmain { display: grid; grid-template-columns: repeat(3, 1fr); }\n```\n\nEach `1fr` is an equal share of the space."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-3-1-3",
+    "children": [
+     "sample-3-1-5"
+    ]
+   },
+   "sample-3-1-5": {
+    "id": "sample-3-1-5",
+    "message": {
+     "id": "sample-3-1-5",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791226960,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "That worked! But what does fr really mean? Is it the same as 33%?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-3-1-4",
+    "children": [
+     "sample-3-1-6"
+    ]
+   },
+   "sample-3-1-6": {
+    "id": "sample-3-1-6",
+    "message": {
+     "id": "sample-3-1-6",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791227000,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Not quite. `1fr` is a share of the space left after gaps are taken out. Three 33% columns plus gaps would be too wide."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-3-1-5",
+    "children": [
+     "sample-3-1-7"
+    ]
+   },
+   "sample-3-1-7": {
+    "id": "sample-3-1-7",
+    "message": {
+     "id": "sample-3-1-7",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791227040,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Oh, so that's why my percent version went off the side of the page. On my phone the three columns are tiny. I think I need a media query. Here is my try, is it right?\n```css\n@media (max-width: 600px) { main { grid-template-columns: 1fr; } }\n```"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-3-1-6",
+    "children": [
+     "sample-3-1-8"
+    ]
+   },
+   "sample-3-1-8": {
+    "id": "sample-3-1-8",
+    "message": {
+     "id": "sample-3-1-8",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791227080,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "That's right. Below 600px it becomes one column."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-3-1-7",
+    "children": [
+     "sample-3-1-9"
+    ]
+   },
+   "sample-3-1-9": {
+    "id": "sample-3-1-9",
+    "message": {
+     "id": "sample-3-1-9",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791227120,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Why did you say main and not article? I want to be sure I understand which one is the grid."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-3-1-8",
+    "children": [
+     "sample-3-1-10"
+    ]
+   },
+   "sample-3-1-10": {
+    "id": "sample-3-1-10",
+    "message": {
+     "id": "sample-3-1-10",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791227160,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "The grid rules go on the parent, `main`. Its children, the articles, become the grid items."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-3-1-9",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "sample-3-1-10",
+  "conversation_id": "sample-3-1",
+  "is_archived": false,
+  "default_model_slug": "auto",
+  "id": "sample-3-1"
+ }
+]

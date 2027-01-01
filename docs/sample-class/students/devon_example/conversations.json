@@ -1,0 +1,140 @@
+[
+ {
+  "title": "Rotated cards and tab order",
+  "create_time": 1791262800,
+  "update_time": 1791262920,
+  "mapping": {
+   "sample-8-1-0": {
+    "id": "sample-8-1-0",
+    "message": null,
+    "parent": null,
+    "children": [
+     "sample-8-1-1"
+    ]
+   },
+   "sample-8-1-1": {
+    "id": "sample-8-1-1",
+    "message": {
+     "id": "sample-8-1-1",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-8-1-0",
+    "children": [
+     "sample-8-1-2"
+    ]
+   },
+   "sample-8-1-2": {
+    "id": "sample-8-1-2",
+    "message": {
+     "id": "sample-8-1-2",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791262840,
+     "update_time": null,
+     "content": {
+      "content_type": "user_editable_context",
+      "user_profile": "",
+      "user_instructions": ""
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-8-1-1",
+    "children": [
+     "sample-8-1-3"
+    ]
+   },
+   "sample-8-1-3": {
+    "id": "sample-8-1-3",
+    "message": {
+     "id": "sample-8-1-3",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791262880,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "I rotate my menu cards slightly with transform. Does that change the tab order or how a screen reader reads them, or is it only visual?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-8-1-2",
+    "children": [
+     "sample-8-1-4"
+    ]
+   },
+   "sample-8-1-4": {
+    "id": "sample-8-1-4",
+    "message": {
+     "id": "sample-8-1-4",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791262920,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Only visual. Transforms happen after layout, so the reading and tab order follow your HTML."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-8-1-3",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "sample-8-1-4",
+  "conversation_id": "sample-8-1",
+  "is_archived": false,
+  "default_model_slug": "auto",
+  "id": "sample-8-1"
+ }
+]

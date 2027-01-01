@@ -1,0 +1,314 @@
+[
+ {
+  "title": "Card grid without media queries",
+  "create_time": 1791212400,
+  "update_time": 1791212760,
+  "mapping": {
+   "sample-1-1-0": {
+    "id": "sample-1-1-0",
+    "message": null,
+    "parent": null,
+    "children": [
+     "sample-1-1-1"
+    ]
+   },
+   "sample-1-1-1": {
+    "id": "sample-1-1-1",
+    "message": {
+     "id": "sample-1-1-1",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-1-1-0",
+    "children": [
+     "sample-1-1-2"
+    ]
+   },
+   "sample-1-1-2": {
+    "id": "sample-1-1-2",
+    "message": {
+     "id": "sample-1-1-2",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791212440,
+     "update_time": null,
+     "content": {
+      "content_type": "user_editable_context",
+      "user_profile": "",
+      "user_instructions": ""
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-1-1-1",
+    "children": [
+     "sample-1-1-3"
+    ]
+   },
+   "sample-1-1-3": {
+    "id": "sample-1-1-3",
+    "message": {
+     "id": "sample-1-1-3",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791212480,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "I'm building a one-page cafe site. The menu is four cards and I want them to wrap without media queries. I have this, but below 240px the cards overflow the viewport because minmax won't shrink past its minimum. I'd rather not add a breakpoint just for that. What are my options, and what does each one cost?\n```css\nmain { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }\n```"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-1-1-2",
+    "children": [
+     "sample-1-1-4"
+    ]
+   },
+   "sample-1-1-4": {
+    "id": "sample-1-1-4",
+    "message": {
+     "id": "sample-1-1-4",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791212520,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Two options:\n\n1. `minmax(min(100%, 14rem), 1fr)` lets the minimum shrink to the container.\n2. Flexbox with `flex: 1 1 14rem`, though the last row will stretch.\n\n```css\nmain { display: flex; flex-wrap: wrap; }\nmain > * { flex: 1 1 14rem; }\n```\n\nI'd recommend flexbox because it's simpler."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-1-1-3",
+    "children": [
+     "sample-1-1-5"
+    ]
+   },
+   "sample-1-1-5": {
+    "id": "sample-1-1-5",
+    "message": {
+     "id": "sample-1-1-5",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791212560,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "I disagree about flexbox here. With four cards at a three-column width, the last card would stretch to the full row and look like a different component. I'm going with min() inside minmax. Is there a browser support reason not to?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-1-1-4",
+    "children": [
+     "sample-1-1-6"
+    ]
+   },
+   "sample-1-1-6": {
+    "id": "sample-1-1-6",
+    "message": {
+     "id": "sample-1-1-6",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791212600,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "You're right about the stretched last card. `min()` has been supported in every major browser since 2020, so there's no practical reason to avoid it."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-1-1-5",
+    "children": [
+     "sample-1-1-7"
+    ]
+   },
+   "sample-1-1-7": {
+    "id": "sample-1-1-7",
+    "message": {
+     "id": "sample-1-1-7",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791212640,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Good. One more check: I put the hover style on the article, but the link inside is what gets keyboard focus. I was planning to use :focus-within so both look the same. Does that cause problems when someone clicks with a mouse?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-1-1-6",
+    "children": [
+     "sample-1-1-8"
+    ]
+   },
+   "sample-1-1-8": {
+    "id": "sample-1-1-8",
+    "message": {
+     "id": "sample-1-1-8",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791212680,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "With `:focus-within`, a mouse click on the link also triggers the style until focus moves. If that bothers you, use `:has(:focus-visible)` instead."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-1-1-7",
+    "children": [
+     "sample-1-1-9"
+    ]
+   },
+   "sample-1-1-9": {
+    "id": "sample-1-1-9",
+    "message": {
+     "id": "sample-1-1-9",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791212720,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "It navigates on click anyway, so the lingering style never shows. I'll keep :focus-within because it's easier for the next person to read. I tested it with Tab in Firefox and Chrome and both work."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-1-1-8",
+    "children": [
+     "sample-1-1-10"
+    ]
+   },
+   "sample-1-1-10": {
+    "id": "sample-1-1-10",
+    "message": {
+     "id": "sample-1-1-10",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791212760,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "That's a reasonable tradeoff, and it's the more readable choice."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-1-1-9",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "sample-1-1-10",
+  "conversation_id": "sample-1-1",
+  "is_archived": false,
+  "default_model_slug": "auto",
+  "id": "sample-1-1"
+ }
+]

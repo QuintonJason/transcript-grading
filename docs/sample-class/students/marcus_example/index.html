@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Marcus's Cafe</title>
+<style>
+*{margin:0;box-sizing:border-box}
+body{font:16px/1.4 monospace;background:#111;color:#eee}
+header{display:grid;grid-template-columns:1fr auto;padding:1rem}
+.links{display:flex;gap:1rem;list-style:none}
+main{display:grid;gap:1px;background:#444;grid-template-columns:repeat(2,1fr)}
+article{background:#111;padding:1rem}
+article:hover{background:#222}
+@media(max-width:30em){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>Marcus's Cafe</h1>
+<ul class="links">
+<li><a href="#food">Food</a></li>
+<li><a href="#hours">Hours</a></li>
+</ul>
+</header>
+<p class="tagline">coffee. open late.</p>
+<main id="food">
+<article>
+<h2>Latte</h2>
+<p>4.50</p>
+</article>
+<article>
+<h2>Mocha</h2>
+<p>5.00</p>
+</article>
+<article>
+<h2>Chai</h2>
+<p>4.25</p>
+</article>
+<article>
+<h2>Scone</h2>
+<p>3.75</p>
+</article>
+</main>
+<p id="hours">open tues to sunday</p>
+</body>
+</html>

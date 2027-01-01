@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moonbean Cafe</title>
+  <style>
+    :root { --brand: #6f4e37; --cream: #fdf6ec; --shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: var(--cream); color: #333; line-height: 1.6; }
+    .navbar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background: var(--brand); }
+    .navbar a { color: #fff; text-decoration: none; margin-left: 1.5rem; }
+    .hero { text-align: center; padding: 5rem 2rem; background: linear-gradient(135deg, #6f4e37, #a47551); color: #fff; }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; padding: 3rem 2rem; }
+    .menu-card { background: #fff; border-radius: 12px; padding: 1.5rem; box-shadow: var(--shadow); transition: transform 0.3s ease; }
+    .menu-card:hover { transform: translateY(-5px); }
+    .price { color: var(--brand); font-weight: 700; }
+    footer { text-align: center; padding: 2rem; background: #333; color: #fff; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <strong>Moonbean Cafe</strong>
+    <div><a href="#menu">Menu</a><a href="#visit">Visit</a></div>
+  </nav>
+  <section class="hero">
+    <h1>Welcome to Moonbean Cafe</h1>
+    <p>Freshly roasted coffee and homemade pastries, every single day.</p>
+  </section>
+  <section id="menu" class="menu-grid">
+    <div class="menu-card"><h3>Latte</h3><p class="price">$4.50</p></div>
+    <div class="menu-card"><h3>Mocha</h3><p class="price">$5.00</p></div>
+    <div class="menu-card"><h3>Chai</h3><p class="price">$4.25</p></div>
+    <div class="menu-card"><h3>Scone</h3><p class="price">$3.75</p></div>
+  </section>
+  <footer id="visit">Open 7am to 4pm. Made with love.</footer>
+</body>
+</html>

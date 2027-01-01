@@ -1,0 +1,372 @@
+[
+ {
+  "title": "css not working",
+  "create_time": 1791284400,
+  "update_time": 1791284840,
+  "mapping": {
+   "sample-11-1-0": {
+    "id": "sample-11-1-0",
+    "message": null,
+    "parent": null,
+    "children": [
+     "sample-11-1-1"
+    ]
+   },
+   "sample-11-1-1": {
+    "id": "sample-11-1-1",
+    "message": {
+     "id": "sample-11-1-1",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-11-1-0",
+    "children": [
+     "sample-11-1-2"
+    ]
+   },
+   "sample-11-1-2": {
+    "id": "sample-11-1-2",
+    "message": {
+     "id": "sample-11-1-2",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791284440,
+     "update_time": null,
+     "content": {
+      "content_type": "user_editable_context",
+      "user_profile": "",
+      "user_instructions": ""
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-11-1-1",
+    "children": [
+     "sample-11-1-3"
+    ]
+   },
+   "sample-11-1-3": {
+    "id": "sample-11-1-3",
+    "message": {
+     "id": "sample-11-1-3",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791284480,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "my css isnt working"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-11-1-2",
+    "children": [
+     "sample-11-1-4"
+    ]
+   },
+   "sample-11-1-4": {
+    "id": "sample-11-1-4",
+    "message": {
+     "id": "sample-11-1-4",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791284520,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "What do you expect to see, and what happens instead? Please share the relevant CSS."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-11-1-3",
+    "children": [
+     "sample-11-1-5"
+    ]
+   },
+   "sample-11-1-5": {
+    "id": "sample-11-1-5",
+    "message": {
+     "id": "sample-11-1-5",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791284560,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "nothing happens"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-11-1-4",
+    "children": [
+     "sample-11-1-6"
+    ]
+   },
+   "sample-11-1-6": {
+    "id": "sample-11-1-6",
+    "message": {
+     "id": "sample-11-1-6",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791284600,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Is your stylesheet linked? Check the `<link>` tag or the `<style>` block."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-11-1-5",
+    "children": [
+     "sample-11-1-7"
+    ]
+   },
+   "sample-11-1-7": {
+    "id": "sample-11-1-7",
+    "message": {
+     "id": "sample-11-1-7",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791284640,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "its in a style tag. colors work but the cards wont go next to each other"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-11-1-6",
+    "children": [
+     "sample-11-1-8"
+    ]
+   },
+   "sample-11-1-8": {
+    "id": "sample-11-1-8",
+    "message": {
+     "id": "sample-11-1-8",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791284680,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "What do you have on the parent of the cards?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-11-1-7",
+    "children": [
+     "sample-11-1-9"
+    ]
+   },
+   "sample-11-1-9": {
+    "id": "sample-11-1-9",
+    "message": {
+     "id": "sample-11-1-9",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791284720,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "nothing. do i need something there"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-11-1-8",
+    "children": [
+     "sample-11-1-10"
+    ]
+   },
+   "sample-11-1-10": {
+    "id": "sample-11-1-10",
+    "message": {
+     "id": "sample-11-1-10",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791284760,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Yes, try `display: flex; flex-wrap: wrap;` on `main`."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-11-1-9",
+    "children": [
+     "sample-11-1-11"
+    ]
+   },
+   "sample-11-1-11": {
+    "id": "sample-11-1-11",
+    "message": {
+     "id": "sample-11-1-11",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791284800,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "ok they go sideways now but its 3 and then 1. i made them 45% and now its 2 and 2"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-11-1-10",
+    "children": [
+     "sample-11-1-12"
+    ]
+   },
+   "sample-11-1-12": {
+    "id": "sample-11-1-12",
+    "message": {
+     "id": "sample-11-1-12",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791284840,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Nice fix."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-11-1-11",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "sample-11-1-12",
+  "conversation_id": "sample-11-1",
+  "is_archived": false,
+  "default_model_slug": "auto",
+  "id": "sample-11-1"
+ }
+]

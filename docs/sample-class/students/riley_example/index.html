@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Riley's Cafe</title>
+<style>
+body { font-family: sans-serif; }
+header { background: orange; padding: 10px; }
+.links li { display: inline-block; padding: 5px; }
+main { display: flex; flex-wrap: wrap; }
+article { width: 45%; border: 1px solid black; margin: 5px; }
+article:hover { background: yellow; }
+@media (max-width: 600px) { article { width: 95%; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Riley's Cafe</h1>
+<ul class="links">
+<li><a href="#food">Food</a></li>
+<li><a href="#hours">Hours</a></li>
+</ul>
+</header>
+<p class="tagline">best coffee in town</p>
+<main id="food">
+<article>
+<h2>Latte</h2>
+<p>4.50</p>
+</article>
+<article>
+<h2>Mocha</h2>
+<p>5.00</p>
+</article>
+<article>
+<h2>Chai</h2>
+<p>4.25</p>
+</article>
+<article>
+<h2>Scone</h2>
+<p>3.75</p>
+</article>
+</main>
+<p id="hours">open tues to sunday</p>
+</body>
+</html>

@@ -1,0 +1,314 @@
+[
+ {
+  "title": "grid gap lines",
+  "create_time": 1791219600,
+  "update_time": 1791219960,
+  "mapping": {
+   "sample-2-1-0": {
+    "id": "sample-2-1-0",
+    "message": null,
+    "parent": null,
+    "children": [
+     "sample-2-1-1"
+    ]
+   },
+   "sample-2-1-1": {
+    "id": "sample-2-1-1",
+    "message": {
+     "id": "sample-2-1-1",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-2-1-0",
+    "children": [
+     "sample-2-1-2"
+    ]
+   },
+   "sample-2-1-2": {
+    "id": "sample-2-1-2",
+    "message": {
+     "id": "sample-2-1-2",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791219640,
+     "update_time": null,
+     "content": {
+      "content_type": "user_editable_context",
+      "user_profile": "",
+      "user_instructions": ""
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-2-1-1",
+    "children": [
+     "sample-2-1-3"
+    ]
+   },
+   "sample-2-1-3": {
+    "id": "sample-2-1-3",
+    "message": {
+     "id": "sample-2-1-3",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791219680,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "1px lines between grid cells, no double borders. gap + bg color on parent?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-2-1-2",
+    "children": [
+     "sample-2-1-4"
+    ]
+   },
+   "sample-2-1-4": {
+    "id": "sample-2-1-4",
+    "message": {
+     "id": "sample-2-1-4",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791219720,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Yes. Set `gap: 1px` and a background on the grid, then give each cell its own background. An odd number of cells leaves a filled gap at the end."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-2-1-3",
+    "children": [
+     "sample-2-1-5"
+    ]
+   },
+   "sample-2-1-5": {
+    "id": "sample-2-1-5",
+    "message": {
+     "id": "sample-2-1-5",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791219760,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "4 cells so fine. 30em breakpoint vs px: zoom?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-2-1-4",
+    "children": [
+     "sample-2-1-6"
+    ]
+   },
+   "sample-2-1-6": {
+    "id": "sample-2-1-6",
+    "message": {
+     "id": "sample-2-1-6",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791219800,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "`em` breakpoints respond to browser zoom and font size settings, so they hold up better than `px`."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-2-1-5",
+    "children": [
+     "sample-2-1-7"
+    ]
+   },
+   "sample-2-1-7": {
+    "id": "sample-2-1-7",
+    "message": {
+     "id": "sample-2-1-7",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791219840,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "hover on touch sticks. @media (hover:hover)?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-2-1-6",
+    "children": [
+     "sample-2-1-8"
+    ]
+   },
+   "sample-2-1-8": {
+    "id": "sample-2-1-8",
+    "message": {
+     "id": "sample-2-1-8",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791219880,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Yes, wrap the hover rule in `@media (hover: hover)`."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-2-1-7",
+    "children": [
+     "sample-2-1-9"
+    ]
+   },
+   "sample-2-1-9": {
+    "id": "sample-2-1-9",
+    "message": {
+     "id": "sample-2-1-9",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791219920,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "skipping it, bg change only, harmless if it sticks"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-2-1-8",
+    "children": [
+     "sample-2-1-10"
+    ]
+   },
+   "sample-2-1-10": {
+    "id": "sample-2-1-10",
+    "message": {
+     "id": "sample-2-1-10",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791219960,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Makes sense for a color change."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-2-1-9",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "sample-2-1-10",
+  "conversation_id": "sample-2-1",
+  "is_archived": false,
+  "default_model_slug": "auto",
+  "id": "sample-2-1"
+ }
+]

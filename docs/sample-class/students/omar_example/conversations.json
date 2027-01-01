@@ -1,0 +1,314 @@
+[
+ {
+  "title": "Sticky header goes behind cards",
+  "create_time": 1791277200,
+  "update_time": 1791277560,
+  "mapping": {
+   "sample-10-1-0": {
+    "id": "sample-10-1-0",
+    "message": null,
+    "parent": null,
+    "children": [
+     "sample-10-1-1"
+    ]
+   },
+   "sample-10-1-1": {
+    "id": "sample-10-1-1",
+    "message": {
+     "id": "sample-10-1-1",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-10-1-0",
+    "children": [
+     "sample-10-1-2"
+    ]
+   },
+   "sample-10-1-2": {
+    "id": "sample-10-1-2",
+    "message": {
+     "id": "sample-10-1-2",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791277240,
+     "update_time": null,
+     "content": {
+      "content_type": "user_editable_context",
+      "user_profile": "",
+      "user_instructions": ""
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-10-1-1",
+    "children": [
+     "sample-10-1-3"
+    ]
+   },
+   "sample-10-1-3": {
+    "id": "sample-10-1-3",
+    "message": {
+     "id": "sample-10-1-3",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791277280,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "My header is position: sticky with top: 0. I expected it to stay on top when I scroll, but the menu cards slide over it. It does stick, so that part works. I checked in Chrome and Firefox and it's the same in both. What could make only the cards go over it?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-10-1-2",
+    "children": [
+     "sample-10-1-4"
+    ]
+   },
+   "sample-10-1-4": {
+    "id": "sample-10-1-4",
+    "message": {
+     "id": "sample-10-1-4",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791277320,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "The cards probably have `position: relative`. Positioned elements later in the page paint over earlier ones unless you set a `z-index`."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-10-1-3",
+    "children": [
+     "sample-10-1-5"
+    ]
+   },
+   "sample-10-1-5": {
+    "id": "sample-10-1-5",
+    "message": {
+     "id": "sample-10-1-5",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791277360,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "The cards do have position: relative. I removed it from one card and that card went behind the header, so that's the cause. I need it on the cards for a badge later though. I'll add z-index: 1 to the header."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-10-1-4",
+    "children": [
+     "sample-10-1-6"
+    ]
+   },
+   "sample-10-1-6": {
+    "id": "sample-10-1-6",
+    "message": {
+     "id": "sample-10-1-6",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791277400,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Good test. That should fix it."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-10-1-5",
+    "children": [
+     "sample-10-1-7"
+    ]
+   },
+   "sample-10-1-7": {
+    "id": "sample-10-1-7",
+    "message": {
+     "id": "sample-10-1-7",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791277440,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Still broken on one card, the one I am hovering. That card has z-index: 1 in its hover rule from an old experiment. So they have the same number and the later one wins?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-10-1-6",
+    "children": [
+     "sample-10-1-8"
+    ]
+   },
+   "sample-10-1-8": {
+    "id": "sample-10-1-8",
+    "message": {
+     "id": "sample-10-1-8",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791277480,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Yes. With equal `z-index` values, the later element in the HTML is painted on top."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-10-1-7",
+    "children": [
+     "sample-10-1-9"
+    ]
+   },
+   "sample-10-1-9": {
+    "id": "sample-10-1-9",
+    "message": {
+     "id": "sample-10-1-9",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791277520,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "I deleted the old hover z-index and set the header to 2 so there is room. Fixed in both browsers."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-10-1-8",
+    "children": [
+     "sample-10-1-10"
+    ]
+   },
+   "sample-10-1-10": {
+    "id": "sample-10-1-10",
+    "message": {
+     "id": "sample-10-1-10",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791277560,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Nicely tracked down."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-10-1-9",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "sample-10-1-10",
+  "conversation_id": "sample-10-1",
+  "is_archived": false,
+  "default_model_slug": "auto",
+  "id": "sample-10-1"
+ }
+]
