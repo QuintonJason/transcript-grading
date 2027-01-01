@@ -527,12 +527,13 @@ cd transcript-grading
 npm run dev
 ```
 
-### "Invalid chat export format"
+### "Couldn't use 1 file"
 
-Ensure the uploaded file is a valid ChatGPT JSON export. The file should:
-- Be a JSON array
-- Contain conversation objects with `mapping` property
-- Include messages with `author.role` and `content.parts`
+The message under the upload says what's wrong with each file and what to do. Files that were fine are still added. For chat exports:
+
+- **"It isn't a complete JSON file"** or **"Every conversation in it is empty or damaged":** ask the student for a new export.
+- **"It isn't a ChatGPT export":** look for a file named `conversations.json` in what the student sent.
+- **"Zip files can't be used here":** unzip it, then choose the `conversations.json` file inside. Under **Final Code**, zips are fine.
 
 ### "Invalid password"
 

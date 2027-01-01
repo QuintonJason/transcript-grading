@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { FilePicker } from '@/components/ui/file-picker'
 import { Badge } from '@/components/ui/badge'
+import { UploadReport } from '@/components/upload-report'
 import { Upload, FolderOpen, FileCode, X, Info } from 'lucide-react'
 import { bundleProject, type ProjectFile, type SkippedFile } from '@/lib/upload/project-bundle'
 import { isChatExport } from '@/lib/upload/conversations'
@@ -57,9 +58,12 @@ export function CodeUpload({ onBundle }: CodeUploadProps) {
         setError(
           `Left out ${chats.map(f => f.path).join(', ')}, because it's a chat export. Add it under Chat Export to choose what's saved.`
         )
-      } else if (code.length === 0) setError('No code files found in that upload.')
+      } else if (code.length === 0 && !result.skipped.some(s => s.failed)) {
+        setError('No code files in that upload. Choose HTML, CSS or JavaScript files, a folder, or a zip.')
+      }
     } catch {
-      setError('Could not read that upload.')
+      setSkipped([])
+      setError("That upload couldn't be read, so nothing was added. Check that it's downloaded to this computer, then try again.")
     }
   }
 
@@ -79,6 +83,7 @@ export function CodeUpload({ onBundle }: CodeUploadProps) {
   const clear = () => {
     update(() => [])
     setSkipped([])
+    setError('')
   }
 
   const role = (path: string) => {
@@ -105,7 +110,7 @@ export function CodeUpload({ onBundle }: CodeUploadProps) {
         <p className="text-xs text-muted-foreground mt-1">
           Linked CSS and JS are inlined into the HTML page. Images and node_modules are skipped.
         </p>
-        <div className="flex justify-center gap-2 mt-4">
+        <div className="flex flex-wrap justify-center gap-2 mt-4">
           <FilePicker multiple onChange={handleInput}>
             <Button type="button" variant="outline" size="sm" asChild>
               <span className="cursor-pointer">
@@ -126,6 +131,10 @@ export function CodeUpload({ onBundle }: CodeUploadProps) {
       </div>
 
       {error && <p role="alert" className="text-sm text-destructive [overflow-wrap:anywhere]">{error}</p>}
+      {/* The report brings its own top margin, so an empty one leaves no gap. */}
+      <div role="status" className="!mt-0">
+        <UploadReport skipped={skipped} />
+      </div>
 
       {files.length > 0 && (
         <div className="rounded-lg border">
@@ -160,17 +169,15 @@ export function CodeUpload({ onBundle }: CodeUploadProps) {
               </div>
             ))}
           </div>
-          {(bundle.appended.length > 0 && bundle.entry) || skipped.length > 0 ? (
+          {bundle.entry && bundle.appended.length > 0 && (
             <div className="flex items-start gap-2 px-3 py-2 border-t text-xs text-muted-foreground">
               <Info className="w-3.5 h-3.5 mt-0.5 shrink-0" />
               <span>
-                {bundle.entry && bundle.appended.length > 0 &&
-                  `${bundle.appended.length} file(s) aren't linked from ${bundle.entry}; they're kept in a comment at the end so they're still analyzed. `}
-                {skipped.length > 0 &&
-                  `Left out ${skipped.length} file(s) or folder(s) from the last upload.`}
+                {bundle.appended.length} file(s) aren&apos;t linked from {bundle.entry}; they&apos;re kept in a comment
+                at the end so they&apos;re still analyzed.
               </span>
             </div>
-          ) : null}
+          )}
         </div>
       )}
     </div>

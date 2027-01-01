@@ -88,7 +88,7 @@ async function readPathedFiles(
   return { files, skipped: Array.from(new Map(skipped.map(s => [s.path, s])).values()) }
 }
 
-const CANT_OPEN = "Your browser couldn't open it. Check that it's downloaded to this computer"
+export const CANT_OPEN = "Your browser couldn't open it. Check that it's downloaded to this computer"
 
 async function walkEntry(entry: FileSystemEntry, parent: string, skipped: SkippedFile[]): Promise<PathedFile[]> {
   const path = parent ? `${parent}/${entry.name}` : entry.name
