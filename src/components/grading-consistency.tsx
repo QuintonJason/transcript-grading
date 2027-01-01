@@ -48,7 +48,8 @@ export function GradingConsistency({ submissions, className }: { submissions: Su
                   c.averageGap! > 0 ? 'above' : 'below'
                 } the suggestions on average`}
             . {c.departed} {c.departed === 1 ? 'is' : 'are'} {OVERRIDE_REASON_POINTS} or more points away;
-            those need a written reason.
+            those need a written reason
+            {c.departedWithoutReason > 0 && `, and ${c.departedWithoutReason} still ${c.departedWithoutReason === 1 ? 'has' : 'have'} none`}.
           </p>
         )}
         {([['Hand-off', delegation], ['Off-topic', offTopic]] as const).map(

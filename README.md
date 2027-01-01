@@ -19,7 +19,7 @@ Instead of asking "did they use AI?" we ask "how well did they use AI?"
 - **Code Diff View**: Compare AI suggestions vs. final submitted code
 - **Smart Highlights**: Flag questions, error discussions, and short prompts
 - **Configurable Rubrics**: Set weights per assignment
-- **Suggested Scoring**: Algorithm calculates preliminary grades
+- **Suggested Scoring**: Calculates a suggestion, hidden until you save your own grade
 - **PDF Reports**: Export assignment summaries
 
 ## Rescoring

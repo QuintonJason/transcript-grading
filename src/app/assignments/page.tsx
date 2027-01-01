@@ -13,6 +13,7 @@ import {
   Calendar
 } from 'lucide-react'
 import { formatDate } from '@/lib/utils'
+import { averageGrade } from '@/lib/scorer/blind-grading'
 
 // Reads live data, so render on each request instead of once at build time.
 export const dynamic = 'force-dynamic'
@@ -24,14 +25,11 @@ async function getAssignments() {
     allAssignments.map(async (assignment) => {
       const subs = await db.select().from(submissions).where(eq(submissions.assignmentId, assignment.id))
       const graded = subs.filter(s => s.finalScore !== null).length
-      const avgScore = subs.length > 0
-        ? Math.round(subs.reduce((sum, s) => sum + (s.finalScore || s.suggestedScore || 0), 0) / subs.length)
-        : null
       return {
         ...assignment,
         submissionCount: subs.length,
         gradedCount: graded,
-        averageScore: avgScore,
+        averageGrade: averageGrade(subs),
       }
     })
   )
@@ -124,9 +122,9 @@ export default async function AssignmentsPage() {
                             </Badge>
                           )}
                         </div>
-                        {assignment.averageScore !== null && (
+                        {assignment.averageGrade !== null && (
                           <span className="text-sm text-muted-foreground">
-                            Avg: {assignment.averageScore}%
+                            Avg grade: {assignment.averageGrade}%
                           </span>
                         )}
                         <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors ml-auto shrink-0 sm:ml-0 sm:mt-2" />

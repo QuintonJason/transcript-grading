@@ -21,6 +21,8 @@ export interface GradingConsistency {
   averageGap: number | null
   /** Grades OVERRIDE_REASON_POINTS or more from their suggestion. */
   departed: number
+  /** How many of those have no reason in the teacher's notes yet. */
+  departedWithoutReason: number
   flags: Record<IntentKind, { flagged: number; overruled: number }>
   /** Scoring-rules versions the current grades were recorded under, oldest first. */
   scorerVersions: string[]
@@ -32,11 +34,13 @@ export function gradingConsistency(submissions: Submission[]): GradingConsistenc
   const graded = submissions.filter(s => s.finalScore !== null)
   const latest = graded.map(s => ({ submission: s, record: parseGradeRecords(s.gradeRecords).at(-1) }))
 
-  // Compare with the suggestion the teacher saw when grading, where it was recorded.
+  // Compare with the suggestion in force when grading, where it was recorded.
   const gaps = latest.flatMap(({ submission, record }) => {
     const suggested = record ? record.suggestedScore : submission.suggestedScore
-    return suggested === null ? [] : [submission.finalScore! - Math.round(suggested)]
+    if (suggested === null) return []
+    return [{ gap: submission.finalScore! - Math.round(suggested), reason: !!submission.teacherNotes?.trim() }]
   })
+  const departed = gaps.filter(({ gap }) => Math.abs(gap) >= OVERRIDE_REASON_POINTS)
 
   const flagged = submissions
     .filter(s => s.submissionMode === 'chat' && s.chatExports)
@@ -48,8 +52,9 @@ export function gradingConsistency(submissions: Submission[]): GradingConsistenc
 
   return {
     compared: gaps.length,
-    averageGap: gaps.length > 0 ? Math.round((gaps.reduce((a, b) => a + b, 0) / gaps.length) * 10) / 10 : null,
-    departed: gaps.filter(gap => Math.abs(gap) >= OVERRIDE_REASON_POINTS).length,
+    averageGap: gaps.length > 0 ? Math.round((gaps.reduce((sum, { gap }) => sum + gap, 0) / gaps.length) * 10) / 10 : null,
+    departed: departed.length,
+    departedWithoutReason: departed.filter(({ reason }) => !reason).length,
     flags: rulingAgreement(flagged),
     scorerVersions: Array.from(new Set(versions)).sort(),
     unrecorded: latest.filter(({ record }) => !record).length,

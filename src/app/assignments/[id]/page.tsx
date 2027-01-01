@@ -25,6 +25,7 @@ import { interpretAiLikelihood } from '@/lib/analyzer/code-smell'
 import { formatDate, formatDateTime } from '@/lib/utils'
 import type { RubricConfig } from '@/lib/db/schema'
 import { suggestionStaleness } from '@/lib/scorer/pipeline'
+import { averageGrade } from '@/lib/scorer/blind-grading'
 import { topFinding } from '@/lib/analyzer/feedback'
 
 async function getAssignment(id: number) {
@@ -61,9 +62,7 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
   const gradedCount = assignment.submissions.filter(s => s.finalScore !== null).length
   const staleCount = assignment.submissions.filter(s => suggestionStaleness(s, rubricConfig).length > 0).length
   const pendingCount = assignment.submissions.length - gradedCount
-  const avgScore = assignment.submissions.length > 0
-    ? Math.round(assignment.submissions.reduce((sum, s) => sum + (s.finalScore ?? s.suggestedScore ?? 0), 0) / assignment.submissions.length)
-    : null
+  const avgGrade = averageGrade(assignment.submissions)
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-accent/30 to-background">
@@ -163,8 +162,8 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
                   <BarChart3 className="w-5 h-5 text-info" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold">{avgScore !== null ? `${avgScore}%` : '—'}</p>
-                  <p className="text-xs text-muted-foreground">Avg Score</p>
+                  <p className="text-2xl font-bold">{avgGrade !== null ? `${avgGrade}%` : '—'}</p>
+                  <p className="text-xs text-muted-foreground">Avg Grade</p>
                 </div>
               </div>
             </CardContent>
@@ -254,10 +253,6 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
                                     Code signals: {interpretAiLikelihood(submission.aiLikelihoodScore).label.toLowerCase()}
                                   </Badge>
                                 )
-                              ) : submission.suggestedScore !== null ? (
-                                <Badge variant="secondary">
-                                  ~{Math.round(submission.suggestedScore)}%
-                                </Badge>
                               ) : (
                                 <Badge variant="outline">Pending</Badge>
                               )}

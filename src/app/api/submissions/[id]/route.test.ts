@@ -139,13 +139,35 @@ describe('evidence fingerprints', () => {
 })
 
 describe('PUT /api/submissions/[id]: grades far from the suggestion', () => {
-  it('requires notes for a grade 10 or more points from the suggestion', async () => {
-    const submission = await gradedSubmission()
-    const res = await PUT(jsonRequest({ finalScore: 85, teacherNotes: '' }, 'PUT'), routeParams(submission.id))
-    expect(res.status).toBe(400)
-    expect((await GET(new Request('http://localhost/test'), routeParams(submission.id)).then(r => r.json())).finalScore).toBeNull()
+  const SCORES = {
+    problemArticulation: 85,
+    iterationQuality: 85,
+    criticalEvaluation: 85,
+    codeReviewEngagement: 85,
+    debuggingProcess: 85,
+    independenceShown: 85,
+  }
 
-    await saveGrade(submission.id, { finalScore: 85, teacherNotes: 'Strong reflection in class' })
-    await saveGrade(submission.id, { finalScore: 75, teacherNotes: '' })
+  it('saves the first grade without notes, so a refusal cannot give away the hidden suggestion', async () => {
+    const submission = await gradedSubmission()
+    const body = await saveGrade(submission.id, { finalScore: 85, dimensionScores: SCORES, teacherNotes: '' })
+    expect(body.finalScore).toBe(85)
+    expect(parseGradeRecords(body.gradeRecords)[0].suggestedScore).toBe(70)
+  })
+
+  it('requires notes once the suggestion has been shown, and keeps the first grade on record', async () => {
+    const submission = await gradedSubmission()
+    await saveGrade(submission.id, { finalScore: 85, dimensionScores: SCORES, teacherNotes: '' })
+
+    const res = await PUT(
+      jsonRequest({ finalScore: 90, dimensionScores: SCORES, teacherNotes: ' ' }, 'PUT'),
+      routeParams(submission.id)
+    )
+    expect(res.status).toBe(400)
+    expect((await GET(new Request('http://localhost/test'), routeParams(submission.id)).then(r => r.json())).finalScore).toBe(85)
+
+    await saveGrade(submission.id, { finalScore: 85, dimensionScores: SCORES, teacherNotes: 'Strong reflection in class' })
+    const body = await saveGrade(submission.id, { finalScore: 75, dimensionScores: SCORES, teacherNotes: '' })
+    expect(parseGradeRecords(body.gradeRecords).map(r => r.finalScore)).toEqual([85, 85, 75])
   })
 })

@@ -262,10 +262,6 @@ export default function ReportPage() {
                           <td className="py-2 px-2 text-center">
                             {sub.finalScore !== null ? (
                               <span className="font-semibold">{sub.finalScore}%</span>
-                            ) : sub.suggestedScore !== null ? (
-                              <span className="text-muted-foreground">
-                                ~{Math.round(sub.suggestedScore)}%
-                              </span>
                             ) : (
                               <span className="text-muted-foreground">—</span>
                             )}
