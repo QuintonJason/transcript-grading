@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Omar's Cafe</title>
+<style>
+body { font-family: Arial; margin: 0; }
+header { position: sticky; top: 0; z-index: 2; background: white; border-bottom: 1px solid #999; padding: 10px; }
+.links { display: flex; gap: 20px; padding: 0; list-style: none; }
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; }
+article { position: relative; background: #e8f0e8; padding: 14px; }
+article:hover { background: #cfe0cf; }
+@media (max-width: 550px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Omar's Cafe</h1>
+<ul class="links">
+<li><a href="#food">Food</a></li>
+<li><a href="#hours">Hours</a></li>
+</ul>
+</header>
+<p class="tagline">pastries from 7</p>
+<main id="food">
+<article>
+<h2>Latte</h2>
+<p>4.50</p>
+</article>
+<article>
+<h2>Mocha</h2>
+<p>5.00</p>
+</article>
+<article>
+<h2>Chai</h2>
+<p>4.25</p>
+</article>
+<article>
+<h2>Scone</h2>
+<p>3.75</p>
+</article>
+</main>
+<p id="hours">open tues to sunday</p>
+</body>
+</html>

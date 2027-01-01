@@ -506,6 +506,7 @@ The `/docs/` folder contains sample files for testing:
 
 - `sample-chatgpt-export.json` - Example ChatGPT export showing good AI collaboration (responsive card component)
 - `sample-final-code.html` - Example student submission with HTML, CSS, and JavaScript modifications
+- `sample-class/` - A made-up class of 14, from beginners to experienced developers, for trying Batch Import. Upload `class.csv` as the CSV and choose the `students` folder. `expected.json` says what each student is like, so you can compare the app's suggestions with a person's reading
 
 Use these to test the submission and review workflow.
 

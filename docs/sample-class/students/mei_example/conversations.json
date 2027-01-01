@@ -1,0 +1,314 @@
+[
+ {
+  "title": "Hover make card move",
+  "create_time": 1791248400,
+  "update_time": 1791248760,
+  "mapping": {
+   "sample-6-1-0": {
+    "id": "sample-6-1-0",
+    "message": null,
+    "parent": null,
+    "children": [
+     "sample-6-1-1"
+    ]
+   },
+   "sample-6-1-1": {
+    "id": "sample-6-1-1",
+    "message": {
+     "id": "sample-6-1-1",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-6-1-0",
+    "children": [
+     "sample-6-1-2"
+    ]
+   },
+   "sample-6-1-2": {
+    "id": "sample-6-1-2",
+    "message": {
+     "id": "sample-6-1-2",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791248440,
+     "update_time": null,
+     "content": {
+      "content_type": "user_editable_context",
+      "user_profile": "",
+      "user_instructions": ""
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-6-1-1",
+    "children": [
+     "sample-6-1-3"
+    ]
+   },
+   "sample-6-1-3": {
+    "id": "sample-6-1-3",
+    "message": {
+     "id": "sample-6-1-3",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791248480,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "When I put mouse on card, I add border 3px, then all other card is jump little bit. I think because border make card more big. I am correct?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-6-1-2",
+    "children": [
+     "sample-6-1-4"
+    ]
+   },
+   "sample-6-1-4": {
+    "id": "sample-6-1-4",
+    "message": {
+     "id": "sample-6-1-4",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791248520,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Yes, exactly. The border adds to the size of the card. Use `outline`, which takes no space, or start with a transparent border."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-6-1-3",
+    "children": [
+     "sample-6-1-5"
+    ]
+   },
+   "sample-6-1-5": {
+    "id": "sample-6-1-5",
+    "message": {
+     "id": "sample-6-1-5",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791248560,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "I choose outline. But one thing I not understand, why outline not take space but border take?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-6-1-4",
+    "children": [
+     "sample-6-1-6"
+    ]
+   },
+   "sample-6-1-6": {
+    "id": "sample-6-1-6",
+    "message": {
+     "id": "sample-6-1-6",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791248600,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "A border is part of the box, so layout counts it. An outline is drawn on top after layout is finished, so nothing moves."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-6-1-5",
+    "children": [
+     "sample-6-1-7"
+    ]
+   },
+   "sample-6-1-7": {
+    "id": "sample-6-1-7",
+    "message": {
+     "id": "sample-6-1-7",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791248640,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "I see. Same idea like box-shadow then? I can use shadow also and it not push other card?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-6-1-6",
+    "children": [
+     "sample-6-1-8"
+    ]
+   },
+   "sample-6-1-8": {
+    "id": "sample-6-1-8",
+    "message": {
+     "id": "sample-6-1-8",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791248680,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Yes, good comparison. `box-shadow` doesn't affect layout either."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-6-1-7",
+    "children": [
+     "sample-6-1-9"
+    ]
+   },
+   "sample-6-1-9": {
+    "id": "sample-6-1-9",
+    "message": {
+     "id": "sample-6-1-9",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791248720,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thank you. I keep outline because teacher say keyboard user need see it also. Now it not jump, I test in phone size too."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-6-1-8",
+    "children": [
+     "sample-6-1-10"
+    ]
+   },
+   "sample-6-1-10": {
+    "id": "sample-6-1-10",
+    "message": {
+     "id": "sample-6-1-10",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791248760,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Good thinking. Outlines are helpful for keyboard users."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-6-1-9",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "sample-6-1-10",
+  "conversation_id": "sample-6-1",
+  "is_archived": false,
+  "default_model_slug": "auto",
+  "id": "sample-6-1"
+ }
+]

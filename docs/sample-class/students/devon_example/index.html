@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Devon's Cafe</title>
+<style>
+body { background: #20302a; color: #f2eee3; font-family: "Trebuchet MS"; margin: 2rem; }
+.links { columns: 2; list-style: square; }
+main { display: grid; grid-template-areas: "a b" "c d"; gap: 2rem; }
+article { transform: rotate(-1deg); border: 1px dashed; padding: 1rem; }
+article:nth-child(even) { transform: rotate(1deg); }
+article:hover { transform: none; }
+@media (max-width: 480px) { main { display: block; } article { margin-bottom: 1rem; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Devon's Cafe</h1>
+<ul class="links">
+<li><a href="#food">Food</a></li>
+<li><a href="#hours">Hours</a></li>
+</ul>
+</header>
+<p class="tagline">crooked cards, straight espresso</p>
+<main id="food">
+<article>
+<h2>Latte</h2>
+<p>4.50</p>
+</article>
+<article>
+<h2>Mocha</h2>
+<p>5.00</p>
+</article>
+<article>
+<h2>Chai</h2>
+<p>4.25</p>
+</article>
+<article>
+<h2>Scone</h2>
+<p>3.75</p>
+</article>
+</main>
+<p id="hours">open tues to sunday</p>
+</body>
+</html>

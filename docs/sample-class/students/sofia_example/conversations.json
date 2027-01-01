@@ -1,0 +1,314 @@
+[
+ {
+  "title": "Ayuda con mi página de café",
+  "create_time": 1791255600,
+  "update_time": 1791255960,
+  "mapping": {
+   "sample-7-1-0": {
+    "id": "sample-7-1-0",
+    "message": null,
+    "parent": null,
+    "children": [
+     "sample-7-1-1"
+    ]
+   },
+   "sample-7-1-1": {
+    "id": "sample-7-1-1",
+    "message": {
+     "id": "sample-7-1-1",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-7-1-0",
+    "children": [
+     "sample-7-1-2"
+    ]
+   },
+   "sample-7-1-2": {
+    "id": "sample-7-1-2",
+    "message": {
+     "id": "sample-7-1-2",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791255640,
+     "update_time": null,
+     "content": {
+      "content_type": "user_editable_context",
+      "user_profile": "",
+      "user_instructions": ""
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-7-1-1",
+    "children": [
+     "sample-7-1-3"
+    ]
+   },
+   "sample-7-1-3": {
+    "id": "sample-7-1-3",
+    "message": {
+     "id": "sample-7-1-3",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791255680,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hola, soy nueva en CSS. Estoy haciendo una página de un café y los productos del menú salen uno encima del otro, pero quiero tres por fila. Probé con float: left y quedó desordenado. ¿Qué debería aprender para esto?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-7-1-2",
+    "children": [
+     "sample-7-1-4"
+    ]
+   },
+   "sample-7-1-4": {
+    "id": "sample-7-1-4",
+    "message": {
+     "id": "sample-7-1-4",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791255720,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "CSS Grid sirve para eso. Pon `display: grid` en el elemento padre e indica cuántas columnas quieres:\n\n```css\nmain { display: grid; grid-template-columns: repeat(3, 1fr); }\n```\n\nCada `1fr` es una parte igual del espacio."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-7-1-3",
+    "children": [
+     "sample-7-1-5"
+    ]
+   },
+   "sample-7-1-5": {
+    "id": "sample-7-1-5",
+    "message": {
+     "id": "sample-7-1-5",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791255760,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "¡Funcionó! Pero ¿qué significa realmente fr? ¿Es lo mismo que 33%?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-7-1-4",
+    "children": [
+     "sample-7-1-6"
+    ]
+   },
+   "sample-7-1-6": {
+    "id": "sample-7-1-6",
+    "message": {
+     "id": "sample-7-1-6",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791255800,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "No exactamente. `1fr` es una parte del espacio que queda después de restar los huecos. Tres columnas de 33% más los huecos serían demasiado anchas."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-7-1-5",
+    "children": [
+     "sample-7-1-7"
+    ]
+   },
+   "sample-7-1-7": {
+    "id": "sample-7-1-7",
+    "message": {
+     "id": "sample-7-1-7",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791255840,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Ah, por eso mi versión con porcentajes se salía de la página. En mi teléfono las tres columnas son muy pequeñas. Creo que necesito una media query. Este es mi intento, ¿está bien?\n```css\n@media (max-width: 600px) { main { grid-template-columns: 1fr; } }\n```"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-7-1-6",
+    "children": [
+     "sample-7-1-8"
+    ]
+   },
+   "sample-7-1-8": {
+    "id": "sample-7-1-8",
+    "message": {
+     "id": "sample-7-1-8",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791255880,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Está bien. Por debajo de 600px pasa a una sola columna."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-7-1-7",
+    "children": [
+     "sample-7-1-9"
+    ]
+   },
+   "sample-7-1-9": {
+    "id": "sample-7-1-9",
+    "message": {
+     "id": "sample-7-1-9",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791255920,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "¿Por qué dijiste main y no article? Quiero estar segura de entender cuál es la cuadrícula."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-7-1-8",
+    "children": [
+     "sample-7-1-10"
+    ]
+   },
+   "sample-7-1-10": {
+    "id": "sample-7-1-10",
+    "message": {
+     "id": "sample-7-1-10",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791255960,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Las reglas de la cuadrícula van en el padre, `main`. Sus hijos, los article, son los elementos de la cuadrícula."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-7-1-9",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "sample-7-1-10",
+  "conversation_id": "sample-7-1",
+  "is_archived": false,
+  "default_model_slug": "auto",
+  "id": "sample-7-1"
+ }
+]

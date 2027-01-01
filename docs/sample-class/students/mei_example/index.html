@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Mei's Cafe</title>
+<style>
+body { font-family: Verdana; margin: 0 auto; max-width: 900px; }
+header { border-bottom: 4px double brown; text-align: center; }
+.links { padding: 0; }
+.links li { display: inline; margin: 0 8px; }
+main { display: flex; flex-wrap: wrap; justify-content: center; }
+article { width: 200px; margin: 8px; padding: 8px; background: #eee; }
+article:hover { outline: 3px solid brown; }
+@media (max-width: 500px) { article { width: 100%; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Mei's Cafe</h1>
+<ul class="links">
+<li><a href="#food">Food</a></li>
+<li><a href="#hours">Hours</a></li>
+</ul>
+</header>
+<p class="tagline">Tea and coffee and quiet</p>
+<main id="food">
+<article>
+<h2>Latte</h2>
+<p>4.50</p>
+</article>
+<article>
+<h2>Mocha</h2>
+<p>5.00</p>
+</article>
+<article>
+<h2>Chai</h2>
+<p>4.25</p>
+</article>
+<article>
+<h2>Scone</h2>
+<p>3.75</p>
+</article>
+</main>
+<p id="hours">open tues to sunday</p>
+</body>
+</html>

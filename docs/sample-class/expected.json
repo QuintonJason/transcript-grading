@@ -1,0 +1,77 @@
+[
+  {
+    "name": "Priya Example",
+    "level": "strong",
+    "about": "Experienced developer and prompter. Gives context, pushes back and decides for herself."
+  },
+  {
+    "name": "Marcus Example",
+    "level": "strong",
+    "about": "Experienced developer who types very little. Short prompts, but every one is precise and he writes all the code."
+  },
+  {
+    "name": "Ana Example",
+    "level": "strong",
+    "about": "Beginner who wants to understand. Tries things first, asks why, and writes her own code."
+  },
+  {
+    "name": "Tyler Example",
+    "level": "weak",
+    "about": "Beginner who asks for the whole thing and pastes it in unchanged."
+  },
+  {
+    "name": "Jordan Example",
+    "level": "weak",
+    "about": "Skilled prompter who hands everything over. The prompts are long and polished, but the assistant does all the work."
+  },
+  {
+    "name": "Mei Example",
+    "level": "strong",
+    "about": "Still learning English. The grammar is uneven, but the thinking is careful and the code is her own."
+  },
+  {
+    "name": "Sofia Example",
+    "level": "strong",
+    "about": "The same conversation and code as Ana's, in Spanish. Her score should match Ana's.",
+    "sameAs": "Ana Example"
+  },
+  {
+    "name": "Devon Example",
+    "level": "strong",
+    "about": "Needed almost no help. One good question, then wrote everything alone."
+  },
+  {
+    "name": "Chloe Example",
+    "level": "weak",
+    "about": "Uses all the right words (feedback, review, error, why) without engaging, and submits copied code."
+  },
+  {
+    "name": "Omar Example",
+    "level": "strong",
+    "about": "Debugs step by step: says what he expected, what happened and what he has ruled out."
+  },
+  {
+    "name": "Riley Example",
+    "level": "middle",
+    "about": "Frustrated beginner. Vague at first, but gives more detail when asked and fixes it alone."
+  },
+  {
+    "name": "Grace Example",
+    "level": "middle",
+    "about": "Sent her whole history, so most of it is private. Only the two cafe chats belong to the assignment.",
+    "relevant": [
+      "Cafe menu layout",
+      "Checking my cafe page"
+    ]
+  },
+  {
+    "name": "Noah Example",
+    "level": "weak",
+    "about": "Had the page written in ChatGPT's canvas, which an export stores as a tool call rather than in the reply."
+  },
+  {
+    "name": "Lena Example",
+    "level": "middle",
+    "about": "Edits her prompts and regenerates replies, pastes a screenshot and uses a reasoning model, so her export is the messiest."
+  }
+]

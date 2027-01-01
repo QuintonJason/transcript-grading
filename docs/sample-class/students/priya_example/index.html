@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Priya's Cafe</title>
+<style>
+body { margin: 0; font: 1rem/1.5 system-ui; color: #2b2118; }
+header { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: baseline; padding: 1rem; }
+.links { display: flex; gap: 1rem; padding: 0; list-style: none; }
+main { display: grid; gap: 1rem; padding: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+article { border-top: 3px solid currentColor; }
+article:focus-within, article:hover { background: #f4ece2; }
+@media (prefers-reduced-motion: no-preference) { article { transition: background .15s; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Priya's Cafe</h1>
+<ul class="links">
+<li><a href="#food">Food</a></li>
+<li><a href="#hours">Hours</a></li>
+</ul>
+</header>
+<p class="tagline">small cafe, loud grinder</p>
+<main id="food">
+<article>
+<h2>Latte</h2>
+<p>4.50</p>
+</article>
+<article>
+<h2>Mocha</h2>
+<p>5.00</p>
+</article>
+<article>
+<h2>Chai</h2>
+<p>4.25</p>
+</article>
+<article>
+<h2>Scone</h2>
+<p>3.75</p>
+</article>
+</main>
+<p id="hours">open tues to sunday</p>
+</body>
+</html>

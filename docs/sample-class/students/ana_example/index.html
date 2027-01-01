@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Ana's Cafe</title>
+<style>
+body { margin: 0; font-family: Georgia, serif; background: #fff7f0; }
+header { display: flex; justify-content: space-between; padding: 12px 20px; }
+.links { display: flex; gap: 14px; list-style: none; }
+main { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 20px; }
+@media (max-width: 600px) { main { grid-template-columns: 1fr; } }
+article { border: 2px solid #c96; padding: 10px; }
+article:hover { background: #ffe9d1; }
+</style>
+</head>
+<body>
+<header>
+<h1>Ana's Cafe</h1>
+<ul class="links">
+<li><a href="#food">Food</a></li>
+<li><a href="#hours">Hours</a></li>
+</ul>
+</header>
+<p class="tagline">We are a tiny cafe by the lake</p>
+<main id="food">
+<article>
+<h2>Latte</h2>
+<p>4.50</p>
+</article>
+<article>
+<h2>Mocha</h2>
+<p>5.00</p>
+</article>
+<article>
+<h2>Chai</h2>
+<p>4.25</p>
+</article>
+<article>
+<h2>Scone</h2>
+<p>3.75</p>
+</article>
+</main>
+<p id="hours">open tues to sunday</p>
+</body>
+</html>

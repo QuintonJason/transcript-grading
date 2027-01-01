@@ -1,0 +1,377 @@
+[
+ {
+  "title": "Nav alignment from screenshot",
+  "create_time": 1791306000,
+  "update_time": 1791306440,
+  "mapping": {
+   "sample-14-1-0": {
+    "id": "sample-14-1-0",
+    "message": null,
+    "parent": null,
+    "children": [
+     "sample-14-1-1"
+    ]
+   },
+   "sample-14-1-1": {
+    "id": "sample-14-1-1",
+    "message": {
+     "id": "sample-14-1-1",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-14-1-0",
+    "children": [
+     "sample-14-1-2"
+    ]
+   },
+   "sample-14-1-2": {
+    "id": "sample-14-1-2",
+    "message": {
+     "id": "sample-14-1-2",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791306040,
+     "update_time": null,
+     "content": {
+      "content_type": "user_editable_context",
+      "user_profile": "",
+      "user_instructions": ""
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-14-1-1",
+    "children": [
+     "sample-14-1-3",
+     "sample-14-1-4"
+    ]
+   },
+   "sample-14-1-3": {
+    "id": "sample-14-1-3",
+    "message": {
+     "id": "sample-14-1-3",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791306080,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "fix this"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-14-1-2",
+    "children": []
+   },
+   "sample-14-1-4": {
+    "id": "sample-14-1-4",
+    "message": {
+     "id": "sample-14-1-4",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791306120,
+     "update_time": null,
+     "content": {
+      "content_type": "multimodal_text",
+      "parts": [
+       {
+        "content_type": "image_asset_pointer",
+        "asset_pointer": "file-service://sample",
+        "width": 800,
+        "height": 400
+       },
+       "In this screenshot my nav links sit lower than the logo. I want them on the same line. I already have display: flex on the header."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-14-1-2",
+    "children": [
+     "sample-14-1-5",
+     "sample-14-1-6"
+    ]
+   },
+   "sample-14-1-5": {
+    "id": "sample-14-1-5",
+    "message": {
+     "id": "sample-14-1-5",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791306160,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Add `align-items: center` to the header."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-14-1-4",
+    "children": []
+   },
+   "sample-14-1-6": {
+    "id": "sample-14-1-6",
+    "message": {
+     "id": "sample-14-1-6",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791306200,
+     "update_time": null,
+     "content": {
+      "content_type": "thoughts",
+      "thoughts": [
+       {
+        "summary": "Checking layout",
+        "content": "The list has default margins. Mention both causes."
+       }
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-14-1-4",
+    "children": [
+     "sample-14-1-7"
+    ]
+   },
+   "sample-14-1-7": {
+    "id": "sample-14-1-7",
+    "message": {
+     "id": "sample-14-1-7",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791306240,
+     "update_time": null,
+     "content": {
+      "content_type": "reasoning_recap",
+      "content": "Thought for 4 seconds"
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-14-1-6",
+    "children": [
+     "sample-14-1-8"
+    ]
+   },
+   "sample-14-1-8": {
+    "id": "sample-14-1-8",
+    "message": {
+     "id": "sample-14-1-8",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791306280,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Add `align-items: center` to the header. Flex items stretch or sit at the top by default, and your list also has its own margin."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-14-1-7",
+    "children": [
+     "sample-14-1-9"
+    ]
+   },
+   "sample-14-1-9": {
+    "id": "sample-14-1-9",
+    "message": {
+     "id": "sample-14-1-9",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791306320,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "That fixed most of it. It was the margin on the ul too. Now four cards look cramped on my phone, should I use 2 columns there or 1?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-14-1-8",
+    "children": [
+     "sample-14-1-10"
+    ]
+   },
+   "sample-14-1-10": {
+    "id": "sample-14-1-10",
+    "message": {
+     "id": "sample-14-1-10",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791306360,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Two works if the text is short. Yours are single words and prices, so two columns should fit."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-14-1-9",
+    "children": [
+     "sample-14-1-11"
+    ]
+   },
+   "sample-14-1-11": {
+    "id": "sample-14-1-11",
+    "message": {
+     "id": "sample-14-1-11",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791306400,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Two looks right. I rounded the cards more to match my poster."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-14-1-10",
+    "children": [
+     "sample-14-1-12"
+    ]
+   },
+   "sample-14-1-12": {
+    "id": "sample-14-1-12",
+    "message": {
+     "id": "sample-14-1-12",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791306440,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Sounds lovely."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "sample-14-1-11",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "sample-14-1-12",
+  "conversation_id": "sample-14-1",
+  "is_archived": false,
+  "default_model_slug": "auto",
+  "id": "sample-14-1"
+ }
+]

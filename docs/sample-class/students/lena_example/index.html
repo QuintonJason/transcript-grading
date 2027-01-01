@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Lena's Cafe</title>
+<style>
+body { font-family: Futura, sans-serif; margin: 0; background: #f3e9ff; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 1rem; }
+.links { display: flex; gap: 1rem; list-style: none; }
+main { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 1rem; }
+article { background: white; border-radius: 20px; padding: 1rem; text-align: center; }
+article:hover { box-shadow: 0 0 0 4px #b28dff; }
+@media (max-width: 700px) { main { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Lena's Cafe</h1>
+<ul class="links">
+<li><a href="#food">Food</a></li>
+<li><a href="#hours">Hours</a></li>
+</ul>
+</header>
+<p class="tagline">soft drinks, soft chairs</p>
+<main id="food">
+<article>
+<h2>Latte</h2>
+<p>4.50</p>
+</article>
+<article>
+<h2>Mocha</h2>
+<p>5.00</p>
+</article>
+<article>
+<h2>Chai</h2>
+<p>4.25</p>
+</article>
+<article>
+<h2>Scone</h2>
+<p>3.75</p>
+</article>
+</main>
+<p id="hours">open tues to sunday</p>
+</body>
+</html>
