@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { classifyPrompts } from './intent'
+import { asksForReflection, classifyPrompts } from './intent'
 import { computeMetrics } from './metrics'
 import { getHighlightSummary, highlightChat } from './highlighter'
 import { chat, message } from './fixtures'
@@ -99,5 +99,31 @@ describe('off-topic requests in scoring', () => {
     const highlighted = highlightChat(c)
     expect(getHighlightSummary(highlighted).longContexts).toBe(0)
     expect(highlighted[2].highlightType).toBe('off-topic')
+  })
+})
+
+describe('hand-offs however they are worded', () => {
+  const delegates = (request: string) =>
+    intentsOf(chat(message('user', request), message('assistant', SITE_REPLY)))[0].delegation
+
+  it('finds a request that follows an introduction', () => {
+    expect(delegates('You are a senior front-end engineer. Create a complete landing page for a cafe.')).toBe(true)
+    expect(delegates('Build my whole cafe homepage in canvas')).toBe(true)
+    expect(delegates('I need you to make the menu section')).toBe(true)
+  })
+
+  it('leaves questions alone, even when the reply has a lot of code', () => {
+    expect(delegates('Is it better to create a layout with grid or flex?')).toBe(false)
+    expect(delegates('My header covers the cards. What could make only the cards go over it?')).toBe(false)
+  })
+})
+
+describe('asksForReflection', () => {
+  it('finds requests to write one, not questions about one or styling', () => {
+    expect(asksForReflection('Now write a 150-word reflection, in a student voice')).toBe(true)
+    expect(asksForReflection('Shorten the reflection to 100 words')).toBe(true)
+    expect(asksForReflection('How do I write a good reflection?')).toBe(false)
+    expect(asksForReflection('make a reflection effect under the title')).toBe(false)
+    expect(asksForReflection('Is my reflection clear?')).toBe(false)
   })
 })

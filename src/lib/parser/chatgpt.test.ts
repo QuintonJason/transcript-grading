@@ -181,3 +181,45 @@ describe('parseConversation: what counts as the conversation', () => {
     expect(parsed.messages[0].content).not.toContain('[object Object]')
   })
 })
+
+describe('canvas', () => {
+  const canvas = (recipient: string, text: string) =>
+    parseConversation({
+      id: 'c', title: 'Canvas', create_time: 1700000000, current_node: 'b',
+      mapping: {
+        a: { id: 'a', children: ['b'], message: { id: 'a', author: { role: 'user' }, content: { content_type: 'text', parts: ['build it'] } } },
+        b: { id: 'b', parent: 'a', children: [], message: { id: 'b', author: { role: 'assistant' }, recipient, content: { content_type: 'code', text } } },
+      },
+    }).messages.slice(1)
+
+  it('shows code written in the canvas as the assistant\'s code', () => {
+    const [message] = canvas('canmore.create_textdoc', JSON.stringify({ name: 'index.html', type: 'code/html', content: '<h1>Hi</h1>' }))
+    expect(message.role).toBe('assistant')
+    expect(message.content).toContain('Canvas: index.html')
+    expect(message.codeBlocks.map(b => [b.language, b.code])).toEqual([['html', '<h1>Hi</h1>']])
+  })
+
+  it('keeps code that has its own fences in one piece', () => {
+    const content = 'const md = "```js```"\nrun(md)'
+    const [message] = canvas('canmore.create_textdoc', JSON.stringify({ name: 'a', type: 'code/javascript', content }))
+    expect(message.codeBlocks.some(b => b.code === content)).toBe(true)
+  })
+
+  it('shows writing as writing, not code', () => {
+    const [message] = canvas('canmore.create_textdoc', JSON.stringify({ name: 'Reflection', type: 'document', content: 'I chose grid.' }))
+    expect(message.content).toContain('I chose grid.')
+    expect(message.codeBlocks).toEqual([])
+  })
+
+  it('shows what an edit put in, and nothing for an edit that only removed text', () => {
+    const edit = (replacement: string) => canvas('canmore.update_textdoc', JSON.stringify({ updates: [{ pattern: '(a+)+$', replacement }] }))
+    expect(edit('<p>New</p>')[0].codeBlocks[0].code).toBe('<p>New</p>')
+    expect(edit('')).toEqual([])
+  })
+
+  it('says so when a canvas cannot be read, and still hides other tool calls', () => {
+    expect(canvas('canmore.create_textdoc', '{"name":')[0].content).toMatch(/couldn't be read/)
+    expect(canvas('canmore.create_textdoc', 'null')[0].content).toMatch(/couldn't be read/)
+    expect(canvas('python', 'print(1)')).toEqual([])
+  })
+})

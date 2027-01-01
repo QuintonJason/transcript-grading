@@ -45,4 +45,10 @@ describe('the sample class', () => {
     expect(chat.messages[0].content).toMatch(/^\[image\]\nIn this screenshot/)
     expect(chat.messages.some(m => m.content === 'fix this' || m.content.includes('default margins. Mention'))).toBe(false)
   })
+
+  it('sees the page the AI wrote in a canvas', () => {
+    const noah = uploads.find(u => u.name.includes('noah'))!
+    const code = smartParse(pickedContent(noah))[0].messages.flatMap(m => m.codeBlocks.map(b => b.code)).join('')
+    expect(code).toContain('class="menu-grid"')
+  })
 })

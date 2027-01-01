@@ -37,16 +37,31 @@ const WRITING =
 /** Follow-ups this short inherit the topic of the exchange they continue. */
 const FOLLOW_UP_MAX = 80
 
+/** At the start of any sentence: "You are a senior engineer. Create a landing page..." */
 const DELEGATION_REQUEST =
-  /^\s*(please\s+)?((can|could|would) you\s+)?(create|design|build|make|write|generate|code|give me|add)\b/i
+  /(?:^|[.!?:\n])\s*(please\s+)?((can|could|would) you\s+|i (need|want) you to\s+)?(create|design|build|make|write|generate|code|give me|add)\b/i
 
 const DELEGATION_SCOPE =
-  /\b(website|site|pages?|form|navigation|nav|sorter|system|layout|section|header|footer|features?|html|css|javascript|js|script|code|tabs?|profiles?|popup|pop up|menu|gallery|toggle|filter)\b/i
+  /\b(website|site|(home|web)?pages?|form|navigation|nav|sorter|system|layout|section|header|footer|features?|html|css|javascript|js|script|code|tabs?|profiles?|popup|pop up|menu|gallery|toggle|filter)\b/i
 
 const COPY_PASTE = /\bso i can (just )?copy( and| &)? paste\b/i
 
 /** "give me an example of..." is asking to learn, not to be handed the work. */
 const EXAMPLE = /\b(example|examples|sample)\b/i
+
+const REFLECTION_REQUEST =
+  /\b(write|rewrite|generate|create|draft|make|shorten|finish|do)\b[^.?!\n]{0,60}\breflection\b/i
+
+/** "how do I write a reflection" asks for advice; a reflection effect is styling. */
+const NOT_A_REFLECTION_REQUEST = /^\s*(how|what|should|why)\b|\breflection (effect|animation)\b|\b(css|logo|image|mirror|water)\b/i
+
+/**
+ * Asking the AI to write the student's reflection. Judged by English wording alone,
+ * so it's shown to the teacher with its quote and never affects the score.
+ */
+export function asksForReflection(content: string | undefined | null): boolean {
+  return !!content && REFLECTION_REQUEST.test(content) && !NOT_A_REFLECTION_REQUEST.test(content)
+}
 
 /** Lines of reply code that make a request a hand-off rather than a small ask. */
 const DELEGATION_MIN_REPLY_LINES = 15
