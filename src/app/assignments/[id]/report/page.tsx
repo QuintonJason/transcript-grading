@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import { formatDate } from '@/lib/utils'
 import { suggestionStaleness } from '@/lib/scorer/pipeline'
+import { RUBRIC_DIMENSIONS } from '@/lib/scorer/rubric'
 import { ClassPatterns } from '@/components/class-patterns'
 import { GradingConsistency } from '@/components/grading-consistency'
 import type { Assignment, Submission, DimensionScores, RubricConfig } from '@/lib/db/schema'
@@ -211,18 +212,21 @@ export default function ReportPage() {
             {staleSubmissions.length > 0 && (
               <div className="mb-3 rounded border border-warning-border bg-warning-soft p-3 text-sm text-warning print:border-border print:bg-muted">
                 {staleSubmissions.length} of {data.submissions.length} submissions were
-                suggested under different weights than those shown here, or by older
+                suggested under different rubric settings than those shown here, or by older
                 scoring rules. Rescore the assignment to bring every suggestion up to date.
               </div>
             )}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2 text-sm">
-              {Object.entries(rubricConfig).map(([key, weight]) => (
+              {RUBRIC_DIMENSIONS.map(key => (
                 <div key={key} className="flex justify-between p-2 bg-muted/50 rounded print:bg-muted">
                   <span className="capitalize">{key.replace(/([A-Z])/g, ' $1').trim()}</span>
-                  <span className="font-medium">{weight}%</span>
+                  <span className="font-medium">{rubricConfig[key]}%</span>
                 </div>
               ))}
             </div>
+            {rubricConfig.allowAiCode && (
+              <p className="mt-3 text-sm text-muted-foreground">Students may submit code the AI wrote.</p>
+            )}
           </CardContent>
         </Card>
 

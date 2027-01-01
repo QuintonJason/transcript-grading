@@ -35,7 +35,8 @@ import {
   RotateCcw
 } from 'lucide-react'
 import { formatDateTime } from '@/lib/utils'
-import { parseRubricSnapshot } from '@/lib/scorer/rubric'
+import { isCopiedCodeLimited, parseRubricSnapshot } from '@/lib/scorer/rubric'
+import { storedAiShare } from '@/lib/analyzer/feedback'
 import { suggestionStaleness } from '@/lib/scorer/pipeline'
 import { canShowSuggestion } from '@/lib/scorer/blind-grading'
 import { parseGradeRecords, type GradeRecord } from '@/lib/scorer/grade-record'
@@ -252,6 +253,9 @@ export default function SubmissionReviewPage() {
   // longer matches the weights shown beside it.
   const scoredUnder = parseRubricSnapshot(submission.rubricSnapshot)
   const stale = suggestionStaleness(submission, rubricConfig)
+  // From what's stored with the score, so the explanation matches the score it explains.
+  const aiShare = storedAiShare(submission.aiUseFindings)
+  const limitedByCopying = !stale.includes('rules') && isCopiedCodeLimited(aiShare, scoredUnder) ? aiShare : null
   const allAiCode = submission.parsedAiCode.map(b => b.code).join('\n\n')
   const isCodeOnly = submission.submissionMode === 'code_only'
 
@@ -372,6 +376,7 @@ export default function SubmissionReviewPage() {
               <AiUseSummary
                 chats={submission.parsedChats}
                 finalCode={submission.finalCode}
+                rubricConfig={rubricConfig}
                 onQuoteClick={showInChat}
                 gradeRecords={submission.finalScore !== null ? submission.parsedGradeRecords : undefined}
                 className="border-0 shadow-lg"
@@ -630,7 +635,7 @@ export default function SubmissionReviewPage() {
                         {stale.includes('rubric') && (
                           <p>
                             {scoredUnder
-                              ? "The assignment's weights have changed since this was scored, so the suggestion does not reflect the weights now shown."
+                              ? "The assignment's rubric settings have changed since this was scored, so the suggestion doesn't reflect them."
                               : 'This submission was scored before the rubric was recorded, so its suggestion cannot be checked against the current weights.'}
                           </p>
                         )}
@@ -643,6 +648,7 @@ export default function SubmissionReviewPage() {
                   showSuggestion={canShowSuggestion(submission)}
                   suggestedScore={submission.suggestedScore}
                   suggestedDimensionScores={submission.parsedSuggestedDimensionScores}
+                  limitedByCopying={limitedByCopying}
                   currentScore={submission.finalScore}
                   currentDimensionScores={submission.parsedDimensionScores}
                   rubricConfig={rubricConfig}

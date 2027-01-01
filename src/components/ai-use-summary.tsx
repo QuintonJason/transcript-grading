@@ -7,6 +7,7 @@ import { CheckCircle, ArrowUpRight, Copy, Check, Sparkles, Lock } from 'lucide-r
 import { buildAiUseFeedback, feedbackToText, type FeedbackPoint } from '@/lib/analyzer/feedback'
 import { computeAggregateMetrics } from '@/lib/analyzer/metrics'
 import { MetricsDetails } from '@/components/metrics-details'
+import type { RubricConfig } from '@/lib/db/schema'
 import type { ParsedChat } from '@/lib/parser/chatgpt'
 import type { GradeRecord } from '@/lib/scorer/grade-record'
 import { TRANSCRIPT_SCORER_VERSION } from '@/lib/scorer/pipeline'
@@ -15,6 +16,7 @@ import { formatDateTime } from '@/lib/utils'
 interface AiUseSummaryProps {
   chats: ParsedChat[]
   finalCode: string | null
+  rubricConfig: RubricConfig
   /** Show the quoted message in the chat log (receives a messageAnchor). */
   onQuoteClick?: (anchor: string) => void
   /**
@@ -31,7 +33,7 @@ interface AiUseSummaryProps {
  * quotes from their own messages. Written to the student, so it can be copied
  * straight into feedback.
  */
-export function AiUseSummary({ chats, finalCode, onQuoteClick, gradeRecords, className }: AiUseSummaryProps) {
+export function AiUseSummary({ chats, finalCode, rubricConfig, onQuoteClick, gradeRecords, className }: AiUseSummaryProps) {
   const graded = gradeRecords !== undefined
   const records = gradeRecords ?? []
   const recorded = [...records].reverse().find(r => r.feedback && r.metrics)
@@ -44,8 +46,8 @@ export function AiUseSummary({ chats, finalCode, onQuoteClick, gradeRecords, cla
     () =>
       showingRecord
         ? null
-        : { feedback: buildAiUseFeedback(chats, finalCode), metrics: computeAggregateMetrics(chats) },
-    [showingRecord, chats, finalCode]
+        : { feedback: buildAiUseFeedback(chats, finalCode, rubricConfig), metrics: computeAggregateMetrics(chats) },
+    [showingRecord, chats, finalCode, rubricConfig]
   )
   const feedback = showingRecord ? recorded.feedback! : live!.feedback
   // Shown beside the summary they came from, so the counts can't disagree with its points.

@@ -24,6 +24,7 @@ import {
 import { formatDate, formatDateTime } from '@/lib/utils'
 import type { RubricConfig } from '@/lib/db/schema'
 import { suggestionStaleness } from '@/lib/scorer/pipeline'
+import { RUBRIC_DIMENSIONS, totalRubricWeight } from '@/lib/scorer/rubric'
 import { averageGrade } from '@/lib/scorer/blind-grading'
 import { topFinding } from '@/lib/analyzer/feedback'
 
@@ -265,21 +266,24 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
                 <CardTitle className="text-base">Rubric Configuration</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
-                {Object.entries(rubricConfig).map(([key, weight]) => (
+                {RUBRIC_DIMENSIONS.map(key => (
                   <div key={key} className="flex justify-between items-center">
                     <span className="text-sm capitalize">
                       {key.replace(/([A-Z])/g, ' $1').trim()}
                     </span>
-                    <Badge variant="outline">{weight}%</Badge>
+                    <Badge variant="outline">{rubricConfig[key]}%</Badge>
                   </div>
                 ))}
                 <Separator className="my-3" />
                 <div className="flex justify-between items-center font-medium">
                   <span className="text-sm">Total</span>
                   <span className="text-sm">
-                    {Object.values(rubricConfig).reduce((sum, w) => sum + w, 0)}%
+                    {totalRubricWeight(rubricConfig)}%
                   </span>
                 </div>
+                {rubricConfig.allowAiCode && (
+                  <p className="text-xs text-muted-foreground">Students may submit code the AI wrote.</p>
+                )}
               </CardContent>
             </Card>
           </div>

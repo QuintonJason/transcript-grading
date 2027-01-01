@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { rescoreStoredSubmission, scoreSubmission, suggestionStaleness, TRANSCRIPT_SCORER_VERSION } from './pipeline'
 import { DEFAULT_RUBRIC_CONFIG } from './rubric'
+import type { RubricConfig } from '../db/schema'
 import { chat, message } from '../analyzer/fixtures'
 
 const AI_CODE = ['function total(items) {', '  return items.length;', '}'].join('\n')
@@ -172,5 +173,47 @@ describe('missing evidence', () => {
   it('goes stale like any other result', () => {
     const scored = { submissionMode: 'chat' as const, suggestedScore: null, rubricSnapshot: JSON.stringify(DEFAULT_RUBRIC_CONFIG) }
     expect(suggestionStaleness({ ...scored, transcriptScorerVersion: '2026-01-01.1' }, DEFAULT_RUBRIC_CONFIG)).toEqual(['rules'])
+  })
+})
+
+describe('copied code', () => {
+  const PAGE = Array.from({ length: 20 }, (_, i) => `<p class="line-${i}">Line ${i}</p>`).join('\n')
+  // Every word the scoring looks for, around a page the student didn't write.
+  const c = chat(
+    message('user', 'Can you create the full code for a cafe website? Why is a menu important?'),
+    message('assistant', '```html\n' + PAGE + '\n```'),
+    message('user', 'Can you review this code and give me feedback? Are there any errors?'),
+    message('assistant', 'It looks good.'),
+    message('user', 'Why is that better? Can you check my code again for bugs?'),
+    message('assistant', 'There are none.'),
+    message('user', 'Is there any other feedback? Did I make a mistake? Is there an error?'),
+    message('assistant', 'No.'),
+  )
+  const allowed: RubricConfig = { ...DEFAULT_RUBRIC_CONFIG, allowAiCode: true }
+
+  it("can't be suggested more than the limit, unless the assignment allows AI code", () => {
+    expect(scoreSubmission([c], PAGE, DEFAULT_RUBRIC_CONFIG).suggestedScore).toBe(40)
+    expect(scoreSubmission([c], PAGE, allowed).suggestedScore).toBeGreaterThan(40)
+  })
+
+  it('earns no praise for questions about it, unless the assignment allows AI code', () => {
+    const praise = (rubric: RubricConfig) => scoreSubmission([c], PAGE, rubric).aiUseFindings.strengths.map(s => s.id)
+    expect(praise(DEFAULT_RUBRIC_CONFIG)).toEqual([])
+    expect(praise(allowed)).toContain('asks-for-review')
+  })
+
+  it('is not limited when the student rewrote it', () => {
+    const own = '<main><article>Latte</article></main>\n<style>main { display: grid; gap: 1rem; padding: 2rem; }</style>'
+    expect(scoreSubmission([c], own, DEFAULT_RUBRIC_CONFIG).suggestedScore).toBeGreaterThan(40)
+  })
+
+  it('makes a suggestion outdated when the setting changes', () => {
+    const scored = {
+      submissionMode: 'chat' as const, suggestedScore: 40,
+      rubricSnapshot: JSON.stringify(DEFAULT_RUBRIC_CONFIG), transcriptScorerVersion: TRANSCRIPT_SCORER_VERSION,
+    }
+    expect(suggestionStaleness(scored, DEFAULT_RUBRIC_CONFIG)).toEqual([])
+    expect(suggestionStaleness(scored, allowed)).toEqual(['rubric'])
+    expect(suggestionStaleness({ ...scored, rubricSnapshot: JSON.stringify(allowed) }, allowed)).toEqual([])
   })
 })

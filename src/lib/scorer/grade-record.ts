@@ -79,7 +79,7 @@ export function buildGradeRecord(
     suggestionStale: suggestionStaleness(submission, rubric),
     rubric,
     scorerVersion: TRANSCRIPT_SCORER_VERSION,
-    feedback: hasTranscript ? buildAiUseFeedback(chats, submission.finalCode) : null,
+    feedback: hasTranscript ? buildAiUseFeedback(chats, submission.finalCode, rubric) : null,
     metrics: hasTranscript ? computeAggregateMetrics(chats) : null,
     aiLikelihoodScore: submission.aiLikelihoodScore,
     aiLikelihoodScorerVersion: submission.aiLikelihoodScorerVersion,

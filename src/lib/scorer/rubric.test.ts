@@ -57,6 +57,13 @@ describe('validateRubricConfig', () => {
     }
   })
 
+  it('keeps the AI code setting, and rejects one that is not true or false', () => {
+    const allowed = { ...DEFAULT_RUBRIC_CONFIG, allowAiCode: true }
+    expect(validateRubricConfig(allowed)).toEqual({ ok: true, value: allowed })
+    expect(validateRubricConfig({ ...allowed, allowAiCode: false })).toEqual({ ok: true, value: DEFAULT_RUBRIC_CONFIG })
+    expect(validateRubricConfig({ ...allowed, allowAiCode: 'yes' }).ok).toBe(false)
+  })
+
   it('rejects non-objects', () => {
     for (const bad of [null, undefined, 42, 'weights', [20, 20, 20, 20, 10, 10]]) {
       expect(validateRubricConfig(bad).ok).toBe(false)

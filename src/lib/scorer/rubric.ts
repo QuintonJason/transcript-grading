@@ -65,11 +65,21 @@ export function validateRubricConfig(input: unknown): RubricValidation {
     return { ok: false, error: 'Rubric weights must add up to more than 0' }
   }
 
+  if (record.allowAiCode !== undefined && typeof record.allowAiCode !== 'boolean') {
+    return { ok: false, error: 'allowAiCode must be true or false' }
+  }
+  if (record.allowAiCode) value.allowAiCode = true
+
   return { ok: true, value }
 }
 
+/** What the weights add up to. Not every rubric setting is a weight. */
+export function totalRubricWeight(rubric: RubricConfig): number {
+  return RUBRIC_DIMENSIONS.reduce((sum, d) => sum + rubric[d], 0)
+}
+
 /**
- * Whether two rubrics would weight a submission differently.
+ * Whether two rubrics would score a submission the same.
  *
  * Assignment rubrics are editable after grading, so a stored suggested score can
  * silently stop matching the weights shown next to it. Comparing the snapshot the
@@ -78,7 +88,7 @@ export function validateRubricConfig(input: unknown): RubricValidation {
  */
 export function rubricsMatch(a: RubricConfig | null, b: RubricConfig | null): boolean {
   if (!a || !b) return false
-  return RUBRIC_DIMENSIONS.every(dimension => a[dimension] === b[dimension])
+  return !!a.allowAiCode === !!b.allowAiCode && RUBRIC_DIMENSIONS.every(dimension => a[dimension] === b[dimension])
 }
 
 /**
@@ -109,6 +119,18 @@ export interface ScoringContext {
 
 /** From this share of the final code matching the AI's, the work counts as the AI's. */
 export const COPIED_CODE_PERCENT = 80
+
+/**
+ * The highest suggestion for copied code. Independence alone is a tenth of the
+ * default rubric, so a pasted page with the right words around it outscored every
+ * student who wrote their own.
+ */
+export const COPIED_CODE_LIMIT = 40
+
+/** Whether the limit applies, given the rounded share of the final code that matches the AI's. */
+export function isCopiedCodeLimited(aiPercent: number | null | undefined, rubric: RubricConfig | null): boolean {
+  return !rubric?.allowAiCode && (aiPercent ?? 0) >= COPIED_CODE_PERCENT
+}
 
 /**
  * Whether the AI did a real share of the work: it was asked for a whole feature,
@@ -336,7 +358,9 @@ export function calculateScores(ctx: ScoringContext): {
 } {
   const dimensionScores = calculateDimensionScores(ctx)
   const enough = ctx.metrics.userMessages >= MIN_MESSAGES_TO_SUGGEST || handedOverWork(ctx)
-  const totalScore = enough ? calculateTotalScore(dimensionScores, ctx.rubricConfig) : null
+  const total = enough ? calculateTotalScore(dimensionScores, ctx.rubricConfig) : null
+  const limited = isCopiedCodeLimited(Math.round(ctx.codeModification?.verbatimPercentage ?? 0), ctx.rubricConfig)
+  const totalScore = total !== null && limited ? Math.min(total, COPIED_CODE_LIMIT) : total
 
   return { dimensionScores, totalScore }
 }

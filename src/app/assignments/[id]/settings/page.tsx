@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
+import { AiCodeSetting } from '@/components/ai-code-setting'
 import { Slider } from '@/components/ui/slider'
 import { Separator } from '@/components/ui/separator'
 import {
@@ -17,9 +18,9 @@ import {
   AlertTriangle,
   GraduationCap
 } from 'lucide-react'
-import { DEFAULT_RUBRIC_CONFIG } from '@/lib/scorer/rubric'
+import { DEFAULT_RUBRIC_CONFIG, totalRubricWeight } from '@/lib/scorer/rubric'
 import { TECHNIQUE_LIBRARY, type CurriculumScopeConfig } from '@/lib/analyzer/curriculum-scope'
-import type { RubricConfig, Assignment } from '@/lib/db/schema'
+import type { DimensionScores, RubricConfig, Assignment } from '@/lib/db/schema'
 import {
   Dialog,
   DialogClose,
@@ -31,7 +32,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog'
 
-const DIMENSION_LABELS: Record<keyof RubricConfig, { label: string; description: string }> = {
+const DIMENSION_LABELS: Record<keyof DimensionScores, { label: string; description: string }> = {
   problemArticulation: {
     label: 'Problem Articulation',
     description: 'How clearly they describe their needs with context and constraints',
@@ -97,9 +98,9 @@ export default function AssignmentSettingsPage() {
       })
   }, [assignmentId])
 
-  const totalWeight = Object.values(rubricConfig).reduce((sum, w) => sum + w, 0)
+  const totalWeight = totalRubricWeight(rubricConfig)
 
-  const handleWeightChange = (key: keyof RubricConfig, value: number[]) => {
+  const handleWeightChange = (key: keyof DimensionScores, value: number[]) => {
     setRubricConfig(prev => ({ ...prev, [key]: value[0] }))
   }
 
@@ -235,7 +236,7 @@ export default function AssignmentSettingsPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
-            {(Object.keys(DIMENSION_LABELS) as Array<keyof RubricConfig>).map((key) => (
+            {(Object.keys(DIMENSION_LABELS) as Array<keyof DimensionScores>).map((key) => (
               <div key={key} className="space-y-2">
                 <div className="flex justify-between">
                   <div>
@@ -255,6 +256,10 @@ export default function AssignmentSettingsPage() {
                 />
               </div>
             ))}
+            <AiCodeSetting
+              allowed={!!rubricConfig.allowAiCode}
+              onChange={allowAiCode => setRubricConfig(prev => ({ ...prev, allowAiCode }))}
+            />
           </CardContent>
         </Card>
 
