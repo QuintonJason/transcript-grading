@@ -4,6 +4,7 @@ import { assignments, submissions, type RubricConfig } from '@/lib/db/schema'
 import { appendGradeRecord, buildGradeRecord, parseGradeRecords } from '@/lib/scorer/grade-record'
 import { evidenceFingerprint, withEvidenceCheck } from '@/lib/scorer/evidence'
 import { backupQuietly } from '@/lib/db/backup'
+import { canShowSuggestion } from '@/lib/scorer/blind-grading'
 import { needsOverrideReason, OVERRIDE_REASON_POINTS } from '@/lib/scorer/rubric'
 import { eq } from 'drizzle-orm'
 
@@ -88,7 +89,13 @@ export async function PUT(
         )
       }
 
-      if (needsOverrideReason(finalScore, existing[0].suggestedScore) && !effectiveNotes?.trim()) {
+      // Not on the first rubric grade: it's given before the suggestion is shown, and
+      // refusing it would give the suggestion away. The page asks for the reason after.
+      if (
+        canShowSuggestion(existing[0]) &&
+        needsOverrideReason(finalScore, existing[0].suggestedScore) &&
+        !effectiveNotes?.trim()
+      ) {
         return NextResponse.json(
           { error: `Teacher notes are required for a grade ${OVERRIDE_REASON_POINTS} or more points from the suggestion` },
           { status: 400 }

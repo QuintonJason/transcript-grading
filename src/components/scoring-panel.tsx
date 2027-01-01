@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
@@ -8,11 +8,13 @@ import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
-import { Save, RotateCcw, AlertCircle } from 'lucide-react'
+import { Save, RotateCcw, AlertCircle, EyeOff } from 'lucide-react'
 import { interpretScore, needsOverrideReason, weakDimensions } from '@/lib/scorer/rubric'
 import type { DimensionScores, RubricConfig } from '@/lib/db/schema'
 
 interface ScoringPanelProps {
+  /** Whether the teacher has graded this yet. Until then the suggestion isn't shown or used anywhere here. */
+  showSuggestion: boolean
   suggestedScore: number | null
   suggestedDimensionScores: DimensionScores | null
   currentScore: number | null
@@ -32,9 +34,15 @@ export const DIMENSION_LABELS: Record<keyof DimensionScores, string> = {
   independenceShown: 'Independence Shown',
 }
 
+const DIMENSIONS = Object.keys(DIMENSION_LABELS) as Array<keyof DimensionScores>
+
+/** Keys that move a slider. Pressing one counts as answering, even at 0 where nothing moves. */
+const SLIDER_KEYS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown']
+
 export function ScoringPanel({
-  suggestedScore,
-  suggestedDimensionScores,
+  showSuggestion,
+  suggestedScore: storedSuggestion,
+  suggestedDimensionScores: storedDimensionSuggestions,
   currentScore,
   currentDimensionScores,
   rubricConfig,
@@ -42,19 +50,13 @@ export function ScoringPanel({
   onSave,
   className,
 }: ScoringPanelProps) {
-  const [dimensionScores, setDimensionScores] = useState<DimensionScores>(
-    currentDimensionScores || suggestedDimensionScores || {
-      problemArticulation: 50,
-      iterationQuality: 50,
-      criticalEvaluation: 50,
-      codeReviewEngagement: 50,
-      debuggingProcess: 50,
-      independenceShown: 50,
-    }
-  )
+  const suggestedScore = showSuggestion ? storedSuggestion : null
+  const suggestedDimensionScores = showSuggestion ? storedDimensionSuggestions : null
+
+  // Nothing is filled in for the teacher: a default would be one more number to anchor on.
+  const [entered, setEntered] = useState<Partial<DimensionScores>>(currentDimensionScores ?? {})
   const [notes, setNotes] = useState(initialNotes || '')
   const [saving, setSaving] = useState(false)
-  const [hasChanges, setHasChanges] = useState(false)
 
   // Calculate weighted total
   const calculateTotal = (scores: DimensionScores) => {
@@ -69,26 +71,31 @@ export function ScoringPanel({
     return Math.round(weightedSum / totalWeight)
   }
 
-  const totalScore = calculateTotal(dimensionScores)
-  const interpretation = interpretScore(totalScore)
-  const weak = weakDimensions(dimensionScores, rubricConfig)
-  const reasonRequired = needsOverrideReason(totalScore, suggestedScore) && !notes.trim()
-  const gap = suggestedScore !== null ? totalScore - Math.round(suggestedScore) : 0
+  const unset = DIMENSIONS.filter(key => entered[key] === undefined).length
+  const dimensionScores = unset === 0 ? (entered as DimensionScores) : null
+  const totalScore = dimensionScores && calculateTotal(dimensionScores)
+  const interpretation = totalScore === null ? null : interpretScore(totalScore)
+  const weak = dimensionScores ? weakDimensions(dimensionScores, rubricConfig) : []
+  const reasonRequired = totalScore !== null && needsOverrideReason(totalScore, suggestedScore) && !notes.trim()
+  const gap = totalScore !== null && suggestedScore !== null ? totalScore - Math.round(suggestedScore) : 0
 
   const handleDimensionChange = (key: keyof DimensionScores, value: number[]) => {
-    setDimensionScores(prev => ({ ...prev, [key]: value[0] }))
-    setHasChanges(true)
+    setEntered(prev => ({ ...prev, [key]: value[0] }))
+  }
+
+  // An untouched slider sits at 0, so choosing 0 doesn't change its value.
+  const confirmDimension = (key: keyof DimensionScores) => {
+    setEntered(prev => (prev[key] === undefined ? { ...prev, [key]: 0 } : prev))
   }
 
   const handleReset = () => {
     if (suggestedDimensionScores) {
-      setDimensionScores(suggestedDimensionScores)
-      setHasChanges(currentDimensionScores !== null)
+      setEntered(suggestedDimensionScores)
     }
   }
 
   const handleSave = async () => {
-    if (reasonRequired) return
+    if (reasonRequired || totalScore === null || !dimensionScores) return
     setSaving(true)
     try {
       await onSave({
@@ -96,7 +103,6 @@ export function ScoringPanel({
         dimensionScores,
         teacherNotes: notes,
       })
-      setHasChanges(false)
     } finally {
       setSaving(false)
     }
@@ -109,7 +115,11 @@ export function ScoringPanel({
           <div>
             <CardTitle className="text-base">Scoring</CardTitle>
             <CardDescription>
-              {currentScore !== null ? 'Graded' : 'Not yet graded'}
+              {currentScore === null
+                ? 'Not yet graded'
+                : currentDimensionScores
+                  ? 'Graded'
+                  : 'Graded before the transcript arrived'}
             </CardDescription>
           </div>
           {suggestedScore !== null && (
@@ -120,20 +130,35 @@ export function ScoringPanel({
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
+        {!showSuggestion && (
+          <p className="flex items-start gap-2 text-sm text-muted-foreground">
+            <EyeOff className="w-4 h-4 mt-0.5 shrink-0" />
+            Score the work yourself first. The app&apos;s suggestion appears after you save.
+          </p>
+        )}
+
         {/* Total Score */}
         <div className="text-center p-4 rounded-lg bg-gradient-to-br from-accent to-accent/60 border border-primary/20">
-          <div className="text-4xl font-bold text-primary">{totalScore}%</div>
-          <div className={`text-sm font-medium ${interpretation.color}`}>
-            {interpretation.label}
-          </div>
-          <p className="text-xs text-muted-foreground mt-1">
-            {interpretation.description}
-          </p>
+          <div className="text-4xl font-bold text-primary">{totalScore === null ? '—' : `${totalScore}%`}</div>
+          {interpretation ? (
+            <>
+              <div className={`text-sm font-medium ${interpretation.color}`}>
+                {interpretation.label}
+              </div>
+              <p className="text-xs text-muted-foreground mt-1">
+                {interpretation.description}
+              </p>
+            </>
+          ) : (
+            <p className="text-xs text-muted-foreground mt-1" role="status">
+              {unset} of {DIMENSIONS.length} scores left to set
+            </p>
+          )}
           {weak.length > 0 && (
             <p className="text-xs font-medium text-warning mt-1">
               {/* Not "held back by": at a 10% weight a weak dimension may cost only a few points. */}
               Low score in:{' '}
-              {weak.map(key => `${DIMENSION_LABELS[key]} (${dimensionScores[key]}%)`).join(', ')}
+              {weak.map(key => `${DIMENSION_LABELS[key]} (${entered[key]}%)`).join(', ')}
             </p>
           )}
         </div>
@@ -157,13 +182,15 @@ export function ScoringPanel({
             )}
           </div>
 
-          {(Object.keys(DIMENSION_LABELS) as Array<keyof DimensionScores>).map((key) => (
+          {DIMENSIONS.map((key) => (
             <div key={key} className="space-y-1">
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">{DIMENSION_LABELS[key]}</span>
-                <span className="font-medium tabular-nums w-12 text-right">
-                  {dimensionScores[key]}%
-                </span>
+                {entered[key] === undefined ? (
+                  <span className="text-muted-foreground">Not set</span>
+                ) : (
+                  <span className="font-medium tabular-nums w-12 text-right">{entered[key]}%</span>
+                )}
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-xs text-muted-foreground w-6">
@@ -171,8 +198,13 @@ export function ScoringPanel({
                 </span>
                 <Slider
                   aria-label={DIMENSION_LABELS[key]}
-                  value={[dimensionScores[key]]}
+                  aria-valuetext={entered[key] === undefined ? 'Not set' : `${entered[key]}%`}
+                  value={[entered[key] ?? 0]}
                   onValueChange={(v) => handleDimensionChange(key, v)}
+                  onPointerUp={() => confirmDimension(key)}
+                  onKeyDown={(e) => {
+                    if (SLIDER_KEYS.includes(e.key)) confirmDimension(key)
+                  }}
                   max={100}
                   step={5}
                   className="flex-1"
@@ -192,7 +224,6 @@ export function ScoringPanel({
             value={notes}
             onChange={(e) => {
               setNotes(e.target.value)
-              setHasChanges(true)
             }}
             placeholder="Add notes about this submission..."
             rows={3}
@@ -209,7 +240,7 @@ export function ScoringPanel({
         {/* Save Button */}
         <Button
           onClick={handleSave}
-          disabled={saving || reasonRequired}
+          disabled={saving || reasonRequired || unset > 0}
           className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
         >
           <Save className="w-4 h-4 mr-2" />

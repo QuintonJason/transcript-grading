@@ -37,6 +37,7 @@ import {
 import { formatDateTime } from '@/lib/utils'
 import { parseRubricSnapshot } from '@/lib/scorer/rubric'
 import { suggestionStaleness } from '@/lib/scorer/pipeline'
+import { canShowSuggestion } from '@/lib/scorer/blind-grading'
 import { parseGradeRecords, type GradeRecord } from '@/lib/scorer/grade-record'
 import type { Submission, Assignment, DimensionScores, RubricConfig, CodeSmellSignalResult, CurriculumScopeFlag } from '@/lib/db/schema'
 import type { ParsedChat, CodeBlock } from '@/lib/parser/chatgpt'
@@ -152,6 +153,8 @@ export default function SubmissionReviewPage() {
           ? body.previousAiLikelihoodScore === body.aiLikelihoodScore
             ? `Unchanged at ${body.aiLikelihoodScore}`
             : `AI-likelihood ${body.previousAiLikelihoodScore ?? '—'} → ${body.aiLikelihoodScore}`
+          : !canShowSuggestion(sub)
+          ? 'Recomputed. The suggestion appears after you grade.'
           : body.previousSuggestedScore === body.suggestedScore
           ? `Unchanged at ${body.suggestedScore}%`
           : `Suggested score ${body.previousSuggestedScore ?? '—'}% → ${body.suggestedScore}%`
@@ -179,6 +182,7 @@ export default function SubmissionReviewPage() {
     }
 
     const updated = await res.json()
+    setRescoreNote('')
     setSubmission(prev => prev ? {
       ...prev,
       finalScore: updated.finalScore,
@@ -621,14 +625,14 @@ export default function SubmissionReviewPage() {
                         </p>
                         {stale.includes('rules') && (
                           <p>
-                            Scoring has improved since this was scored, so the suggestion below may
+                            Scoring has improved since this was scored, so the suggestion may
                             disagree with the AI-use summary, which always uses the current rules.
                           </p>
                         )}
                         {stale.includes('rubric') && (
                           <p>
                             {scoredUnder
-                              ? "The assignment's weights have changed since this was scored, so the suggestion below does not reflect the weights now shown."
+                              ? "The assignment's weights have changed since this was scored, so the suggestion does not reflect the weights now shown."
                               : 'This submission was scored before the rubric was recorded, so its suggestion cannot be checked against the current weights.'}
                           </p>
                         )}
@@ -638,6 +642,7 @@ export default function SubmissionReviewPage() {
                   </div>
                 )}
                 <ScoringPanel
+                  showSuggestion={canShowSuggestion(submission)}
                   suggestedScore={submission.suggestedScore}
                   suggestedDimensionScores={submission.parsedSuggestedDimensionScores}
                   currentScore={submission.finalScore}

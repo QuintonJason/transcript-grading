@@ -215,7 +215,11 @@ Score each rubric dimension from 0% to 100%, in steps of 5. The app combines the
 | 40-59% | Needs Improvement |
 | 0-39% | Poor |
 
-**The sliders start at the app's suggestion, so decide your own scores before you look at it.** Read the transcript and code, write down a score for each dimension, then set the sliders. If your total is 10 or more points from the suggestion, the app asks you to write down why.
+**The app's suggestion stays hidden until you save your own grade.** Every slider starts at **Not set**. Read the transcript and code, set all six, then save. To give a 0, click the left end of the slider, or select it and press the left arrow key.
+
+After you save, the suggestion appears. If your total is 10 or more points away, the app asks you to write down why. You can still change your grade, and the grade record keeps the earlier one.
+
+If you graded a student before their transcript arrived, the suggestion stays hidden until you score the transcript too.
 
 The suggestion counts things like questions, message length and certain words. It doesn't judge understanding, so watch for these:
 
@@ -415,7 +419,7 @@ a.click();
 
 This will download a `grades.csv` file you can open in Excel or Google Sheets.
 
-> **Grade everyone first.** Students marked Pending show the app's suggested score with a `~`, and that isn't a grade.
+> **Grade everyone first.** Students marked Pending have no grade yet, so their score is a dash.
 
 > **Future Feature:** A built-in "Export CSV" button is planned for a future update.
 
@@ -454,7 +458,7 @@ See OpenAI's [export instructions](https://help.openai.com/en/articles/7260999-e
 1. **Set Clear Expectations** - Give students the handout before they start, not when work is due
 2. **Adjust Rubric Weights** - Match weights to assignment learning objectives
 3. **Use Sample Submissions** - Review the sample files in `/docs/` to understand the format
-4. **Grade Consistently** - Score the work yourself before looking at the suggestion. In a larger class, re-check the first few at the end
+4. **Grade Consistently** - Use the same standard for everyone. In a larger class, re-check the first few at the end
 
 ### For Students
 

@@ -31,7 +31,7 @@ export interface GradeRecord {
   /** The teacher's dimension scores, if the grade came from the rubric sliders. */
   dimensionScores: DimensionScores | null
   teacherNotes: string | null
-  /** The suggestion beside which the grade was given, and whether it was outdated. */
+  /** The app's suggestion when the grade was saved (hidden for a first grade), and whether it was outdated. */
   suggestedScore: number | null
   suggestedDimensionScores: DimensionScores | null
   suggestionStale: StaleReason[]

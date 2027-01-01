@@ -40,6 +40,16 @@ describe('gradingConsistency', () => {
     expect(c.unrecorded).toBe(1)
   })
 
+  it('counts grades far from the suggestion that still have no reason', () => {
+    const c = gradingConsistency([
+      submission({ finalScore: 90, suggestedScore: 50, teacherNotes: 'Explained it in person' }),
+      submission({ finalScore: 90, suggestedScore: 50, teacherNotes: ' ' }),
+      submission({ finalScore: 55, suggestedScore: 50 }),
+    ])
+    expect(c.departed).toBe(2)
+    expect(c.departedWithoutReason).toBe(1)
+  })
+
   it('lists the scoring rules current grades were given under', () => {
     const c = gradingConsistency([
       submission({ finalScore: 70, gradeRecords: record('v2', 70) }),
