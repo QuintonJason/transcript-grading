@@ -176,7 +176,7 @@ export default function ReportPage() {
             {/* Distribution */}
             {data.stats.graded > 0 && (
               <div className="mt-4">
-                <h4 className="text-sm font-medium mb-2">Score Distribution</h4>
+                <h3 className="text-sm font-medium mb-2">Score Distribution</h3>
                 <div className="flex items-end gap-1 h-20">
                   {data.stats.distribution.map((d, i) => {
                     const maxCount = Math.max(...data.stats.distribution.map(x => x.count))

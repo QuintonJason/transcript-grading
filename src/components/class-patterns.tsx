@@ -65,7 +65,7 @@ function PatternList({
   const shared = patterns.filter(p => total <= 2 || p.students.length >= 2)
   return (
     <div>
-      <h4 className="text-sm font-semibold mb-3">{heading}</h4>
+      <h3 className="text-sm font-semibold mb-3">{heading}</h3>
       {shared.length === 0 ? (
         <p className="text-sm text-muted-foreground">Nothing shared by more than one student.</p>
       ) : (
