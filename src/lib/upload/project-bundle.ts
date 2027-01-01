@@ -55,16 +55,39 @@ export function isSkippedDir(name: string): boolean {
 }
 
 export function isProjectCodeFile(path: string, size = 0): boolean {
-  if (size > MAX_FILE_BYTES) return false
+  return skipReason(path, size) === null
+}
 
+/** A file left out of an upload, and why. */
+export interface SkippedFile {
+  /** The file, or the whole folder when everything in it is left out. */
+  path: string
+  reason: string
+  /** Something went wrong, as opposed to a file that's always left out. */
+  failed: boolean
+}
+
+/** Why a file isn't taken as the student's code, or null when it is. */
+export function skipReason(path: string, size = 0): SkippedFile | null {
   const segments = path.split('/').filter(Boolean)
   const fileName = segments[segments.length - 1] ?? ''
-  if (segments.some(isSkippedDir)) return false
-  if (SKIP_FILES.has(fileName) || /\.min\.(js|css)$/i.test(fileName)) return false
-  if (THIRD_PARTY_FILE.test(fileName)) return false
+  const skip = (reason: string, failed = false) => ({ path, reason, failed })
 
-  return CODE_EXTENSIONS.has(extension(fileName))
+  const skippedAt = segments.findIndex(isSkippedDir)
+  if (skippedAt !== -1) {
+    return { path: segments.slice(0, skippedAt + 1).join('/'), reason: 'Hidden, dependency or build files', failed: false }
+  }
+  if (SKIP_FILES.has(fileName) || /\.min\.(js|css)$/i.test(fileName) || THIRD_PARTY_FILE.test(fileName)) {
+    return skip('Libraries and generated files')
+  }
+  if (/\.zip$/i.test(fileName)) return skip("A zip inside a zip can't be opened. Unzip it first", true)
+  if (/\.(rar|7z|tar|gz|tgz)$/i.test(fileName)) return skip("Only .zip archives can be opened", true)
+  if (!CODE_EXTENSIONS.has(extension(fileName))) return skip('Not code, such as images and PDFs')
+  if (size > MAX_FILE_BYTES) return skip(`Code files over ${MAX_FILE_BYTES / 1000} KB`)
+  return null
 }
+
+export const NOT_TEXT = "Can't be read as text. Save it as UTF-8 and upload it again"
 
 /** Text content of a file, or null when it is binary. */
 export function decodeText(bytes: Uint8Array): string | null {
@@ -80,18 +103,29 @@ export function expandZip(
   zipName: string,
   bytes: Uint8Array,
   accept: FileFilter = isProjectCodeFile
-): ProjectFile[] {
+): { files: ProjectFile[]; skipped: SkippedFile[] } {
   const prefix = zipName.replace(/\.zip$/i, '')
+  const files: ProjectFile[] = []
+  const skipped: SkippedFile[] = []
+
   const entries = unzipSync(bytes, {
-    filter: file => !file.name.endsWith('/') && accept(file.name, file.originalSize),
+    filter: file => {
+      if (file.name.endsWith('/')) return false
+      if (accept(file.name, file.originalSize)) return true
+      const skip = skipReason(file.name, file.originalSize)
+      if (skip) skipped.push({ ...skip, path: `${prefix}/${skip.path}` })
+      return false
+    },
   })
 
-  const files: ProjectFile[] = []
   for (const [name, data] of Object.entries(entries)) {
+    const path = `${prefix}/${name}`
     const content = decodeText(data)
-    if (content !== null) files.push({ path: `${prefix}/${name}`, content })
+    if (content === null) skipped.push({ path, reason: NOT_TEXT, failed: true })
+    else files.push({ path, content })
   }
-  return files
+  if (files.length === 0) skipped.push({ path: zipName, reason: 'Nothing in this zip can be used', failed: true })
+  return { files, skipped }
 }
 
 /** Flatten a project into the single string a submission stores. */

@@ -6,7 +6,7 @@
  * pick are never sent to the server or saved.
  */
 
-import { parseConversation } from '../parser/chatgpt'
+import { parseConversation, smartParse } from '../parser/chatgpt'
 
 export interface ConversationInfo {
   /** Position in the export, which is how a pick is remembered: titles repeat. */
@@ -29,6 +29,8 @@ export interface ChatUpload {
   /** Null when the file isn't a ChatGPT export, so there is nothing to choose between. */
   listing: ConversationListing | null
   picked: number[]
+  /** Why no conversation can be read from the file. Null when one can. */
+  problem: string | null
 }
 
 type RawConversation = Parameters<typeof parseConversation>[0]
@@ -48,6 +50,16 @@ function rawConversations(content: string): unknown[] | null {
 
 function isConversation(value: unknown): boolean {
   return typeof value === 'object' && value !== null && 'mapping' in value
+}
+
+/**
+ * Whether a file holds ChatGPT conversations. Such a file must never be taken as a
+ * student's code: that would save every conversation in it, with nobody choosing.
+ */
+export function isChatExport(content: string): boolean {
+  if (!content.includes('"mapping"')) return false
+  // A cut-off export isn't valid JSON, but the messages in it are just as private.
+  return rawConversations(content) !== null || (/^\s*[[{]/.test(content) && content.includes('"author"'))
 }
 
 export function listConversations(content: string): ConversationListing | null {
@@ -79,7 +91,24 @@ export function defaultPicks(listing: ConversationListing | null): number[] {
 
 export function readChatUpload(name: string, content: string): ChatUpload {
   const listing = listConversations(content)
-  return { name, content, listing, picked: defaultPicks(listing) }
+  return { name, content, listing, picked: defaultPicks(listing), problem: chatProblem(content, listing) }
+}
+
+function chatProblem(content: string, listing: ConversationListing | null): string | null {
+  if (listing) return listing.conversations.length > 0 ? null : 'Every conversation in it is empty or damaged'
+  try {
+    JSON.parse(content)
+  } catch {
+    return "It isn't a complete JSON file, so it may have been cut off or edited"
+  }
+  try {
+    // The simple format takes any list, so check that it holds messages.
+    const messages = smartParse(content).flatMap(chat => chat.messages)
+    if (messages.some(m => m.role && typeof m.content === 'string')) return null
+  } catch {
+    // Not a chat in any format; reported below.
+  }
+  return "It isn't a ChatGPT export"
 }
 
 /** Whether the teacher still has to choose before this file can be used. */
