@@ -12,7 +12,10 @@ import { Textarea } from '@/components/ui/textarea'
 import { Badge } from '@/components/ui/badge'
 import { CodeUpload } from '@/components/code-upload'
 import { ConversationPicker } from '@/components/conversation-picker'
-import { needsPick, pickedContent, readChatUpload, type ChatUpload } from '@/lib/upload/conversations'
+import { UploadReport } from '@/components/upload-report'
+import { readChatFiles } from '@/lib/upload/chat-files'
+import { needsPick, pickedContent, type ChatUpload } from '@/lib/upload/conversations'
+import type { SkippedFile } from '@/lib/upload/project-bundle'
 import {
   ArrowLeft,
   Upload,
@@ -33,28 +36,21 @@ export default function SubmitPage() {
   const [submissionMode, setSubmissionMode] = useState<SubmissionMode>('chat')
   const [studentName, setStudentName] = useState('')
   const [chatFiles, setChatFiles] = useState<ChatUpload[]>([])
+  const [badChatFiles, setBadChatFiles] = useState<SkippedFile[]>([])
   const [codeContent, setCodeContent] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
   const handleChatUpload = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files
-    if (!files) return
-
-    for (const file of Array.from(files)) {
-      try {
-        const content = await file.text()
-        // Validate JSON
-        JSON.parse(content)
-        const upload = readChatUpload(file.name, content)
-        setChatFiles(prev => [...prev, upload])
-      } catch {
-        setError(`Invalid JSON file: ${file.name}`)
-      }
-    }
-
-    // Reset input
+    const files = Array.from(e.target.files ?? [])
+    // Reset the input, so the same file can be chosen again once it's fixed.
     e.target.value = ''
+    if (files.length === 0) return
+
+    setBadChatFiles([])
+    const { uploads, failed } = await readChatFiles(files)
+    setChatFiles(prev => [...prev, ...uploads])
+    setBadChatFiles(failed)
   }, [])
 
   const removeChatFile = (index: number) => {
@@ -109,11 +105,17 @@ export default function SubmitPage() {
                 finalCode: codeContent.trim() || null,
               }
         ),
+      }).catch(() => {
+        throw new Error("Couldn't reach the app, so nothing was saved. Check that it's running, then submit again.")
       })
 
+      // An expired session redirects to the login page.
+      if (res.redirected) {
+        throw new Error("You're signed out, so nothing was saved. Sign in from another tab, then submit again here.")
+      }
       if (!res.ok) {
-        const data = await res.json()
-        throw new Error(data.error || 'Failed to create submission')
+        const data = await res.json().catch(() => null)
+        throw new Error(data?.error || "The submission couldn't be saved. Try again.")
       }
 
       const submission = await res.json()
@@ -297,6 +299,9 @@ export default function SubmitPage() {
                   </p>
                 </div>
               </FilePicker>
+              <div role="alert">
+                <UploadReport skipped={badChatFiles} />
+              </div>
             </CardContent>
           </Card>
           )}
@@ -327,8 +332,8 @@ export default function SubmitPage() {
           </Card>
 
           {error && (
-            <div className="flex items-center gap-2 text-sm text-destructive bg-destructive/10 p-3 rounded-lg mb-6">
-              <AlertCircle className="w-4 h-4" />
+            <div role="alert" className="flex items-center gap-2 text-sm text-destructive bg-destructive/10 p-3 rounded-lg mb-6">
+              <AlertCircle className="w-4 h-4 shrink-0" />
               {error}
             </div>
           )}
