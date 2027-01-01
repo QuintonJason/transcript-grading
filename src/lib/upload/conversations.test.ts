@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { smartParse } from '../parser/chatgpt'
-import { listConversations, needsPick, pickedContent, readChatUpload } from './conversations'
+import { isChatExport, listConversations, needsPick, pickedContent, readChatUpload } from './conversations'
 
 const conversation = (title: string, text: string) => ({
   id: title,
@@ -83,5 +83,24 @@ describe('choosing conversations', () => {
     expect(upload.listing).toBeNull()
     expect(needsPick(upload)).toBe(false)
     expect(pickedContent(upload)).toBe(content)
+  })
+})
+
+describe('isChatExport', () => {
+  it('recognizes an export, even one that was cut off, but not ordinary code', () => {
+    expect(isChatExport('[{"title":"a","mapping":{}}]')).toBe(true)
+    expect(isChatExport('[{"title":"a","mapping":{"x":{"message":{"author":{"role":"user"')).toBe(true)
+    expect(isChatExport('{"mapping":{"a":1')).toBe(false)
+    expect(isChatExport('<p>"mapping" and "author"</p>')).toBe(false)
+  })
+})
+
+describe('chat files that cannot be read', () => {
+  it('says whether the file is damaged, another kind of file, or empty', () => {
+    expect(readChatUpload('a.json', '[{"mapping":').problem).toMatch(/cut off/)
+    expect(readChatUpload('a.json', '{"name":"my-app"}').problem).toMatch(/isn't a ChatGPT export/)
+    expect(readChatUpload('a.json', '[{"cat":"Tom"}]').problem).toMatch(/isn't a ChatGPT export/)
+    expect(readChatUpload('a.json', '[{"role":"user","content":"hi"}]').problem).toBeNull()
+    expect(readChatUpload('a.json', '[{"mapping":{}}]').problem).toMatch(/empty or damaged/)
   })
 })

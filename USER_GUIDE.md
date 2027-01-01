@@ -158,6 +158,9 @@ Li Wei,li_wei/chat.json,li_wei/index.html
 - `code_file` can be a file, folder or zip. Leave it blank to use the folder named after the student.
 - A row marked **Choose chats** has a file with several conversations. Tick the ones to save. Until you do, that row isn't imported.
 - A row marked **Needs review** isn't imported, because the app can't tell whose file it is. To settle it, put the paths of that student's chat and code in the CSV.
+- A row marked **Missing Chat**, **Missing Code** or **Can't read chat** isn't imported. The row says which file is the problem and why. Fix it, upload the file again, and import: students already imported won't be added twice, as long as you stay on the page.
+- Under **Files**, the app lists uploads it couldn't use, such as a damaged zip. Open **Skipped** to see what it always leaves out: images, libraries, and code files over 200 KB.
+- Files that don't match any student are listed below the preview. A chat file in a student's folder is only used if the CSV names it.
 - Check the file names shown for each student before you import.
 
 ---

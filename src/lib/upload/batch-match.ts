@@ -8,7 +8,8 @@
  * teacher to review: a wrong guess grades one student on another's transcript.
  */
 
-import { basename, isProjectCodeFile, isSkippedDir, type ProjectFile } from './project-bundle'
+import { basename, isProjectCodeFile, isSkippedDir, type ProjectFile, type SkippedFile } from './project-bundle'
+import { isChatExport } from './conversations'
 
 export interface BatchRow {
   studentName: string
@@ -21,10 +22,14 @@ export interface BatchRow {
 export interface BatchMatch {
   chatFiles: ProjectFile[]
   codeFiles: ProjectFile[]
+  /** Chat files the CSV names that aren't among the uploads. */
+  missingChats: string[]
   /** The CSV named code that isn't among the uploads. */
   missingCode: boolean
   /** Why the files can't be tied to this student for certain. Null when they can. */
   review: string | null
+  /** The files the row couldn't decide between. */
+  unsure: ProjectFile[]
 }
 
 /** Chat exports are often several MB, so .json is let through the size cap. */
@@ -65,8 +70,27 @@ export function matchBatch(rows: BatchRow[], files: ProjectFile[]): BatchMatch[]
     else if (code.unsure.length > 0) review = `Can't tell which code is this student's: ${listPaths(code.unsure)}`
     else if (shared.length > 0) review = `More than one student is matched to ${listPaths(shared)}`
 
-    return { chatFiles: chats.flatMap(r => r.files), codeFiles: code.files, missingCode, review }
+    return {
+      chatFiles: chats.flatMap(r => r.files),
+      codeFiles: code.files,
+      missingChats: chats.filter(r => r.files.length === 0 && r.unsure.length === 0).map(r => r.ref),
+      missingCode,
+      review,
+      unsure: [...unsureChats, ...code.unsure],
+    }
   })
+}
+
+/** Uploaded files that no row uses or is unsure about, so nothing sent in goes unnoticed. */
+export function unusedFiles(matches: BatchMatch[], files: ProjectFile[]): ProjectFile[] {
+  const used = new Set(matches.flatMap(m => [...m.chatFiles, ...m.codeFiles, ...m.unsure]).map(f => f.path))
+  return files.filter(f => !used.has(f.path))
+}
+
+/** What to tell the teacher about a file the CSV names: skipped for a reason, or never uploaded. */
+export function missingFileMessage(ref: string, skipped: SkippedFile[]): string {
+  const found = skipped.find(s => s.path === ref || s.path.endsWith(`/${ref}`))
+  return found ? `${ref} was left out: ${found.reason}` : `${ref} isn't in the uploaded files`
 }
 
 function resolveRow(row: BatchRow, studentKey: string, allKeys: string[], files: ProjectFile[]) {
@@ -103,10 +127,12 @@ function resolveRow(row: BatchRow, studentKey: string, allKeys: string[], files:
     .split(';')
     .map(ref => ref.trim())
     .filter(Boolean)
-    .map(ref => resolveFile(ref, files))
+    .map(ref => ({ ref, ...resolveFile(ref, files) }))
 
   const chatPaths = new Set(chats.flatMap(r => [...r.files, ...r.unsure].map(f => f.path)))
-  const codePool = files.filter(f => !chatPaths.has(f.path) && isProjectCodeFile(f.path, f.content.length))
+  const codePool = files.filter(
+    f => !chatPaths.has(f.path) && isProjectCodeFile(f.path, f.content.length) && !isChatExport(f.content)
+  )
   const codeRef = row.codeRef?.trim()
 
   if (!codeRef) {

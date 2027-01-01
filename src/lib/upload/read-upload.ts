@@ -8,14 +8,17 @@ import {
   expandZip,
   isProjectCodeFile,
   isSkippedDir,
+  NOT_TEXT,
+  skipReason,
   type FileFilter,
   type ProjectFile,
+  type SkippedFile,
 } from './project-bundle'
 
 export interface ReadResult {
   files: ProjectFile[]
-  /** Names of files left out: binaries, images, vendored or oversized files. */
-  skipped: string[]
+  /** Files left out, each listed once: a skipped folder counts as one. */
+  skipped: SkippedFile[]
 }
 
 interface PathedFile {
@@ -42,52 +45,72 @@ export async function readDataTransfer(dt: DataTransfer, accept?: FileFilter): P
   if (entries.length === 0) return readFileList(dt.files, accept)
 
   const pathed: PathedFile[] = []
-  for (const entry of entries) pathed.push(...(await walkEntry(entry, '')))
-  return readPathedFiles(pathed, accept)
+  const skipped: SkippedFile[] = []
+  for (const entry of entries) pathed.push(...(await walkEntry(entry, '', skipped)))
+  return readPathedFiles(pathed, accept, skipped)
 }
 
 async function readPathedFiles(
   pathed: PathedFile[],
-  accept: FileFilter = isProjectCodeFile
+  accept: FileFilter = isProjectCodeFile,
+  alreadySkipped: SkippedFile[] = []
 ): Promise<ReadResult> {
   const files: ProjectFile[] = []
-  const skipped: string[] = []
+  const skipped = [...alreadySkipped]
 
   for (const { path, file } of pathed) {
     if (/\.zip$/i.test(path)) {
       try {
-        const zipPath = path.replace(/\.zip$/i, '')
-        files.push(...expandZip(zipPath, new Uint8Array(await file.arrayBuffer()), accept))
+        const zip = expandZip(path, new Uint8Array(await file.arrayBuffer()), accept)
+        files.push(...zip.files)
+        skipped.push(...zip.skipped)
       } catch {
-        skipped.push(path)
+        skipped.push({ path, reason: "This zip can't be opened. It may be damaged or have a password", failed: true })
       }
       continue
     }
 
     if (!accept(path, file.size)) {
-      skipped.push(path)
+      const skip = skipReason(path, file.size)
+      if (skip) skipped.push(skip)
       continue
     }
 
-    const content = decodeText(new Uint8Array(await file.arrayBuffer()))
-    if (content === null) skipped.push(path)
-    else files.push({ path, content })
+    try {
+      const content = decodeText(new Uint8Array(await file.arrayBuffer()))
+      if (content === null) skipped.push({ path, reason: NOT_TEXT, failed: true })
+      else files.push({ path, content })
+    } catch {
+      skipped.push({ path, reason: CANT_OPEN, failed: true })
+    }
   }
 
-  return { files, skipped }
+  return { files, skipped: Array.from(new Map(skipped.map(s => [s.path, s])).values()) }
 }
 
-async function walkEntry(entry: FileSystemEntry, parent: string): Promise<PathedFile[]> {
+const CANT_OPEN = "Your browser couldn't open it. Check that it's downloaded to this computer"
+
+async function walkEntry(entry: FileSystemEntry, parent: string, skipped: SkippedFile[]): Promise<PathedFile[]> {
   const path = parent ? `${parent}/${entry.name}` : entry.name
 
   if (entry.isFile) {
-    const file = await new Promise<File>((resolve, reject) =>
-      (entry as FileSystemFileEntry).file(resolve, reject)
-    )
-    return [{ path, file }]
+    try {
+      const file = await new Promise<File>((resolve, reject) =>
+        (entry as FileSystemFileEntry).file(resolve, reject)
+      )
+      return [{ path, file }]
+    } catch {
+      skipped.push({ path, reason: CANT_OPEN, failed: true })
+      return []
+    }
   }
 
-  if (!entry.isDirectory || isSkippedDir(entry.name)) return []
+  if (!entry.isDirectory) return []
+  if (isSkippedDir(entry.name)) {
+    const skip = skipReason(path)
+    if (skip) skipped.push(skip)
+    return []
+  }
 
   const reader = (entry as FileSystemDirectoryEntry).createReader()
   const children: FileSystemEntry[] = []
@@ -100,6 +123,6 @@ async function walkEntry(entry: FileSystemEntry, parent: string): Promise<Pathed
     children.push(...page)
   }
 
-  const nested = await Promise.all(children.map(child => walkEntry(child, path)))
+  const nested = await Promise.all(children.map(child => walkEntry(child, path, skipped)))
   return nested.flat()
 }

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { zipSync, strToU8 } from 'fflate'
-import { bundleProject, expandZip, isProjectCodeFile } from './project-bundle'
+import { bundleProject, expandZip, isProjectCodeFile, NOT_TEXT, skipReason } from './project-bundle'
 
 describe('bundleProject', () => {
   it('inlines local stylesheets and scripts into the entry page', () => {
@@ -80,6 +80,21 @@ describe('isProjectCodeFile', () => {
   })
 })
 
+describe('skipReason', () => {
+  it('names a skipped folder once rather than every file in it', () => {
+    expect(skipReason('proj/node_modules/a/index.js')?.path).toBe('proj/node_modules')
+    expect(skipReason('proj/node_modules/b/index.js')?.path).toBe('proj/node_modules')
+  })
+
+  it('tells files that are always left out from ones that need fixing', () => {
+    expect(skipReason('proj/logo.png')?.failed).toBe(false)
+    expect(skipReason('proj/big.js', 500_000)?.reason).toBe('Code files over 200 KB')
+    expect(skipReason('jane.rar')?.failed).toBe(true)
+    expect(skipReason('class/jane.zip')?.failed).toBe(true)
+    expect(skipReason('proj/app.js', 100)).toBeNull()
+  })
+})
+
 describe('expandZip', () => {
   it('extracts code files under the zip name and skips the rest', () => {
     const zip = zipSync({
@@ -87,8 +102,18 @@ describe('expandZip', () => {
       'img/logo.png': new Uint8Array([137, 80, 78, 71, 0]),
       '__MACOSX/._index.html': strToU8('junk'),
     })
-    expect(expandZip('jane_smith.zip', zip)).toEqual([
-      { path: 'jane_smith/index.html', content: '<h1>Hi</h1>' },
+    const { files, skipped } = expandZip('jane_smith.zip', zip)
+    expect(files).toEqual([{ path: 'jane_smith/index.html', content: '<h1>Hi</h1>' }])
+    expect(skipped.map(s => s.path)).toEqual(['jane_smith/img/logo.png', 'jane_smith/__MACOSX'])
+    expect(skipped.some(s => s.failed)).toBe(false)
+  })
+
+  it('reports a zip with nothing usable, and code that is not text', () => {
+    const { files, skipped } = expandZip('li.zip', zipSync({ 'index.html': new Uint8Array([60, 0, 104, 0]) }))
+    expect(files).toEqual([])
+    expect(skipped).toEqual([
+      { path: 'li/index.html', reason: NOT_TEXT, failed: true },
+      { path: 'li.zip', reason: 'Nothing in this zip can be used', failed: true },
     ])
   })
 })

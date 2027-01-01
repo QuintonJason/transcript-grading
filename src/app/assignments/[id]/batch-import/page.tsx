@@ -23,21 +23,21 @@ import {
   Code,
   FolderOpen
 } from 'lucide-react'
-import { basename, bundleProject, type ProjectFile } from '@/lib/upload/project-bundle'
-import { acceptBatchFile, matchBatch, type BatchRow } from '@/lib/upload/batch-match'
+import { UploadReport, count } from '@/components/upload-report'
+import { basename, bundleProject, type ProjectFile, type SkippedFile } from '@/lib/upload/project-bundle'
+import { parseBatchCsv, type BatchCsvRow } from '@/lib/upload/batch-csv'
+import { acceptBatchFile, matchBatch, missingFileMessage, unusedFiles, type BatchMatch } from '@/lib/upload/batch-match'
 import { needsPick, pickedContent, readChatUpload, type ChatUpload } from '@/lib/upload/conversations'
-import { readDataTransfer, readFileList } from '@/lib/upload/read-upload'
+import { readDataTransfer, readFileList, type ReadResult } from '@/lib/upload/read-upload'
 
 // Not in React's input typings, but supported by every current browser.
 const folderPickerProps = { webkitdirectory: '' } as React.InputHTMLAttributes<HTMLInputElement>
 
-interface MatchedSubmission {
+interface MatchedSubmission extends BatchMatch {
+  row: BatchCsvRow
   studentName: string
-  chatFiles: ProjectFile[]
-  codeFiles: ProjectFile[]
   status: 'ready' | 'needs_review' | 'missing_chat' | 'missing_code' | 'imported' | 'error'
   errorMessage?: string
-  reviewReason?: string
 }
 
 export default function BatchImportPage() {
@@ -51,6 +51,9 @@ export default function BatchImportPage() {
   const [matches, setMatches] = useState<MatchedSubmission[]>([])
   // Kept by file, not path, so replacing a file also drops the picks made in the old one.
   const [picks, setPicks] = useState<Map<ProjectFile, number[]>>(new Map())
+  const [skipped, setSkipped] = useState<SkippedFile[]>([])
+  const [uploadNote, setUploadNote] = useState('')
+  const importedKeys = useRef(new Set<string>())
   const readUploads = useRef(new WeakMap<ProjectFile, ChatUpload>())
   const [importing, setImporting] = useState(false)
   const [importResults, setImportResults] = useState<{ success: number; failed: number } | null>(null)
@@ -70,47 +73,16 @@ export default function BatchImportPage() {
       return
     }
 
-    const lines = csvText.trim().split('\n')
-    if (lines.length < 2) {
-      setMatches([])
-      return
-    }
-
-    // Parse header
-    const header = lines[0].toLowerCase().split(',').map(h => h.trim())
-    const nameIdx = header.findIndex(h => h.includes('student') || h.includes('name'))
-    const chatIdx = header.findIndex(h => h.includes('chat'))
-    const codeIdx = header.findIndex(h => h.includes('code'))
-
-    if (nameIdx === -1 || chatIdx === -1) {
-      setMatches([])
-      return
-    }
-
-    // Parse rows
-    const rows: BatchRow[] = []
-    for (let i = 1; i < lines.length; i++) {
-      const cols = parseCSVLine(lines[i])
-      if (cols.length > Math.max(nameIdx, chatIdx)) {
-        rows.push({
-          studentName: cols[nameIdx]?.trim() || '',
-          chatRef: cols[chatIdx]?.trim() || '',
-          codeRef: codeIdx !== -1 ? cols[codeIdx]?.trim() : undefined,
-        })
-      }
-    }
-
-    // Match with uploaded files
-    const named = rows.filter(row => row.studentName)
-    const matched: MatchedSubmission[] = matchBatch(named, files).map((match, i) => {
-      const { chatFiles, codeFiles, missingCode, review } = match
-
+    const { rows } = parseBatchCsv(csvText)
+    const matched: MatchedSubmission[] = matchBatch(rows, files).map((match, i) => {
       let status: MatchedSubmission['status'] = 'ready'
-      if (review) status = 'needs_review'
-      else if (chatFiles.length === 0) status = 'missing_chat'
-      else if (missingCode) status = 'missing_code'
+      // Adding a file matches every row again. Without this, students already imported would be ready to import twice.
+      if (importedKeys.current.has(rows[i].key)) status = 'imported'
+      else if (match.review) status = 'needs_review'
+      else if (match.chatFiles.length === 0 || match.missingChats.length > 0) status = 'missing_chat'
+      else if (match.missingCode) status = 'missing_code'
 
-      return { studentName: named[i].studentName, chatFiles, codeFiles, status, reviewReason: review ?? undefined }
+      return { ...match, row: rows[i], studentName: rows[i].studentName, status }
     })
 
     setMatches(matched)
@@ -122,16 +94,35 @@ export default function BatchImportPage() {
   }, [parseCsvAndMatch])
 
   // Folders and zips arrive as many files; a re-upload replaces files at the same path.
-  const addFiles = useCallback(async (read: Promise<{ files: ProjectFile[] }>) => {
+  const addFiles = useCallback(async (read: Promise<ReadResult>) => {
+    setUploadNote('Reading files...')
     try {
-      const { files: newFiles } = await read
+      const { files: newFiles, skipped: newSkipped } = await read
       setFiles(prev => {
         const byPath = new Map(prev.map(f => [f.path, f]))
         newFiles.forEach(f => byPath.set(f.path, f))
         return Array.from(byPath.values())
       })
+      // A file that was left out before and has now been read isn't a problem any more.
+      setSkipped(prev => {
+        const added = new Set(newFiles.map(f => f.path))
+        const fixed = (s: SkippedFile) =>
+          added.has(s.path) || (/\.zip$/i.test(s.path) && newFiles.some(f => f.path.startsWith(s.path.replace(/\.zip$/i, '/'))))
+        const byPath = new Map(prev.filter(s => !fixed(s)).map(s => [s.path, s]))
+        newSkipped.forEach(s => byPath.set(s.path, s))
+        return Array.from(byPath.values())
+      })
+      const failed = newSkipped.filter(s => s.failed).length
+      setUploadNote(
+        [
+          `Added ${count(newFiles.length, 'file')}`,
+          newSkipped.length > failed && `skipped ${newSkipped.length - failed}`,
+          failed > 0 && `couldn't use ${failed}`,
+        ].filter(Boolean).join(', ') + '.'
+      )
     } catch (e) {
       console.error('Error reading upload:', e)
+      setUploadNote('Nothing was added, because the upload could not be read. Try again.')
     }
   }, [])
 
@@ -155,9 +146,12 @@ export default function BatchImportPage() {
     return { ...upload, picked: picks.get(file) ?? upload.picked }
   }
 
+  const badChats = (match: MatchedSubmission) =>
+    match.status === 'ready' ? match.chatFiles.map(chatUpload).filter(u => u.problem) : []
   const mustPick = (match: MatchedSubmission) =>
-    match.status === 'ready' && match.chatFiles.some(f => needsPick(chatUpload(f)))
-  const canImport = (match: MatchedSubmission) => match.status === 'ready' && !mustPick(match)
+    match.status === 'ready' && badChats(match).length === 0 && match.chatFiles.some(f => needsPick(chatUpload(f)))
+  const canImport = (match: MatchedSubmission) =>
+    match.status === 'ready' && badChats(match).length === 0 && !mustPick(match)
 
   // Remove a file
   const removeFile = (path: string) => {
@@ -186,6 +180,10 @@ export default function BatchImportPage() {
 
       if (res.ok) {
         const data = await res.json()
+
+        readyMatches.forEach((m, i) => {
+          if (data.results?.[i]?.success) importedKeys.current.add(m.row.key)
+        })
 
         // Update match statuses based on results
         setMatches(prev =>
@@ -235,6 +233,11 @@ export default function BatchImportPage() {
   const pickCount = matches.filter(mustPick).length
   const reviewCount = matches.filter(m => m.status === 'needs_review').length
   const importedCount = matches.filter(m => m.status === 'imported').length
+  const fixCount = matches.filter(
+    m => m.status === 'missing_chat' || m.status === 'missing_code' || badChats(m).length > 0
+  ).length
+  const csv = parseBatchCsv(csvText)
+  const unused = matches.length > 0 ? unusedFiles(matches, files) : []
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-accent/30 to-background">
@@ -260,7 +263,7 @@ export default function BatchImportPage() {
       <main className="container mx-auto px-4 py-8">
         <div className="grid lg:grid-cols-2 gap-6">
           {/* Left Column - CSV & Files */}
-          <div className="space-y-6">
+          <div className="min-w-0 space-y-6">
             {/* CSV Input */}
             <Card className="border-0 shadow-lg">
               <CardHeader>
@@ -275,6 +278,7 @@ export default function BatchImportPage() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <Textarea
+                  aria-label="CSV mapping"
                   placeholder="student_name,chat_file,code_file&#10;John Smith,john_chat.json,john_code.html&#10;Jane Doe,jane_chat.json,jane_code.html"
                   value={csvText}
                   onChange={(e) => setCsvText(e.target.value)}
@@ -298,6 +302,19 @@ export default function BatchImportPage() {
                       </span>
                     </Button>
                   </FilePicker>
+                </div>
+                <div role="status" className="text-sm text-destructive empty:hidden">
+                  {csv.problem}
+                  {csv.badLines.length > 0 && (
+                    <>
+                      <p className="font-medium">Left out {count(csv.badLines.length, 'line')} of the CSV</p>
+                      <ul className="mt-1 max-h-32 space-y-1 overflow-y-auto text-xs">
+                        {csv.badLines.map(({ line, reason }) => (
+                          <li key={line} className="[overflow-wrap:anywhere]">Line {line}: {reason}</li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
                 </div>
               </CardContent>
             </Card>
@@ -338,6 +355,10 @@ export default function BatchImportPage() {
                   </FilePicker>
                 </div>
 
+                <p role="status" className="mt-4 text-sm text-muted-foreground empty:hidden">{uploadNote}</p>
+
+                <UploadReport skipped={skipped} />
+
                 {files.length > 0 && (
                   <div className="mt-4 space-y-2 max-h-[200px] overflow-y-auto">
                     {files.map((file) => (
@@ -371,7 +392,7 @@ export default function BatchImportPage() {
           </div>
 
           {/* Right Column - Preview & Import */}
-          <div className="space-y-6">
+          <div className="min-w-0 space-y-6">
             {/* Preview Table */}
             <Card className="border-0 shadow-lg">
               <CardHeader>
@@ -387,13 +408,16 @@ export default function BatchImportPage() {
                   </div>
                   <div className="flex flex-wrap justify-end gap-2">
                     {reviewCount > 0 && (
-                      <Badge variant="caution">{reviewCount} to review</Badge>
+                      <Badge variant="caution" className="whitespace-nowrap">{reviewCount} to review</Badge>
+                    )}
+                    {fixCount > 0 && (
+                      <Badge variant="destructive" className="whitespace-nowrap">{fixCount} to fix</Badge>
                     )}
                     {pickCount > 0 && (
-                      <Badge variant="caution">{pickCount} to choose</Badge>
+                      <Badge variant="caution" className="whitespace-nowrap">{pickCount} to choose</Badge>
                     )}
                     {readyCount > 0 && (
-                      <Badge variant="success">{readyCount} ready</Badge>
+                      <Badge variant="success" className="whitespace-nowrap">{readyCount} ready</Badge>
                     )}
                   </div>
                 </div>
@@ -426,6 +450,12 @@ export default function BatchImportPage() {
                             <Badge variant="caution" className="text-xs">
                               <AlertTriangle className="w-3 h-3 mr-1" />
                               Choose chats
+                            </Badge>
+                          )}
+                          {badChats(match).length > 0 && (
+                            <Badge variant="destructive" className="text-xs">
+                              <AlertTriangle className="w-3 h-3 mr-1" />
+                              Can&apos;t read chat
                             </Badge>
                           )}
                           {canImport(match) && (
@@ -465,9 +495,26 @@ export default function BatchImportPage() {
                             </Badge>
                           )}
                         </div>
-                        {match.reviewReason && (
+                        {(match.status === 'missing_chat' || match.status === 'missing_code') && (
+                          <ul className="mb-2 space-y-1 text-xs [overflow-wrap:anywhere]">
+                            {match.status === 'missing_chat' && !match.row.chatRef && (
+                              <li>The CSV has no chat file for this student.</li>
+                            )}
+                            {[...match.missingChats, ...(match.missingCode ? [match.row.codeRef!] : [])].map(ref => (
+                              <li key={ref}>{missingFileMessage(ref, skipped)}.</li>
+                            ))}
+                            <li>This row won&apos;t be imported until you fix this in the files or the CSV.</li>
+                          </ul>
+                        )}
+                        {badChats(match).map(({ name, problem }) => (
+                          <p key={name} className="mb-2 text-xs [overflow-wrap:anywhere]">
+                            {name} can&apos;t be read. {problem}. This row won&apos;t be imported. Ask the
+                            student for a new export, then upload it here.
+                          </p>
+                        ))}
+                        {match.status === 'needs_review' && match.review && (
                           <p className="mb-2 text-xs break-words">
-                            {match.reviewReason}. This row won&apos;t be imported. To settle it, put the
+                            {match.review}. This row won&apos;t be imported. To settle it, put the
                             paths of this student&apos;s chat and code in the CSV, like jane_smith/conversations.json.
                           </p>
                         )}
@@ -494,6 +541,7 @@ export default function BatchImportPage() {
                         </div>
                         {match.status === 'ready' && match.chatFiles.map(file => {
                           const upload = chatUpload(file)
+                          if (upload.problem) return null
                           return (
                             <div key={file.path} className="mt-2">
                               <ConversationPicker
@@ -510,6 +558,20 @@ export default function BatchImportPage() {
                     ))}
                   </div>
                 )}
+                {unused.length > 0 && (
+                  <div className="mt-4 rounded-lg border border-caution-border bg-caution-soft p-3 text-sm text-caution">
+                    <p className="flex items-start gap-2 font-medium">
+                      <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                      {count(unused.length, "uploaded file isn't", "uploaded files aren't")} matched to any student
+                    </p>
+                    <p className="mt-1 text-xs">These won&apos;t be imported. Check that every student is in the CSV, and that it names every chat file you want.</p>
+                    <ul className="mt-2 max-h-32 space-y-0.5 overflow-y-auto text-xs">
+                      {unused.map(f => (
+                        <li key={f.path} className="[overflow-wrap:anywhere]">{f.path}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </CardContent>
             </Card>
 
@@ -517,7 +579,7 @@ export default function BatchImportPage() {
             <Card className="border-0 shadow-lg">
               <CardContent className="pt-6">
                 {importResults && (
-                  <div className="mb-4 p-4 rounded-lg bg-muted/50">
+                  <div role="status" className="mb-4 p-4 rounded-lg bg-muted/50">
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-medium">Import Complete</span>
                       <div className="space-x-2">
@@ -527,6 +589,12 @@ export default function BatchImportPage() {
                         )}
                       </div>
                     </div>
+                    {importedCount < matches.length && (
+                      <p className="mt-2 text-sm">
+                        {count(matches.length - importedCount, "student isn't", "students aren't")} imported yet. The
+                        list above says why. You can fix those and import again; the rest stay imported.
+                      </p>
+                    )}
                   </div>
                 )}
 
@@ -572,25 +640,4 @@ function commonFolder(files: ProjectFile[]): string {
     while (a && b !== a && !b.startsWith(`${a}/`)) a = a.slice(0, Math.max(a.lastIndexOf('/'), 0))
     return a
   }) || 'the upload'
-}
-
-// Helper function to parse CSV lines (handles quoted values)
-function parseCSVLine(line: string): string[] {
-  const result: string[] = []
-  let current = ''
-  let inQuotes = false
-
-  for (let i = 0; i < line.length; i++) {
-    const char = line[i]
-    if (char === '"') {
-      inQuotes = !inQuotes
-    } else if (char === ',' && !inQuotes) {
-      result.push(current.trim())
-      current = ''
-    } else {
-      current += char
-    }
-  }
-  result.push(current.trim())
-  return result
 }

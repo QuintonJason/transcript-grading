@@ -5,7 +5,8 @@ import { Button } from '@/components/ui/button'
 import { FilePicker } from '@/components/ui/file-picker'
 import { Badge } from '@/components/ui/badge'
 import { Upload, FolderOpen, FileCode, X, Info } from 'lucide-react'
-import { bundleProject, type ProjectFile } from '@/lib/upload/project-bundle'
+import { bundleProject, type ProjectFile, type SkippedFile } from '@/lib/upload/project-bundle'
+import { isChatExport } from '@/lib/upload/conversations'
 import { readDataTransfer, readFileList, type ReadResult } from '@/lib/upload/read-upload'
 
 // Not in React's input typings, but supported by every current browser.
@@ -22,7 +23,7 @@ interface CodeUploadProps {
  */
 export function CodeUpload({ onBundle }: CodeUploadProps) {
   const [files, setFiles] = useState<ProjectFile[]>([])
-  const [skipped, setSkipped] = useState<string[]>([])
+  const [skipped, setSkipped] = useState<SkippedFile[]>([])
   const [dragging, setDragging] = useState(false)
   const [error, setError] = useState('')
 
@@ -43,13 +44,20 @@ export function CodeUpload({ onBundle }: CodeUploadProps) {
     setError('')
     try {
       const result = await read
+      // Saved as code, an export would bring in every conversation without anyone choosing.
+      const chats = result.files.filter(f => isChatExport(f.content))
+      const code = result.files.filter(f => !chats.includes(f))
       update(prev => {
         const byPath = new Map(prev.map(f => [f.path, f]))
-        result.files.forEach(f => byPath.set(f.path, f))
+        code.forEach(f => byPath.set(f.path, f))
         return Array.from(byPath.values())
       })
       setSkipped(result.skipped)
-      if (result.files.length === 0) setError('No code files found in that upload.')
+      if (chats.length > 0) {
+        setError(
+          `Left out ${chats.map(f => f.path).join(', ')}, because it's a chat export. Add it under Chat Export to choose what's saved.`
+        )
+      } else if (code.length === 0) setError('No code files found in that upload.')
     } catch {
       setError('Could not read that upload.')
     }
@@ -117,7 +125,7 @@ export function CodeUpload({ onBundle }: CodeUploadProps) {
         </div>
       </div>
 
-      {error && <p className="text-sm text-destructive">{error}</p>}
+      {error && <p role="alert" className="text-sm text-destructive [overflow-wrap:anywhere]">{error}</p>}
 
       {files.length > 0 && (
         <div className="rounded-lg border">
@@ -159,7 +167,7 @@ export function CodeUpload({ onBundle }: CodeUploadProps) {
                 {bundle.entry && bundle.appended.length > 0 &&
                   `${bundle.appended.length} file(s) aren't linked from ${bundle.entry}; they're kept in a comment at the end so they're still analyzed. `}
                 {skipped.length > 0 &&
-                  `Skipped ${skipped.length} non-code file(s) from the last upload.`}
+                  `Left out ${skipped.length} file(s) or folder(s) from the last upload.`}
               </span>
             </div>
           ) : null}

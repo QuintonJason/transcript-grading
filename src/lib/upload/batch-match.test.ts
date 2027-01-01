@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { acceptBatchFile, matchBatch, type BatchRow } from './batch-match'
+import { acceptBatchFile, matchBatch, missingFileMessage, unusedFiles, type BatchRow } from './batch-match'
 
 const files = [
   { path: 'class/jane_smith/chat.json', content: '{"jane":1}' },
@@ -156,6 +156,52 @@ describe('matchBatch never guesses between students', () => {
       expect(paths(match.chatFiles)).toEqual([`${folder(names[i])}/conversations.json`])
       expect(paths(match.codeFiles)).toEqual([`${folder(names[i])}/index.html`])
     })
+  })
+})
+
+describe('files that would otherwise go unnoticed', () => {
+  it('names a chat file that is missing even when another one was found', () => {
+    const row = matchBatchRow({ studentName: 'Sam', chatRef: 'sam_chat.json; sam_second.json' }, files)
+    expect(paths(row.chatFiles)).toEqual(['sam_chat.json'])
+    expect(row.missingChats).toEqual(['sam_second.json'])
+  })
+
+  it("never saves a chat export as code just because it's in the student's folder", () => {
+    const uploads = [
+      ...files,
+      { path: 'class/jane_smith/old_chats.json', content: '[{"title":"Diary","mapping":{}}]' },
+      { path: 'class/jane_smith/data.json', content: '{"cats":["mapping"]}' },
+    ]
+    const jane = matchBatchRow({ studentName: 'Jane Smith', chatRef: 'chat.json' }, uploads)
+    expect(paths(jane.codeFiles)).toEqual([
+      'class/jane_smith/index.html',
+      'class/jane_smith/style.css',
+      'class/jane_smith/data.json',
+    ])
+    expect(paths(unusedFiles([jane], uploads))).toContain('class/jane_smith/old_chats.json')
+  })
+
+  it('lists uploads no row uses, but not ones a row is unsure about', () => {
+    const uploads = [...files, { path: 'notes.txt', content: 'hi' }]
+    const matches = matchBatch(
+      [
+        { studentName: 'Jane Smith', chatRef: 'chat.json' },
+        { studentName: 'Someone Else', chatRef: 'chat.json' },
+      ],
+      uploads
+    )
+    expect(paths(unusedFiles(matches, uploads))).toEqual([
+      'class/li-wei/index.html',
+      'sam_chat.json',
+      'sam_code.html',
+      'notes.txt',
+    ])
+  })
+
+  it('says why a named file is missing when it was left out of the upload', () => {
+    const skipped = [{ path: 'class/sam/big.js', reason: 'Code files over 200 KB', failed: false }]
+    expect(missingFileMessage('big.js', skipped)).toBe('big.js was left out: Code files over 200 KB')
+    expect(missingFileMessage('other.js', skipped)).toBe("other.js isn't in the uploaded files")
   })
 })
 

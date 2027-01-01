@@ -39,6 +39,7 @@ export function ConversationPicker({ fileName, listing, picked, onChange, disabl
     return (
       <p className="break-words text-xs text-muted-foreground">
         One conversation: {conversations[0].title} ({formatDate(conversations[0].createdAt)})
+        {unreadable > 0 && `. ${unreadable} more ${unreadable === 1 ? 'is' : 'are'} empty or can't be read`}
       </p>
     )
   }
