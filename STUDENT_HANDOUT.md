@@ -30,10 +30,10 @@ The program saves the conversations you submit, your code, your grade and my not
 
 ### What the program can get wrong
 
-The suggestion comes from counting things like questions, message length and certain words. It doesn't understand your work.
+The suggestion comes from counting things like questions, message length and certain words. It doesn't understand your work. If most of your final code matches the AI's, the suggestion is limited, unless the assignment allows AI-written code.
 
 - **It only recognizes English wording.** You can write to the AI in any language. If you don't use English, I'll judge those messages myself.
-- **It can miss good work.** If you hit no errors or needed little help, the suggestion may be too low. Tell me about your process so I can take it into account.
+- **It can miss good work.** If you hit no errors or needed little help, the suggestion may be too low, or there may not be one. Tell me about your process so I can take it into account.
 
 ### If you submit code without a conversation
 

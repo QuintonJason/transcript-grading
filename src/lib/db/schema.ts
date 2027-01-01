@@ -135,6 +135,12 @@ export interface RubricConfig {
   codeReviewEngagement: number
   debuggingProcess: number
   independenceShown: number
+  /**
+   * Students may submit code the AI wrote, so a copied page doesn't limit the
+   * suggested score. Kept with the weights, so it's in the snapshot each score is
+   * stored with. Absent means no.
+   */
+  allowAiCode?: boolean
 }
 
 // Computed metrics type

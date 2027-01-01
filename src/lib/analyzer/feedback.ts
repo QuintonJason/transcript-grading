@@ -7,7 +7,9 @@
  * by rule rather than by a model, so the same submission always reads the same.
  */
 
+import type { RubricConfig } from '../db/schema'
 import { extractCodeBlocks, extractCodeDownloads, type ParsedChat } from '../parser/chatgpt'
+import { isCopiedCodeLimited } from '../scorer/rubric'
 import {
   analyzeModifications,
   detectUnfencedCode,
@@ -144,7 +146,12 @@ const EXAMPLE_MAX_CHARS = 90
 /** Own words this short on top of a paste say nothing about the problem. */
 const BARE_PASTE_MAX_WORDS_CHARS = 30
 
-export function buildAiUseFeedback(chats: ParsedChat[], finalCode: string | null): AiUseFeedback {
+/** Pass the assignment's rubric where there is one: it says whether AI-written code is allowed. */
+export function buildAiUseFeedback(
+  chats: ParsedChat[],
+  finalCode: string | null,
+  rubric: RubricConfig | null = null
+): AiUseFeedback {
   const messages: LocatedMessage[] = chats
     .flatMap((chat, c) => highlightChat(chat).map((m, i) => ({ ...m, anchor: messageAnchor(c, i) })))
     .filter(m => m.role === 'user')
@@ -180,11 +187,15 @@ export function buildAiUseFeedback(chats: ParsedChat[], finalCode: string | null
     chats.flatMap(chat => chat.messages.filter(m => m.role === 'assistant').flatMap(m => extractCodeDownloads(m.content)))
   ).size
 
+  // Questions and reviews about a page the AI wrote aren't the student checking their
+  // own work, so they earn no praise unless the assignment accepts the AI's code.
+  const copied = isCopiedCodeLimited(aiShare, rubric)
+
   const strengths: FeedbackPoint[] = []
   const improvements: FeedbackPoint[] = []
   const quote = quoteFrom(new Set())
 
-  if (questions.length >= 3) {
+  if (!copied && questions.length >= 3) {
     strengths.push({
       id: 'asks-questions', count: questions.length,
       title: 'You ask questions to understand, not just to get code',
@@ -196,7 +207,7 @@ export function buildAiUseFeedback(chats: ParsedChat[], finalCode: string | null
       examples: quote(questions),
     })
   }
-  if (debugging.length >= 2) {
+  if (!copied && debugging.length >= 2) {
     strengths.push({
       id: 'describes-bugs', count: debugging.length,
       title: 'You work through bugs by describing what went wrong',
@@ -208,7 +219,7 @@ export function buildAiUseFeedback(chats: ParsedChat[], finalCode: string | null
       examples: quote(debugging),
     })
   }
-  if (reviews.length >= 1) {
+  if (!copied && reviews.length >= 1) {
     strengths.push({
       id: 'asks-for-review', count: reviews.length,
       title: 'You ask the AI to check code you already have',
@@ -216,7 +227,7 @@ export function buildAiUseFeedback(chats: ParsedChat[], finalCode: string | null
       examples: quote(reviews),
     })
   }
-  if (sharedCode.length >= 2 && barePastes.length < sharedCode.length / 2) {
+  if (!copied && sharedCode.length >= 2 && barePastes.length < sharedCode.length / 2) {
     strengths.push({
       id: 'shares-code', count: sharedCode.length,
       title: 'You share your own code for context',
@@ -441,6 +452,11 @@ export function parseFindings(stored: string | null | undefined): AiUseFindings 
   } catch {
     return null
   }
+}
+
+/** The share of the final code that matches the AI's, where it was high enough to be a finding. */
+export function storedAiShare(stored: string | null | undefined): number | null {
+  return parseFindings(stored)?.improvements.find(f => f.id === 'mostly-ai-code')?.count ?? null
 }
 
 /**

@@ -90,6 +90,8 @@ Adjust how much each dimension contributes to the final score. The default weigh
 | Debugging Process | 10% | Working through errors with AI assistance |
 | Independence Shown | 10% | Modifying AI code vs. accepting verbatim |
 
+**Students may submit code the AI wrote** is off to begin with. While it's off, the suggested score can't go above 40% if 80% or more of the final code matches the AI's. Turn it on for an assignment where using the AI's code is fine. You can change it later in Assignment Settings, then use **Rescore all**. It never limits your own grade.
+
 > **Tip:** Adjust weights based on assignment goals. For debugging-focused labs, increase "Debugging Process" weight.
 
 ### Step 4: Create Assignment
@@ -227,8 +229,11 @@ If you graded a student before their transcript arrived, the suggestion stays hi
 The suggestion counts things like questions, message length and certain words. It doesn't judge understanding, so watch for these:
 
 - **Other languages:** it only recognizes English wording, so it can score the same work lower in another language. Grade those messages yourself.
-- **Students who needed little help:** never asking for a review scores 10% for Code Review, and having no errors scores 50% for Debugging.
-- **Students who use the right words:** asking for "feedback" and mentioning "errors" raises the score, even if the code was copied. Check Independence and the code comparison.
+- **Students who needed little help:** if the chat shows nothing to score a dimension on, such as no bugs, the suggestion leaves it out and says so. After a single question there's no suggestion at all. Neither says anything about the quality of the work.
+- **Students who handed the work over:** if they asked for a whole feature, or 80% or more of the code is the AI's, nothing is left out. Never asking for a review then lowers the score.
+- **Code from somewhere else:** the app only compares with the AI code in this chat. It can't tell if the code came from another AI tool.
+- **Code the AI wrote in a canvas** shows up in the chat and the comparison. Submissions added before January 2027 don't have it, so add those chats again if a student used one.
+- **Students who use the right words:** asking for "feedback" and mentioning "errors" raises the score. The limit on copied code catches the clearest cases, but check the code comparison.
 
 ---
 

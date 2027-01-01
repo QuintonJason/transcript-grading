@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { Save, RotateCcw, AlertCircle, EyeOff } from 'lucide-react'
-import { interpretScore, needsOverrideReason, weakDimensions } from '@/lib/scorer/rubric'
+import { COPIED_CODE_LIMIT, interpretScore, needsOverrideReason, totalRubricWeight, weakDimensions } from '@/lib/scorer/rubric'
 import type { DimensionScores, RubricConfig, SuggestedDimensionScores } from '@/lib/db/schema'
 
 interface ScoringPanelProps {
@@ -17,6 +17,8 @@ interface ScoringPanelProps {
   showSuggestion: boolean
   suggestedScore: number | null
   suggestedDimensionScores: SuggestedDimensionScores | null
+  /** The share of copied code, when it limited the suggestion. */
+  limitedByCopying: number | null
   currentScore: number | null
   currentDimensionScores: DimensionScores | null
   rubricConfig: RubricConfig
@@ -43,6 +45,7 @@ export function ScoringPanel({
   showSuggestion,
   suggestedScore: storedSuggestion,
   suggestedDimensionScores: storedDimensionSuggestions,
+  limitedByCopying,
   currentScore,
   currentDimensionScores,
   rubricConfig,
@@ -60,7 +63,6 @@ export function ScoringPanel({
 
   // Calculate weighted total
   const calculateTotal = (scores: DimensionScores) => {
-    const totalWeight = Object.values(rubricConfig).reduce((sum, w) => sum + w, 0)
     const weightedSum =
       (scores.problemArticulation * rubricConfig.problemArticulation) +
       (scores.iterationQuality * rubricConfig.iterationQuality) +
@@ -68,7 +70,7 @@ export function ScoringPanel({
       (scores.codeReviewEngagement * rubricConfig.codeReviewEngagement) +
       (scores.debuggingProcess * rubricConfig.debuggingProcess) +
       (scores.independenceShown * rubricConfig.independenceShown)
-    return Math.round(weightedSum / totalWeight)
+    return Math.round(weightedSum / totalRubricWeight(rubricConfig))
   }
 
   const unset = DIMENSIONS.filter(key => entered[key] === undefined).length
@@ -146,6 +148,15 @@ export function ScoringPanel({
         {suggestedDimensionScores && suggestedScore === null && (
           <p className="text-sm text-muted-foreground">
             Not enough in the chat to suggest a score. That says nothing about the work itself.
+          </p>
+        )}
+        {suggestedScore !== null && limitedByCopying !== null && (
+          <p className="flex items-start gap-2 text-sm text-warning">
+            <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+            <span>
+              {limitedByCopying}% of the final code matches the AI&apos;s, so the suggestion can&apos;t go above{' '}
+              {COPIED_CODE_LIMIT}%. If this assignment allows that, change it in Assignment Settings.
+            </span>
           </p>
         )}
         {suggestedScore !== null && leftOut.length > 0 && (

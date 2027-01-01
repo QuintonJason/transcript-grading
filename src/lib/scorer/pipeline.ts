@@ -24,7 +24,7 @@ import { applyIntentOverrides, type IntentOverrides } from '../analyzer/intent-o
  * AI-use summary is computed fresh on every view). score-snapshot.test.ts fails
  * if scores move without a bump.
  */
-export const TRANSCRIPT_SCORER_VERSION = '2027-01-01.2'
+export const TRANSCRIPT_SCORER_VERSION = '2027-01-01.3'
 
 export interface ScoredSubmission {
   metrics: ComputedMetrics
@@ -71,7 +71,7 @@ export function scoreSubmission(
     dimensionScores,
     suggestedScore: totalScore,
     aiCodeSnippets: codeSummaries.flatMap(summary => summary.codeBlocks),
-    aiUseFindings: summarizeFindings(buildAiUseFeedback(parsedChats, finalCode ?? null)),
+    aiUseFindings: summarizeFindings(buildAiUseFeedback(parsedChats, finalCode ?? null, rubricConfig)),
   }
 }
 
