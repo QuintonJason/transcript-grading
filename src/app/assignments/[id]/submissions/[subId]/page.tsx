@@ -13,7 +13,7 @@ import { ChatViewer, type ChatFocus } from '@/components/chat-viewer'
 import { CodeDiff } from '@/components/code-diff'
 import { AiUseSummary } from '@/components/ai-use-summary'
 import { ScoringPanel } from '@/components/scoring-panel'
-import { AiLikelihoodPanel } from '@/components/ai-likelihood-panel'
+import { CodeQuotesPanel } from '@/components/code-quotes-panel'
 import { CurriculumScopePanel } from '@/components/curriculum-scope-panel'
 import { TranscriptRequestPanel } from '@/components/transcript-request-panel'
 import { ManualGradePanel } from '@/components/manual-grade-panel'
@@ -61,7 +61,7 @@ interface SubmissionData extends Submission {
   parsedDimensionScores: DimensionScores | null
   parsedSuggestedDimensionScores: DimensionScores | null
   parsedAiCode: CodeBlock[]
-  parsedAiLikelihoodSignals: CodeSmellSignalResult[]
+  parsedCodeSignals: CodeSmellSignalResult[] | null
   parsedCurriculumScopeFlags: CurriculumScopeFlag[] | null
   parsedGradeRecords: GradeRecord[]
   /** From the API: the transcript or code differs from what the current grade was given on. */
@@ -86,7 +86,7 @@ function hydrateSubmission(sub: SubmissionResponse): SubmissionData {
       ? JSON.parse(sub.suggestedDimensionScores)
       : null,
     parsedAiCode: JSON.parse(sub.aiCodeSnippets || '[]'),
-    parsedAiLikelihoodSignals: sub.aiLikelihoodSignals ? JSON.parse(sub.aiLikelihoodSignals) : [],
+    parsedCodeSignals: sub.aiLikelihoodSignals ? JSON.parse(sub.aiLikelihoodSignals) : null,
     parsedCurriculumScopeFlags: sub.curriculumScopeFlags ? JSON.parse(sub.curriculumScopeFlags) : null,
     parsedGradeRecords: parseGradeRecords(sub.gradeRecords),
   }
@@ -150,9 +150,7 @@ export default function SubmissionReviewPage() {
       setSubmission(hydrateSubmission(sub))
       setRescoreNote(
         sub.submissionMode === 'code_only'
-          ? body.previousAiLikelihoodScore === body.aiLikelihoodScore
-            ? `Unchanged at ${body.aiLikelihoodScore}`
-            : `AI-likelihood ${body.previousAiLikelihoodScore ?? '—'} → ${body.aiLikelihoodScore}`
+          ? 'Code checked again'
           : !canShowSuggestion(sub)
           ? 'Recomputed. The suggestion appears after you grade.'
           : body.previousSuggestedScore === body.suggestedScore
@@ -304,7 +302,7 @@ export default function SubmissionReviewPage() {
                 disabled={rescoring}
                 title={
                   isCodeOnly
-                    ? "Recompute the AI-likelihood signals from this submission's stored code. Your saved grade and notes are not changed."
+                    ? "Check this submission's stored code again. Your saved grade and notes are not changed."
                     : "Recompute the suggested score from this submission's stored transcript. Your saved grade and notes are not changed."
                 }
               >
@@ -591,10 +589,8 @@ export default function SubmissionReviewPage() {
 
             {isCodeOnly ? (
               <>
-                <AiLikelihoodPanel
-                  score={submission.aiLikelihoodScore}
-                  signals={submission.parsedAiLikelihoodSignals}
-                  scorerVersion={submission.aiLikelihoodScorerVersion}
+                <CodeQuotesPanel
+                  signals={submission.parsedCodeSignals}
                   className="border-0 shadow-lg"
                 />
                 <CurriculumScopePanel

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { scoreAiLikelihood, interpretAiLikelihood } from './code-smell'
+import { scoreAiLikelihood, quotedEvidence } from './code-smell'
 
 const AI_LIKE = `
 <!DOCTYPE html>
@@ -119,17 +119,27 @@ describe('scoreAiLikelihood', () => {
   })
 })
 
-describe('interpretAiLikelihood', () => {
-  it('labels the full range without gaps', () => {
-    for (const score of [0, 19, 20, 44, 45, 69, 70, 100]) {
-      expect(interpretAiLikelihood(score).label).toBeTruthy()
-    }
+describe('quotedEvidence', () => {
+  const quotesIn = (code: string) => quotedEvidence(scoreAiLikelihood(code).signals)
+
+  it('shows only words that are in the code', () => {
+    const groups = quotesIn(AI_LIKE + CSS_LIKE)
+    expect(groups.length).toBeGreaterThan(0)
+    for (const quote of groups.flatMap(g => g.quotes)) expect(AI_LIKE + CSS_LIKE).toContain(quote)
   })
 
-  it('never claims certainty', () => {
-    for (const score of [0, 30, 60, 90]) {
-      const { description } = interpretAiLikelihood(score)
-      expect(description.toLowerCase()).not.toMatch(/\bproof\b(?!.*not)/)
-    }
+  it('carries no points or totals', () => {
+    for (const group of quotesIn(AI_LIKE + CSS_LIKE)) expect(Object.keys(group)).toEqual(['id', 'label', 'quotes'])
+  })
+
+  it('shows nothing for code that is only tidy', () => {
+    const tidy = '<link rel="stylesheet" href="a.css">\n<ul>\n' + '  <li>Cats — and dogs — are here</li>\n'.repeat(10) + '</ul>'
+    expect(scoreAiLikelihood(tidy).score).toBeGreaterThan(0)
+    expect(quotesIn(tidy)).toEqual([])
+  })
+
+  it('shortens a very long comment', () => {
+    const [group] = quotesIn(`<!-- This sets ${'x'.repeat(500)} -->`)
+    expect(group.quotes[0]).toHaveLength(201)
   })
 })

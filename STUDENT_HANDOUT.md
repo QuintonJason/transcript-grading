@@ -37,9 +37,9 @@ The suggestion comes from counting things like questions, message length and cer
 
 ### If you submit code without a conversation
 
-The program can also check code for signs that AI may have written it, such as explanatory comments, stock phrases and very even formatting. It may also point out techniques we haven't covered yet.
+The program can also check code for signs that AI may have written it, such as explanatory comments and stock phrases. It may also point out techniques we haven't covered yet.
 
-**These signs are not proof.** Careful students write tidy code too. They won't decide your grade, and I'll talk with you before drawing any conclusion.
+**These signs are not proof.** Students write this way too. They won't decide your grade, and I'll talk with you before drawing any conclusion.
 
 ---
 
