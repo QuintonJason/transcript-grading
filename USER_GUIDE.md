@@ -140,9 +140,9 @@ Click **Submit & Analyze** to process the submission. Transcript will:
 
 ### Code-Only Submissions
 
-Choose **Code only** when there's no transcript. Instead of a suggested score, you'll see an **AI-likelihood** number based on comments, stock phrases and tidy formatting. If you set up the assignment's curriculum scope, you'll also see techniques you haven't taught yet.
+Choose **Code only** when there's no transcript. Instead of a suggested score, you'll see **Quotes to Ask About**: comments and phrases from the code that often appear in AI-written pages. There's no score or rating. If you set up the assignment's curriculum scope, you'll also see techniques you haven't taught yet.
 
-**Don't treat either as proof, or base a grade on them.** Tidy student work can get a high number. Use them only to decide whether to ask a student about their process. The handout tells students these checks exist, so share it before you use them.
+**Don't treat either as proof, or base a grade on them.** Students write this way too, and an empty list doesn't show who wrote the code. Use them only to decide whether to ask a student about their process. The handout tells students these checks exist, so share it before you use them.
 
 ### Adding a Whole Class
 

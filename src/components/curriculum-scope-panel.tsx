@@ -13,7 +13,7 @@ interface CurriculumScopePanelProps {
 
 // Techniques found in the code that the assignment's curriculumScope says aren't
 // taught yet — a falsifiable, syllabus-grounded signal for the integrity track,
-// stronger than aiLikelihoodScore's stylistic heuristics but still never the grade.
+// stronger than the quotes in code-quotes-panel.tsx but still never the grade.
 export function CurriculumScopePanel({ flags, configured, className }: CurriculumScopePanelProps) {
   if (!configured) {
     return (

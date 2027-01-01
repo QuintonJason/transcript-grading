@@ -9,7 +9,6 @@ import { DIMENSION_LABELS } from '@/components/scoring-panel'
 import { formatDateTime } from '@/lib/utils'
 import { parseGradeRecords, type GradeRecord } from '@/lib/scorer/grade-record'
 import { flaggedMessages } from '@/lib/analyzer/intent-overrides'
-import { interpretAiLikelihood } from '@/lib/analyzer/code-smell'
 import type { FeedbackPoint } from '@/lib/analyzer/feedback'
 import type { Assignment, DimensionScores, Submission } from '@/lib/db/schema'
 import type { ParsedChat } from '@/lib/parser/chatgpt'
@@ -165,15 +164,11 @@ export default function GradeRecordPage() {
 
             {latest.feedback ? (
               <RecordedSummary record={latest} chats={parseChats(submission.chatExports)} />
-            ) : latest.aiLikelihoodScore !== null ? (
-              <Section title="Code-only evidence">
-                <p>
-                  No transcript. Code signals: {interpretAiLikelihood(latest.aiLikelihoodScore).label.toLowerCase()} (
-                  {Math.round(latest.aiLikelihoodScore)}/100, rules {latest.aiLikelihoodScorerVersion ?? 'unknown'}). This
-                  is a heuristic: a reason to ask for the student&apos;s process, not evidence of misconduct.
-                </p>
+            ) : (
+              <Section title="No transcript">
+                <p>This grade was given on the code alone, without a chat transcript.</p>
               </Section>
-            ) : null}
+            )}
           </>
         )}
 

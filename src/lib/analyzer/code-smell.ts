@@ -160,35 +160,25 @@ export function scoreAiLikelihood(code: string): CodeSmellReport {
   return { score, signals }
 }
 
-// Human-facing interpretation of the score — deliberately hedged, a conversation starter, not a finding of fact.
-export function interpretAiLikelihood(score: number): {
-  label: string
-  description: string
-  color: string
-} {
-  if (score >= 70) {
-    return {
-      label: 'Strong indicators',
-      description: 'Multiple signals consistent with AI-generated code. Not sufficient on its own to support an academic-integrity finding — use it to decide whether to have a conversation with the student, not as the basis for one.',
-      color: 'text-destructive',
-    }
-  } else if (score >= 45) {
-    return {
-      label: 'Some indicators',
-      description: 'A few signals worth a closer look, but well within what an attentive student could produce on their own.',
-      color: 'text-caution',
-    }
-  } else if (score >= 20) {
-    return {
-      label: 'Few indicators',
-      description: 'Mostly consistent with independent work, with a couple of minor signals.',
-      color: 'text-warning',
-    }
-  } else {
-    return {
-      label: 'Minimal indicators',
-      description: 'Little in the code itself suggests AI generation.',
-      color: 'text-success',
-    }
-  }
+const QUOTE_MAX = 200
+
+/** The signals whose evidence is the student's own words, with what to call them on screen. */
+const QUOTED_SIGNALS = [
+  { id: explanatoryComments.id, label: 'Comments that explain the code' },
+  { id: stockPhrasing.id, label: 'Common phrases in the page text' },
+]
+
+/**
+ * What the teacher sees of the signals: only words quoted from the code. The score
+ * isn't shown anywhere, and neither is evidence that quotes nothing (even
+ * indentation, em dash counts), because tidy student work sets it off too.
+ */
+export function quotedEvidence(signals: CodeSmellSignalResult[]): { id: string; label: string; quotes: string[] }[] {
+  return QUOTED_SIGNALS.map(({ id, label }) => ({
+    id,
+    label,
+    quotes: (signals.find(s => s.id === id)?.evidence ?? [])
+      .filter(e => !/^\d+ em dashes$/.test(e))
+      .map(e => (e.length > QUOTE_MAX ? `${e.slice(0, QUOTE_MAX)}…` : e)),
+  })).filter(group => group.quotes.length > 0)
 }

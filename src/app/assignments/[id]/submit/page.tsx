@@ -207,8 +207,8 @@ export default function SubmitPage() {
                     Code only — no transcript
                   </div>
                   <p className="text-xs text-muted-foreground mt-1">
-                    Get code-based AI-likelihood signals instead. You can request a
-                    transcript from the student and upgrade this submission later.
+                    Grade the code by hand. You can request a transcript from the student
+                    and upgrade this submission later.
                   </p>
                 </button>
               </div>
@@ -216,9 +216,8 @@ export default function SubmitPage() {
                 <div className="flex items-start gap-2 text-xs text-warning bg-warning-soft border border-warning-border rounded-lg p-3 mt-3">
                   <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
                   <span>
-                    The signals this produces are heuristic evidence, not proof of AI use.
-                    Treat them as a reason to have a conversation with the student, not
-                    as a grade.
+                    The quotes this finds aren&apos;t proof of AI use. Use them to ask the student
+                    about their process, not as a grade.
                   </span>
                 </div>
               )}
@@ -311,7 +310,7 @@ export default function SubmitPage() {
               </CardTitle>
               <CardDescription>
                 {submissionMode === 'code_only'
-                  ? "Upload or paste the student's submitted code. It will be scanned for code-based AI-likelihood signals."
+                  ? "Upload or paste the student's submitted code. Comments and phrases to ask about will be quoted from it."
                   : "Upload or paste the student's final submitted code. This will be compared against AI-generated code to assess independence."}
               </CardDescription>
             </CardHeader>
