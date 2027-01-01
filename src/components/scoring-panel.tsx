@@ -10,13 +10,13 @@ import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { Save, RotateCcw, AlertCircle, EyeOff } from 'lucide-react'
 import { interpretScore, needsOverrideReason, weakDimensions } from '@/lib/scorer/rubric'
-import type { DimensionScores, RubricConfig } from '@/lib/db/schema'
+import type { DimensionScores, RubricConfig, SuggestedDimensionScores } from '@/lib/db/schema'
 
 interface ScoringPanelProps {
   /** Whether the teacher has graded this yet. Until then the suggestion isn't shown or used anywhere here. */
   showSuggestion: boolean
   suggestedScore: number | null
-  suggestedDimensionScores: DimensionScores | null
+  suggestedDimensionScores: SuggestedDimensionScores | null
   currentScore: number | null
   currentDimensionScores: DimensionScores | null
   rubricConfig: RubricConfig
@@ -79,6 +79,10 @@ export function ScoringPanel({
   const reasonRequired = totalScore !== null && needsOverrideReason(totalScore, suggestedScore) && !notes.trim()
   const gap = totalScore !== null && suggestedScore !== null ? totalScore - Math.round(suggestedScore) : 0
 
+  const leftOut = suggestedDimensionScores
+    ? DIMENSIONS.filter(key => suggestedDimensionScores[key] === null && rubricConfig[key] > 0)
+    : []
+
   const handleDimensionChange = (key: keyof DimensionScores, value: number[]) => {
     setEntered(prev => ({ ...prev, [key]: value[0] }))
   }
@@ -90,7 +94,9 @@ export function ScoringPanel({
 
   const handleReset = () => {
     if (suggestedDimensionScores) {
-      setEntered(suggestedDimensionScores)
+      // A dimension with no suggestion keeps the teacher's own score.
+      const suggested = Object.entries(suggestedDimensionScores).filter(([, score]) => score !== null)
+      setEntered(prev => ({ ...prev, ...Object.fromEntries(suggested) }))
     }
   }
 
@@ -134,6 +140,18 @@ export function ScoringPanel({
           <p className="flex items-start gap-2 text-sm text-muted-foreground">
             <EyeOff className="w-4 h-4 mt-0.5 shrink-0" />
             Score the work yourself first. The app&apos;s suggestion appears after you save.
+          </p>
+        )}
+
+        {suggestedDimensionScores && suggestedScore === null && (
+          <p className="text-sm text-muted-foreground">
+            Not enough in the chat to suggest a score. That says nothing about the work itself.
+          </p>
+        )}
+        {suggestedScore !== null && leftOut.length > 0 && (
+          <p className="text-xs text-muted-foreground">
+            The suggestion leaves out {leftOut.map(key => DIMENSION_LABELS[key]).join(', ')}, because the chat shows
+            nothing to score {leftOut.length === 1 ? 'it' : 'them'} on.
           </p>
         )}
 

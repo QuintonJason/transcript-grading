@@ -5,7 +5,7 @@
  * and rubric configuration.
  */
 
-import { ComputedMetrics, RubricConfig, DimensionScores } from '../db/schema'
+import { ComputedMetrics, RubricConfig, DimensionScores, SuggestedDimensionScores } from '../db/schema'
 import { HighlightSummary } from '../analyzer/highlighter'
 import { ModificationAnalysis } from '../analyzer/code-extractor'
 
@@ -107,6 +107,24 @@ export interface ScoringContext {
   rubricConfig: RubricConfig
 }
 
+/** From this share of the final code matching the AI's, the work counts as the AI's. */
+export const COPIED_CODE_PERCENT = 80
+
+/**
+ * Whether the AI did a real share of the work: it was asked for a whole feature,
+ * or most of the final code is its own.
+ *
+ * This decides what missing evidence means. Never asking for a review matters when
+ * the AI wrote the page. From someone who wrote it alone it says nothing, and
+ * scoring it low put the most independent students beside those who pasted.
+ */
+function handedOverWork({ metrics, codeModification }: ScoringContext): boolean {
+  return (metrics.delegationCount ?? 0) > 0 || Math.round(codeModification?.verbatimPercentage ?? 0) >= COPIED_CODE_PERCENT
+}
+
+/** Fewer student messages than this is too little to judge a process on. */
+const MIN_MESSAGES_TO_SUGGEST = 2
+
 /**
  * Calculate score for Problem Articulation (0-100)
  * Based on: average prompt length, long context count
@@ -136,8 +154,11 @@ function scoreProblemArticulation(ctx: ScoringContext): number {
  * Calculate score for Iteration Quality (0-100)
  * Based on: iteration count, follow-up patterns
  */
-function scoreIterationQuality(ctx: ScoringContext): number {
+function scoreIterationQuality(ctx: ScoringContext): number | null {
   const { metrics } = ctx
+
+  // One question and nothing to refine isn't the same as taking the first answer.
+  if (metrics.userMessages <= 1 && !handedOverWork(ctx)) return null
 
   let score = 30 // Base score
 
@@ -182,8 +203,10 @@ function scoreCriticalEvaluation(ctx: ScoringContext): number {
  * Calculate score for Code Review Engagement (0-100)
  * Based on: code review requests, specific feedback asks
  */
-function scoreCodeReviewEngagement(ctx: ScoringContext): number {
+function scoreCodeReviewEngagement(ctx: ScoringContext): number | null {
   const { highlights } = ctx
+
+  if (highlights.codeReviews === 0 && !handedOverWork(ctx)) return null
 
   let score = 30 // Base score
 
@@ -200,12 +223,11 @@ function scoreCodeReviewEngagement(ctx: ScoringContext): number {
  * Calculate score for Debugging Process (0-100)
  * Based on: error mentions, debugging discussions
  */
-function scoreDebuggingProcess(ctx: ScoringContext): number {
+function scoreDebuggingProcess(ctx: ScoringContext): number | null {
   const { highlights } = ctx
 
-  // Note: No errors could mean they got it right first time OR
-  // they never encountered issues (suspicious for complex tasks)
-  // We give benefit of the doubt but reward debugging discussions
+  // No errors could mean they got it right first time.
+  if (highlights.errors === 0 && !handedOverWork(ctx)) return null
 
   let score = 50 // Base score
 
@@ -225,7 +247,7 @@ function scoreDebuggingProcess(ctx: ScoringContext): number {
 export const DELEGATION_PENALTY = 5
 export const DELEGATION_PENALTY_MAX = 30
 
-function scoreIndependenceShown(ctx: ScoringContext): number {
+function scoreIndependenceShown(ctx: ScoringContext): number | null {
   const { codeModification, metrics } = ctx
 
   // The code comparison can't see everything the assistant wrote: files it handed
@@ -236,8 +258,11 @@ function scoreIndependenceShown(ctx: ScoringContext): number {
     DELEGATION_PENALTY_MAX
   )
 
-  // If no code modification analysis, use other signals
   if (!codeModification) {
+    // No AI code in the chat, so nothing to compare. That isn't proof of independence
+    // either: the code could have come from another tool.
+    if (!handedOverWork(ctx)) return null
+
     let score = 50
 
     // User sharing code is a good signal
@@ -269,9 +294,9 @@ function scoreIndependenceShown(ctx: ScoringContext): number {
 }
 
 /**
- * Calculate all dimension scores
+ * Calculate all dimension scores. Null means the chat shows nothing to score it on.
  */
-export function calculateDimensionScores(ctx: ScoringContext): DimensionScores {
+export function calculateDimensionScores(ctx: ScoringContext): SuggestedDimensionScores {
   return {
     problemArticulation: scoreProblemArticulation(ctx),
     iterationQuality: scoreIterationQuality(ctx),
@@ -283,37 +308,35 @@ export function calculateDimensionScores(ctx: ScoringContext): DimensionScores {
 }
 
 /**
- * Calculate weighted total score
+ * Weighted total over the dimensions that could be scored; the rest are left out
+ * rather than counted as zero. Null when none of the weighted ones could be.
  */
 export function calculateTotalScore(
-  dimensionScores: DimensionScores,
+  dimensionScores: SuggestedDimensionScores,
   rubricConfig: RubricConfig
-): number {
-  const totalWeight = Object.values(rubricConfig).reduce((sum, w) => sum + w, 0)
+): number | null {
+  const scored = RUBRIC_DIMENSIONS.filter(d => dimensionScores[d] !== null)
+  const totalWeight = scored.reduce((sum, d) => sum + rubricConfig[d], 0)
 
   // Guard the divisor: a zero total would yield NaN and poison every stored score.
-  if (!(totalWeight > 0)) return 0
+  if (!(totalWeight > 0)) return null
 
-  const weightedSum =
-    (dimensionScores.problemArticulation * rubricConfig.problemArticulation) +
-    (dimensionScores.iterationQuality * rubricConfig.iterationQuality) +
-    (dimensionScores.criticalEvaluation * rubricConfig.criticalEvaluation) +
-    (dimensionScores.codeReviewEngagement * rubricConfig.codeReviewEngagement) +
-    (dimensionScores.debuggingProcess * rubricConfig.debuggingProcess) +
-    (dimensionScores.independenceShown * rubricConfig.independenceShown)
+  const weightedSum = scored.reduce((sum, d) => sum + dimensionScores[d]! * rubricConfig[d], 0)
 
   return Math.round(weightedSum / totalWeight)
 }
 
 /**
- * Full scoring function - returns dimension scores and total
+ * Full scoring function - returns dimension scores and total. The total is null
+ * when the chat is too short to suggest one.
  */
 export function calculateScores(ctx: ScoringContext): {
-  dimensionScores: DimensionScores
-  totalScore: number
+  dimensionScores: SuggestedDimensionScores
+  totalScore: number | null
 } {
   const dimensionScores = calculateDimensionScores(ctx)
-  const totalScore = calculateTotalScore(dimensionScores, ctx.rubricConfig)
+  const enough = ctx.metrics.userMessages >= MIN_MESSAGES_TO_SUGGEST || handedOverWork(ctx)
+  const totalScore = enough ? calculateTotalScore(dimensionScores, ctx.rubricConfig) : null
 
   return { dimensionScores, totalScore }
 }

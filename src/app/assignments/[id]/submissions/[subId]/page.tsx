@@ -39,7 +39,7 @@ import { parseRubricSnapshot } from '@/lib/scorer/rubric'
 import { suggestionStaleness } from '@/lib/scorer/pipeline'
 import { canShowSuggestion } from '@/lib/scorer/blind-grading'
 import { parseGradeRecords, type GradeRecord } from '@/lib/scorer/grade-record'
-import type { Submission, Assignment, DimensionScores, RubricConfig, CodeSmellSignalResult, CurriculumScopeFlag } from '@/lib/db/schema'
+import type { Submission, Assignment, DimensionScores, RubricConfig, CodeSmellSignalResult, CurriculumScopeFlag, SuggestedDimensionScores } from '@/lib/db/schema'
 import type { ParsedChat, CodeBlock } from '@/lib/parser/chatgpt'
 import {
   Dialog,
@@ -59,7 +59,7 @@ interface SubmissionData extends Submission {
   /** The transcript with the teacher's rulings applied: what everything on the page analyzes. */
   parsedChats: ParsedChat[]
   parsedDimensionScores: DimensionScores | null
-  parsedSuggestedDimensionScores: DimensionScores | null
+  parsedSuggestedDimensionScores: SuggestedDimensionScores | null
   parsedAiCode: CodeBlock[]
   parsedCodeSignals: CodeSmellSignalResult[] | null
   parsedCurriculumScopeFlags: CurriculumScopeFlag[] | null
@@ -73,6 +73,8 @@ interface SubmissionData extends Submission {
 type SubmissionResponse = Submission & { evidenceChangedSinceGrade?: boolean; rulingsChangedSinceGrade?: boolean }
 
 /** Parse the JSON-string columns on a raw submission row into the shape the UI wants. */
+const formatSuggestion = (score: number | null) => (score === null ? 'none' : `${score}%`)
+
 function hydrateSubmission(sub: SubmissionResponse): SubmissionData {
   const rawChats: ParsedChat[] = JSON.parse(sub.chatExports || '[]')
   const parsedIntentOverrides = parseIntentOverrides(sub.intentOverrides)
@@ -154,8 +156,8 @@ export default function SubmissionReviewPage() {
           : !canShowSuggestion(sub)
           ? 'Recomputed. The suggestion appears after you grade.'
           : body.previousSuggestedScore === body.suggestedScore
-          ? `Unchanged at ${body.suggestedScore}%`
-          : `Suggested score ${body.previousSuggestedScore ?? '—'}% → ${body.suggestedScore}%`
+          ? body.suggestedScore === null ? 'Still not enough to suggest a score' : `Unchanged at ${body.suggestedScore}%`
+          : `Suggested score ${formatSuggestion(body.previousSuggestedScore)} → ${formatSuggestion(body.suggestedScore)}`
       )
     } catch {
       setError('Failed to recompute the suggested score')

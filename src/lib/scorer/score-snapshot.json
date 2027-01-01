@@ -1,5 +1,5 @@
 {
-  "scorerVersion": "2027-01-01.1",
+  "scorerVersion": "2027-01-01.2",
   "scores": {
     "docs sample": {
       "suggestedScore": 78,
@@ -96,14 +96,14 @@
       }
     },
     "asks and debugs": {
-      "suggestedScore": 67,
+      "suggestedScore": 66,
       "dimensionScores": {
         "problemArticulation": 50,
         "iterationQuality": 80,
         "criticalEvaluation": 85,
         "codeReviewEngagement": 50,
         "debuggingProcess": 65,
-        "independenceShown": 70
+        "independenceShown": null
       },
       "delegationCount": 0,
       "offTopicCount": 0,

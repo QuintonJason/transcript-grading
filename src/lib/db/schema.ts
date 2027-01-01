@@ -169,6 +169,9 @@ export interface DimensionScores {
   independenceShown: number
 }
 
+/** The app's suggested scores. Null where the chat shows nothing to judge that dimension on. */
+export type SuggestedDimensionScores = { [K in keyof DimensionScores]: number | null }
+
 // One code-smell signal's result for a code_only submission (see analyzer/code-smell.ts)
 export interface CodeSmellSignalResult {
   id: string

@@ -71,10 +71,14 @@ describe('validateRubricConfig', () => {
 })
 
 describe('calculateTotalScore', () => {
-  it('returns a number, never NaN, when weights sum to zero', () => {
-    const total = calculateTotalScore(evenScores, uniformWeights(0))
-    expect(Number.isNaN(total)).toBe(false)
-    expect(total).toBe(0)
+  it('gives no score, never NaN, when weights sum to zero', () => {
+    expect(calculateTotalScore(evenScores, uniformWeights(0))).toBeNull()
+  })
+
+  it('leaves out dimensions that could not be scored instead of counting them as zero', () => {
+    expect(calculateTotalScore({ ...evenScores, debuggingProcess: null, codeReviewEngagement: null }, uniformWeights(10))).toBe(50)
+    const onlyDebugging = { ...uniformWeights(0), debuggingProcess: 100 }
+    expect(calculateTotalScore({ ...evenScores, debuggingProcess: null }, onlyDebugging)).toBeNull()
   })
 
   it('normalises by total weight rather than assuming 100', () => {

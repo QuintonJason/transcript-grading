@@ -28,6 +28,8 @@ describe('POST /api/submissions/[id]/rescore', () => {
         chatExports: storedChatExports([
           { role: 'user', content: 'How should I structure this component and why?' },
           { role: 'assistant', content: 'Use a functional component' },
+          { role: 'user', content: 'Why is that better than one big file?' },
+          { role: 'assistant', content: 'Each part is easier to follow' },
         ]),
       })
 
