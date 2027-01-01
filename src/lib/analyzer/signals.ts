@@ -12,7 +12,8 @@
  * display pick a primary type; callers that count evidence count each separately.
  */
 
-import { ownWords } from './code-extractor'
+import { extractCodeBlocks } from '../parser/chatgpt'
+import { detectUnfencedCode, ownWords } from './code-extractor'
 
 export const SHORT_PROMPT_THRESHOLD = 50 // characters
 export const LONG_CONTEXT_THRESHOLD = 500 // characters
@@ -109,8 +110,20 @@ export function isErrorDiscussion(content: string | undefined | null): boolean {
   return !!content && matchesAny(content, ERROR_PATTERNS)
 }
 
+/** Own words this short beside pasted code don't say what the student wants judged. */
+const SHOWN_CODE_QUESTION_MIN = 30
+
+/**
+ * Asking for a judgement on code, by name or by showing it: "here's my try, is it
+ * right?" over a paste is a review whatever words it uses. A paste that reports a
+ * bug is debugging, which has its own signal.
+ */
 export function isCodeReviewRequest(content: string | undefined | null): boolean {
-  return !!content && matchesAny(content, CODE_REVIEW_PATTERNS)
+  if (!content) return false
+  if (matchesAny(content, CODE_REVIEW_PATTERNS)) return true
+  if (extractCodeBlocks(content).length === 0 && !detectUnfencedCode(content)) return false
+  const words = ownWords(content)
+  return words.length >= SHOWN_CODE_QUESTION_MIN && isQuestion(words) && !isErrorDiscussion(words)
 }
 
 /** Detailed context in the student's own words; pasted code doesn't count toward it. */

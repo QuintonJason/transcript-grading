@@ -12,7 +12,7 @@
  * be shown that the stored evidence is the same today, or flagged when it isn't.
  */
 
-import type { ComputedMetrics, DimensionScores, RubricConfig, Submission } from '../db/schema'
+import type { ComputedMetrics, DimensionScores, RubricConfig, Submission, SuggestedDimensionScores } from '../db/schema'
 import type { ParsedChat } from '../parser/chatgpt'
 import { buildAiUseFeedback, type AiUseFeedback } from '../analyzer/feedback'
 import { computeAggregateMetrics } from '../analyzer/metrics'
@@ -33,7 +33,7 @@ export interface GradeRecord {
   teacherNotes: string | null
   /** The app's suggestion when the grade was saved (hidden for a first grade), and whether it was outdated. */
   suggestedScore: number | null
-  suggestedDimensionScores: DimensionScores | null
+  suggestedDimensionScores: SuggestedDimensionScores | null
   suggestionStale: StaleReason[]
   rubric: RubricConfig
   scorerVersion: string

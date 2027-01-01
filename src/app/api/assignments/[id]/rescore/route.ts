@@ -11,7 +11,8 @@ interface RescoreResult {
   submissionId: number
   studentName: string
   previousSuggestedScore: number | null
-  suggestedScore?: number
+  /** Null when there's too little in the chat to suggest one. */
+  suggestedScore?: number | null
   previousAiLikelihoodScore?: number | null
   aiLikelihoodScore?: number
   error?: string

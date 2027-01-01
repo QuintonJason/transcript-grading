@@ -169,3 +169,17 @@ describe('getMessageSignals', () => {
     expect(signals.isCodeReview).toBe(true)
   })
 })
+
+describe('asking about code by showing it', () => {
+  const css = '\n```css\nmain { display: grid; }\n```'
+
+  it('is a review whatever words it uses', () => {
+    expect(isCodeReviewRequest('I think I need a media query. Here is my try, is it right?' + css)).toBe(true)
+  })
+
+  it('is not a review when it reports a bug, asks nothing or barely says anything', () => {
+    expect(isCodeReviewRequest('My cards are not showing side by side, do you know why?' + css)).toBe(false)
+    expect(isCodeReviewRequest('This is the version that I ended up using on the page.' + css)).toBe(false)
+    expect(isCodeReviewRequest('like this?' + css)).toBe(false)
+  })
+})

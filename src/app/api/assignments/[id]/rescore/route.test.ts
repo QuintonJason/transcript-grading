@@ -35,6 +35,8 @@ describe('POST /api/assignments/[id]/rescore', () => {
       chatExports: storedChatExports([
         { role: 'user', content: 'How should I approach this problem and why?' },
         { role: 'assistant', content: 'Start with the data model' },
+        { role: 'user', content: 'Why does that come first?' },
+        { role: 'assistant', content: 'Everything else depends on it' },
       ]),
     })
     const codeOnlySub = await seedCodeOnlySubmission(assignment.id, {

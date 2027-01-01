@@ -7,7 +7,7 @@
  */
 
 import type { CodeBlock, ParsedChat } from '../parser/chatgpt'
-import type { ComputedMetrics, CodeSmellSignalResult, CurriculumScopeFlag, DimensionScores, RubricConfig, Submission } from '../db/schema'
+import type { ComputedMetrics, CodeSmellSignalResult, CurriculumScopeFlag, RubricConfig, Submission, SuggestedDimensionScores } from '../db/schema'
 import { computeAggregateMetrics } from '../analyzer/metrics'
 import { getHighlightSummary, highlightChat } from '../analyzer/highlighter'
 import { analyzeModifications, findStudentFirstShingles, getCodeSummary } from '../analyzer/code-extractor'
@@ -24,12 +24,13 @@ import { applyIntentOverrides, type IntentOverrides } from '../analyzer/intent-o
  * AI-use summary is computed fresh on every view). score-snapshot.test.ts fails
  * if scores move without a bump.
  */
-export const TRANSCRIPT_SCORER_VERSION = '2027-01-01.1'
+export const TRANSCRIPT_SCORER_VERSION = '2027-01-01.2'
 
 export interface ScoredSubmission {
   metrics: ComputedMetrics
-  dimensionScores: DimensionScores
-  suggestedScore: number
+  dimensionScores: SuggestedDimensionScores
+  /** Null when the chat has too little to suggest a score from. */
+  suggestedScore: number | null
   /** Assistant code blocks, stored so the diff view does not re-derive them. */
   aiCodeSnippets: CodeBlock[]
   /** What the AI-use summary found, for class-wide views. */
@@ -84,7 +85,7 @@ export function scoreSubmission(
 export interface RescoreUpdate {
   computedMetrics: string
   suggestedDimensionScores: string
-  suggestedScore: number
+  suggestedScore: number | null
   aiCodeSnippets: string
   /** The rubric this score was computed with, so it stays explainable later. */
   rubricSnapshot: string
@@ -131,7 +132,10 @@ export function suggestionStaleness(
   submission: Pick<Submission, 'submissionMode' | 'suggestedScore' | 'rubricSnapshot' | 'transcriptScorerVersion'>,
   rubricConfig: RubricConfig
 ): StaleReason[] {
-  if (submission.submissionMode === 'code_only' || submission.suggestedScore === null) return []
+  // Having no suggested score can be the result of scoring, so only a submission
+  // that was never scored has nothing to go stale.
+  const neverScored = submission.suggestedScore === null && submission.transcriptScorerVersion === null
+  if (submission.submissionMode === 'code_only' || neverScored) return []
   const reasons: StaleReason[] = []
   if (!rubricsMatch(parseRubricSnapshot(submission.rubricSnapshot), rubricConfig)) reasons.push('rubric')
   if (submission.transcriptScorerVersion !== TRANSCRIPT_SCORER_VERSION) reasons.push('rules')

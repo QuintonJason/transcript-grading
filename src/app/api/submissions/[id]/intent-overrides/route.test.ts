@@ -11,6 +11,7 @@ const PAGE_CODE = Array.from({ length: 20 }, (_, i) => `<p class="line-${i}">Lin
 async function handOffSubmission() {
   const assignment = await seedAssignment()
   return seedChatSubmission(assignment.id, {
+    finalCode: PAGE_CODE,
     chatExports: storedChatExports([
       { role: 'user', content: 'Design my RainClan website using separate HTML, CSS, and JavaScript files' },
       { role: 'assistant', content: '```html\n' + PAGE_CODE + '\n```' },

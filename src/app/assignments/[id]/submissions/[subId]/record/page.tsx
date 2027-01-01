@@ -152,7 +152,7 @@ export default function GradeRecordPage() {
                         <td className="py-1 pr-3">{DIMENSION_LABELS[key]}</td>
                         <td className="py-1 pr-3">{latest.rubric[key]}%</td>
                         <td className="py-1 pr-3">
-                          {latest.suggestedDimensionScores ? `${latest.suggestedDimensionScores[key]}%` : '—'}
+                          {latest.suggestedDimensionScores?.[key] == null ? '—' : `${latest.suggestedDimensionScores[key]}%`}
                         </td>
                         <td className="py-1 font-medium">{latest.dimensionScores![key]}%</td>
                       </tr>

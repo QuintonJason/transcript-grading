@@ -140,3 +140,37 @@ describe('suggestionStaleness', () => {
     expect(suggestionStaleness({ ...current, suggestedScore: null, transcriptScorerVersion: null }, DEFAULT_RUBRIC_CONFIG)).toEqual([])
   })
 })
+
+describe('missing evidence', () => {
+  const PAGE = Array.from({ length: 20 }, (_, i) => `<p class="line-${i}">Line ${i}</p>`).join('\n')
+  const OWN = '<main><article>Latte</article></main>\n<style>main { display: grid; gap: 1rem; }</style>'
+
+  it('is left out for a student who wrote the code alone', () => {
+    const c = chat(
+      message('user', 'I rotate my cards with transform. Does that change the tab order too?'),
+      message('assistant', 'No, only how they look.'),
+      message('user', 'Good. I tested it with the keyboard and the order follows my HTML.'),
+      message('assistant', 'Exactly.'),
+    )
+    const { dimensionScores, suggestedScore } = scoreSubmission([c], OWN, DEFAULT_RUBRIC_CONFIG)
+    expect([dimensionScores.codeReviewEngagement, dimensionScores.debuggingProcess, dimensionScores.independenceShown]).toEqual([null, null, null])
+    expect(suggestedScore).toBeGreaterThan(0)
+  })
+
+  it('still counts against a student whose page the AI wrote', () => {
+    const c = chat(message('user', 'make me a cafe website'), message('assistant', '```html\n' + PAGE + '\n```'))
+    const { dimensionScores, suggestedScore } = scoreSubmission([c], PAGE, DEFAULT_RUBRIC_CONFIG)
+    expect(Object.values(dimensionScores)).not.toContain(null)
+    expect(suggestedScore).toBeLessThan(40)
+  })
+
+  it('gives no suggestion for a single question', () => {
+    const c = chat(message('user', 'Does transform change the tab order?'), message('assistant', 'No.'))
+    expect(scoreSubmission([c], OWN, DEFAULT_RUBRIC_CONFIG).suggestedScore).toBeNull()
+  })
+
+  it('goes stale like any other result', () => {
+    const scored = { submissionMode: 'chat' as const, suggestedScore: null, rubricSnapshot: JSON.stringify(DEFAULT_RUBRIC_CONFIG) }
+    expect(suggestionStaleness({ ...scored, transcriptScorerVersion: '2026-01-01.1' }, DEFAULT_RUBRIC_CONFIG)).toEqual(['rules'])
+  })
+})
