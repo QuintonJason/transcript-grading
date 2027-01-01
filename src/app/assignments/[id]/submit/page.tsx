@@ -11,6 +11,8 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Badge } from '@/components/ui/badge'
 import { CodeUpload } from '@/components/code-upload'
+import { ConversationPicker } from '@/components/conversation-picker'
+import { needsPick, pickedContent, readChatUpload, type ChatUpload } from '@/lib/upload/conversations'
 import {
   ArrowLeft,
   Upload,
@@ -23,12 +25,6 @@ import {
 } from 'lucide-react'
 import type { SubmissionMode } from '@/lib/db/schema'
 
-interface UploadedFile {
-  name: string
-  content: string
-  type: 'chat' | 'code'
-}
-
 export default function SubmitPage() {
   const router = useRouter()
   const params = useParams()
@@ -36,7 +32,7 @@ export default function SubmitPage() {
 
   const [submissionMode, setSubmissionMode] = useState<SubmissionMode>('chat')
   const [studentName, setStudentName] = useState('')
-  const [chatFiles, setChatFiles] = useState<UploadedFile[]>([])
+  const [chatFiles, setChatFiles] = useState<ChatUpload[]>([])
   const [codeContent, setCodeContent] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -50,7 +46,8 @@ export default function SubmitPage() {
         const content = await file.text()
         // Validate JSON
         JSON.parse(content)
-        setChatFiles(prev => [...prev, { name: file.name, content, type: 'chat' }])
+        const upload = readChatUpload(file.name, content)
+        setChatFiles(prev => [...prev, upload])
       } catch {
         setError(`Invalid JSON file: ${file.name}`)
       }
@@ -63,6 +60,12 @@ export default function SubmitPage() {
   const removeChatFile = (index: number) => {
     setChatFiles(prev => prev.filter((_, i) => i !== index))
   }
+
+  const pickConversations = (index: number, picked: number[]) => {
+    setChatFiles(prev => prev.map((file, i) => (i === index ? { ...file, picked } : file)))
+  }
+
+  const mustPick = submissionMode === 'chat' && chatFiles.some(needsPick)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -80,6 +83,9 @@ export default function SubmitPage() {
       }
     } else if (chatFiles.length === 0) {
       setError('At least one chat export is required')
+      return
+    } else if (mustPick) {
+      setError('Choose which conversations to save from each chat file')
       return
     }
 
@@ -99,7 +105,7 @@ export default function SubmitPage() {
             : {
                 studentName: studentName.trim(),
                 submissionMode: 'chat',
-                chatExports: chatFiles.map(f => f.content),
+                chatExports: chatFiles.map(pickedContent),
                 finalCode: codeContent.trim() || null,
               }
         ),
@@ -238,23 +244,38 @@ export default function SubmitPage() {
                   {chatFiles.map((file, index) => (
                     <div
                       key={index}
-                      className="flex items-center justify-between p-3 bg-success-soft border border-success-border rounded-lg"
+                      className={`p-3 border rounded-lg space-y-2 ${
+                        needsPick(file) ? 'bg-caution-soft border-caution-border' : 'bg-success-soft border-success-border'
+                      }`}
                     >
-                      <div className="flex items-center gap-2">
-                        <CheckCircle className="w-4 h-4 text-success" />
-                        <span className="text-sm font-medium">{file.name}</span>
-                        <Badge variant="outline" className="text-xs">JSON</Badge>
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex min-w-0 items-center gap-2">
+                          {needsPick(file) ? (
+                            <AlertCircle className="w-4 h-4 shrink-0 text-caution" />
+                          ) : (
+                            <CheckCircle className="w-4 h-4 shrink-0 text-success" />
+                          )}
+                          <span className="min-w-0 break-words text-sm font-medium">{file.name}</span>
+                          <Badge variant="outline" className="text-xs">JSON</Badge>
+                        </div>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          className="h-8 w-8"
+                          aria-label={`Remove ${file.name}`}
+                          onClick={() => removeChatFile(index)}
+                        >
+                          <X className="w-4 h-4" />
+                        </Button>
                       </div>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        className="h-8 w-8"
-                        aria-label={`Remove ${file.name}`}
-                        onClick={() => removeChatFile(index)}
-                      >
-                        <X className="w-4 h-4" />
-                      </Button>
+                      <ConversationPicker
+                        fileName={file.name}
+                        listing={file.listing}
+                        picked={file.picked}
+                        onChange={picked => pickConversations(index, picked)}
+                        disabled={loading}
+                      />
                     </div>
                   ))}
                 </div>
@@ -313,6 +334,12 @@ export default function SubmitPage() {
             </div>
           )}
 
+          {mustPick && (
+            <p className="mb-4 text-right text-sm text-muted-foreground">
+              Choose which conversations to save before you submit.
+            </p>
+          )}
+
           {/* Actions */}
           <div className="flex justify-end gap-4">
             <Button asChild variant="outline">
@@ -322,6 +349,7 @@ export default function SubmitPage() {
               type="submit"
               disabled={
                 loading ||
+                mustPick ||
                 !studentName.trim() ||
                 (submissionMode === 'code_only' ? !codeContent.trim() : chatFiles.length === 0)
               }

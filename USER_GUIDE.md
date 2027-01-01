@@ -100,7 +100,7 @@ Click **Create Assignment** to save. You'll be redirected to the assignment deta
 
 ## Adding Student Submissions
 
-> **Check the chat file before you upload it.** The app saves every conversation in the file, including private ones, and there is no step to choose between them. If a student sends their full `conversations.json`, don't upload it. Ask for only the conversations about the assignment.
+> **Choose which conversations to save.** If a chat file has more than one conversation, the app lists their titles and dates, and nothing is ticked. Tick only the ones about this assignment. The rest aren't saved. You'll still see the titles, which can be private, so ask students to send only what you need.
 
 ### Step 1: Navigate to Assignment
 
@@ -156,6 +156,7 @@ Li Wei,li_wei/chat.json,li_wei/index.html
 
 - Put everyone in the class in the CSV, and give each chat file a different name if you can.
 - `code_file` can be a file, folder or zip. Leave it blank to use the folder named after the student.
+- A row marked **Choose chats** has a file with several conversations. Tick the ones to save. Until you do, that row isn't imported.
 - A row marked **Needs review** isn't imported, because the app can't tell whose file it is. To settle it, put the paths of that student's chat and code in the CSV.
 - Check the file names shown for each student before you import.
 

@@ -5,7 +5,9 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button'
 import { FilePicker } from '@/components/ui/file-picker'
 import { Badge } from '@/components/ui/badge'
-import { MessageSquarePlus, Upload, CheckCircle, X, FileJson, Loader2 } from 'lucide-react'
+import { MessageSquarePlus, Upload, AlertCircle, CheckCircle, X, FileJson, Loader2 } from 'lucide-react'
+import { ConversationPicker } from '@/components/conversation-picker'
+import { needsPick, pickedContent, readChatUpload, type ChatUpload } from '@/lib/upload/conversations'
 import { formatDateTime } from '@/lib/utils'
 import type { Submission } from '@/lib/db/schema'
 
@@ -15,11 +17,6 @@ interface TranscriptRequestPanelProps {
   transcriptRequestedAt: string | null
   onUpdated: (updated: Submission) => void
   className?: string
-}
-
-interface UploadedFile {
-  name: string
-  content: string
 }
 
 // Drives the code_only -> chat workflow: mark a transcript requested, then upload it via POST /add-transcript to upgrade.
@@ -32,7 +29,7 @@ export function TranscriptRequestPanel({
 }: TranscriptRequestPanelProps) {
   const [marking, setMarking] = useState(false)
   const [uploading, setUploading] = useState(false)
-  const [files, setFiles] = useState<UploadedFile[]>([])
+  const [files, setFiles] = useState<ChatUpload[]>([])
   const [error, setError] = useState('')
 
   const handleMarkRequested = async () => {
@@ -60,13 +57,16 @@ export function TranscriptRequestPanel({
       try {
         const content = await file.text()
         JSON.parse(content)
-        setFiles(prev => [...prev, { name: file.name, content }])
+        const upload = readChatUpload(file.name, content)
+        setFiles(prev => [...prev, upload])
       } catch {
         setError(`Invalid JSON file: ${file.name}`)
       }
     }
     e.target.value = ''
   }, [])
+
+  const mustPick = files.some(needsPick)
 
   const handleSubmitTranscript = async () => {
     setUploading(true)
@@ -75,7 +75,7 @@ export function TranscriptRequestPanel({
       const res = await fetch(`/api/submissions/${submissionId}/add-transcript`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chatExports: files.map(f => f.content) }),
+        body: JSON.stringify({ chatExports: files.map(pickedContent) }),
       })
       const body = await res.json()
       if (!res.ok) throw new Error(body.error || 'Failed to add transcript')
@@ -133,22 +133,37 @@ export function TranscriptRequestPanel({
             {files.map((file, index) => (
               <div
                 key={index}
-                className="flex items-center justify-between p-2 bg-success-soft border border-success-border rounded-lg text-sm"
+                className={`p-2 border rounded-lg text-sm space-y-2 ${
+                  needsPick(file) ? 'bg-caution-soft border-caution-border' : 'bg-success-soft border-success-border'
+                }`}
               >
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-success" />
-                  <span className="font-medium">{file.name}</span>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-2">
+                    {needsPick(file) ? (
+                      <AlertCircle className="w-4 h-4 shrink-0 text-caution" />
+                    ) : (
+                      <CheckCircle className="w-4 h-4 shrink-0 text-success" />
+                    )}
+                    <span className="min-w-0 break-words font-medium">{file.name}</span>
+                  </div>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="h-6 w-6"
+                    aria-label={`Remove ${file.name}`}
+                    onClick={() => setFiles(prev => prev.filter((_, i) => i !== index))}
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </Button>
                 </div>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className="h-6 w-6"
-                  aria-label={`Remove ${file.name}`}
-                  onClick={() => setFiles(prev => prev.filter((_, i) => i !== index))}
-                >
-                  <X className="w-3.5 h-3.5" />
-                </Button>
+                <ConversationPicker
+                  fileName={file.name}
+                  listing={file.listing}
+                  picked={file.picked}
+                  onChange={picked => setFiles(prev => prev.map((f, i) => (i === index ? { ...f, picked } : f)))}
+                  disabled={uploading}
+                />
               </div>
             ))}
           </div>
@@ -172,7 +187,7 @@ export function TranscriptRequestPanel({
             size="sm"
             className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
             onClick={handleSubmitTranscript}
-            disabled={uploading}
+            disabled={uploading || mustPick}
           >
             {uploading ? (
               <Loader2 className="w-4 h-4 mr-2 animate-spin" />
@@ -181,6 +196,10 @@ export function TranscriptRequestPanel({
             )}
             {uploading ? 'Scoring...' : 'Add transcript & upgrade grading'}
           </Button>
+        )}
+
+        {mustPick && (
+          <p className="text-xs text-muted-foreground">Choose which conversations to save first.</p>
         )}
 
         {error && <p className="text-xs text-destructive">{error}</p>}

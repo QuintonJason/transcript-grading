@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback, useEffect, useRef } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Textarea } from '@/components/ui/textarea'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
+import { ConversationPicker } from '@/components/conversation-picker'
 import {
   ArrowLeft,
   Upload,
@@ -24,6 +25,7 @@ import {
 } from 'lucide-react'
 import { basename, bundleProject, type ProjectFile } from '@/lib/upload/project-bundle'
 import { acceptBatchFile, matchBatch, type BatchRow } from '@/lib/upload/batch-match'
+import { needsPick, pickedContent, readChatUpload, type ChatUpload } from '@/lib/upload/conversations'
 import { readDataTransfer, readFileList } from '@/lib/upload/read-upload'
 
 // Not in React's input typings, but supported by every current browser.
@@ -47,6 +49,9 @@ export default function BatchImportPage() {
   const [csvText, setCsvText] = useState('')
   const [files, setFiles] = useState<ProjectFile[]>([])
   const [matches, setMatches] = useState<MatchedSubmission[]>([])
+  // Kept by file, not path, so replacing a file also drops the picks made in the old one.
+  const [picks, setPicks] = useState<Map<ProjectFile, number[]>>(new Map())
+  const readUploads = useRef(new WeakMap<ProjectFile, ChatUpload>())
   const [importing, setImporting] = useState(false)
   const [importResults, setImportResults] = useState<{ success: number; failed: number } | null>(null)
 
@@ -140,6 +145,20 @@ export default function BatchImportPage() {
     e.target.value = ''
   }, [addFiles])
 
+  // Exports can be several MB, so each is read once rather than on every render.
+  const chatUpload = (file: ProjectFile): ChatUpload => {
+    let upload = readUploads.current.get(file)
+    if (!upload) {
+      upload = readChatUpload(file.path, file.content)
+      readUploads.current.set(file, upload)
+    }
+    return { ...upload, picked: picks.get(file) ?? upload.picked }
+  }
+
+  const mustPick = (match: MatchedSubmission) =>
+    match.status === 'ready' && match.chatFiles.some(f => needsPick(chatUpload(f)))
+  const canImport = (match: MatchedSubmission) => match.status === 'ready' && !mustPick(match)
+
   // Remove a file
   const removeFile = (path: string) => {
     setFiles(prev => prev.filter(f => f.path !== path))
@@ -147,7 +166,7 @@ export default function BatchImportPage() {
 
   // Import all matched submissions using batch API
   const handleImportAll = async () => {
-    const readyMatches = matches.filter(m => m.status === 'ready')
+    const readyMatches = matches.filter(canImport)
     if (readyMatches.length === 0) return
 
     setImporting(true)
@@ -155,7 +174,7 @@ export default function BatchImportPage() {
     try {
       const submissionsData = readyMatches.map(match => ({
         studentName: match.studentName,
-        chatExports: match.chatFiles.map(f => f.content),
+        chatExports: match.chatFiles.map(f => pickedContent(chatUpload(f))),
         finalCode: match.codeFiles.length > 0 ? bundleProject(match.codeFiles).code : null,
       }))
 
@@ -171,9 +190,8 @@ export default function BatchImportPage() {
         // Update match statuses based on results
         setMatches(prev =>
           prev.map(m => {
-            const result = data.results?.find((r: { studentName: string; success: boolean; error?: string }) =>
-              r.studentName === m.studentName
-            )
+            // By position, not name: two students can share one, and one may still be waiting.
+            const result = data.results?.[readyMatches.indexOf(m)] as { success: boolean; error?: string } | undefined
             if (result) {
               return {
                 ...m,
@@ -191,7 +209,7 @@ export default function BatchImportPage() {
         // Mark all as error
         setMatches(prev =>
           prev.map(m =>
-            m.status === 'ready'
+            readyMatches.includes(m)
               ? { ...m, status: 'error' as const, errorMessage: data.error || 'Batch import failed' }
               : m
           )
@@ -202,7 +220,7 @@ export default function BatchImportPage() {
       // Mark all as error
       setMatches(prev =>
         prev.map(m =>
-          m.status === 'ready'
+          readyMatches.includes(m)
             ? { ...m, status: 'error' as const, errorMessage: 'Network error' }
             : m
         )
@@ -213,7 +231,8 @@ export default function BatchImportPage() {
     setImporting(false)
   }
 
-  const readyCount = matches.filter(m => m.status === 'ready').length
+  const readyCount = matches.filter(canImport).length
+  const pickCount = matches.filter(mustPick).length
   const reviewCount = matches.filter(m => m.status === 'needs_review').length
   const importedCount = matches.filter(m => m.status === 'imported').length
 
@@ -370,6 +389,9 @@ export default function BatchImportPage() {
                     {reviewCount > 0 && (
                       <Badge variant="caution">{reviewCount} to review</Badge>
                     )}
+                    {pickCount > 0 && (
+                      <Badge variant="caution">{pickCount} to choose</Badge>
+                    )}
                     {readyCount > 0 && (
                       <Badge variant="success">{readyCount} ready</Badge>
                     )}
@@ -389,7 +411,7 @@ export default function BatchImportPage() {
                       <div
                         key={idx}
                         className={`p-3 rounded-lg border ${
-                          match.status === 'ready'
+                          canImport(match)
                             ? 'bg-success-soft border-success-border'
                             : match.status === 'imported'
                             ? 'bg-info-soft border-info-border'
@@ -400,7 +422,13 @@ export default function BatchImportPage() {
                       >
                         <div className="flex items-center justify-between mb-2">
                           <span className="font-medium">{match.studentName}</span>
-                          {match.status === 'ready' && (
+                          {mustPick(match) && (
+                            <Badge variant="caution" className="text-xs">
+                              <AlertTriangle className="w-3 h-3 mr-1" />
+                              Choose chats
+                            </Badge>
+                          )}
+                          {canImport(match) && (
                             <Badge variant="success" className="text-xs">
                               <Check className="w-3 h-3 mr-1" />
                               Ready
@@ -464,6 +492,20 @@ export default function BatchImportPage() {
                             <div className="text-destructive">{match.errorMessage}</div>
                           )}
                         </div>
+                        {match.status === 'ready' && match.chatFiles.map(file => {
+                          const upload = chatUpload(file)
+                          return (
+                            <div key={file.path} className="mt-2">
+                              <ConversationPicker
+                                fileName={file.path}
+                                listing={upload.listing}
+                                picked={upload.picked}
+                                onChange={picked => setPicks(prev => new Map(prev).set(file, picked))}
+                                disabled={importing}
+                              />
+                            </div>
+                          )
+                        })}
                       </div>
                     ))}
                   </div>
