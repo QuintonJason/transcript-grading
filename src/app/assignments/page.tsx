@@ -76,7 +76,7 @@ export default async function AssignmentsPage() {
           <Card className="border-0 shadow-lg">
             <CardContent className="text-center py-16">
               <FileText className="w-16 h-16 mx-auto mb-4 text-muted-foreground opacity-50" />
-              <h3 className="text-lg font-medium mb-2">No assignments yet</h3>
+              <h2 className="text-lg font-medium mb-2">No assignments yet</h2>
               <p className="text-muted-foreground mb-6">Create your first assignment to start collecting submissions</p>
               <Button asChild>
                 <Link href="/assignments/new">
@@ -94,9 +94,9 @@ export default async function AssignmentsPage() {
                   <CardContent className="p-6">
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-0">
                       <div className="min-w-0 sm:flex-1">
-                        <h3 className="text-lg font-semibold group-hover:text-primary transition-colors">
+                        <h2 className="text-lg font-semibold group-hover:text-primary transition-colors">
                           {assignment.name}
-                        </h3>
+                        </h2>
                         {assignment.description && (
                           <p className="text-muted-foreground mt-1 line-clamp-2">
                             {assignment.description}
@@ -112,7 +112,7 @@ export default async function AssignmentsPage() {
                       <div className="flex items-center gap-2 sm:ml-4 sm:shrink-0 sm:flex-col sm:items-end">
                         <div className="flex flex-wrap items-center gap-2">
                           <Badge variant="secondary">
-                            {assignment.submissionCount} submissions
+                            {assignment.submissionCount} submission{assignment.submissionCount === 1 ? '' : 's'}
                           </Badge>
                           {assignment.submissionCount > 0 && (
                             <Badge

@@ -184,7 +184,7 @@ export default async function Dashboard() {
                         </div>
                         <div className="flex shrink-0 flex-wrap items-center gap-2">
                           <Badge variant="secondary">
-                            {assignment.submissionCount} submissions
+                            {assignment.submissionCount} submission{assignment.submissionCount === 1 ? '' : 's'}
                           </Badge>
                           {assignment.submissionCount > 0 && (
                             <Badge
