@@ -23,7 +23,7 @@ import {
   FolderOpen
 } from 'lucide-react'
 import { basename, bundleProject, type ProjectFile } from '@/lib/upload/project-bundle'
-import { acceptBatchFile, matchBatchRow, type BatchRow } from '@/lib/upload/batch-match'
+import { acceptBatchFile, matchBatch, type BatchRow } from '@/lib/upload/batch-match'
 import { readDataTransfer, readFileList } from '@/lib/upload/read-upload'
 
 // Not in React's input typings, but supported by every current browser.
@@ -33,8 +33,9 @@ interface MatchedSubmission {
   studentName: string
   chatFiles: ProjectFile[]
   codeFiles: ProjectFile[]
-  status: 'ready' | 'missing_chat' | 'missing_code' | 'imported' | 'error'
+  status: 'ready' | 'needs_review' | 'missing_chat' | 'missing_code' | 'imported' | 'error'
   errorMessage?: string
+  reviewReason?: string
 }
 
 export default function BatchImportPage() {
@@ -95,14 +96,16 @@ export default function BatchImportPage() {
     }
 
     // Match with uploaded files
-    const matched: MatchedSubmission[] = rows.filter(row => row.studentName).map(row => {
-      const { chatFiles, codeFiles, missingCode } = matchBatchRow(row, files)
+    const named = rows.filter(row => row.studentName)
+    const matched: MatchedSubmission[] = matchBatch(named, files).map((match, i) => {
+      const { chatFiles, codeFiles, missingCode, review } = match
 
       let status: MatchedSubmission['status'] = 'ready'
-      if (chatFiles.length === 0) status = 'missing_chat'
+      if (review) status = 'needs_review'
+      else if (chatFiles.length === 0) status = 'missing_chat'
       else if (missingCode) status = 'missing_code'
 
-      return { studentName: row.studentName, chatFiles, codeFiles, status }
+      return { studentName: named[i].studentName, chatFiles, codeFiles, status, reviewReason: review ?? undefined }
     })
 
     setMatches(matched)
@@ -211,6 +214,7 @@ export default function BatchImportPage() {
   }
 
   const readyCount = matches.filter(m => m.status === 'ready').length
+  const reviewCount = matches.filter(m => m.status === 'needs_review').length
   const importedCount = matches.filter(m => m.status === 'imported').length
 
   return (
@@ -362,9 +366,14 @@ export default function BatchImportPage() {
                       Matched submissions ready for import
                     </CardDescription>
                   </div>
-                  {readyCount > 0 && (
-                    <Badge variant="success">{readyCount} ready</Badge>
-                  )}
+                  <div className="flex flex-wrap justify-end gap-2">
+                    {reviewCount > 0 && (
+                      <Badge variant="caution">{reviewCount} to review</Badge>
+                    )}
+                    {readyCount > 0 && (
+                      <Badge variant="success">{readyCount} ready</Badge>
+                    )}
+                  </div>
                 </div>
               </CardHeader>
               <CardContent>
@@ -403,6 +412,12 @@ export default function BatchImportPage() {
                               Imported
                             </Badge>
                           )}
+                          {match.status === 'needs_review' && (
+                            <Badge variant="caution" className="text-xs">
+                              <AlertTriangle className="w-3 h-3 mr-1" />
+                              Needs review
+                            </Badge>
+                          )}
                           {match.status === 'missing_chat' && (
                             <Badge variant="destructive" className="text-xs">
                               <AlertTriangle className="w-3 h-3 mr-1" />
@@ -422,11 +437,19 @@ export default function BatchImportPage() {
                             </Badge>
                           )}
                         </div>
+                        {match.reviewReason && (
+                          <p className="mb-2 text-xs break-words">
+                            {match.reviewReason}. This row won&apos;t be imported. To settle it, put the
+                            paths of this student&apos;s chat and code in the CSV, like jane_smith/conversations.json.
+                          </p>
+                        )}
                         <div className="text-xs text-muted-foreground space-y-1">
                           <div className="flex items-center gap-1">
                             <FileJson className="w-3 h-3" />
                             {match.chatFiles.length > 0
                               ? match.chatFiles.map(f => f.path).join(', ')
+                              : match.status === 'needs_review'
+                              ? 'Chat file not settled'
                               : 'No chat file found'}
                           </div>
                           <div className="flex items-center gap-1">
