@@ -123,6 +123,56 @@ export function extractCodeDownloads(content: string): string[] {
   return Array.from(new Set(links.filter(link => CODE_FILE.test(link))))
 }
 
+/**
+ * What the assistant wrote into ChatGPT's canvas, as the text of a visible message.
+ *
+ * The student sees a canvas beside the chat, but an export stores it as a tool
+ * call (`canmore.create_textdoc`), which is otherwise hidden. Skipping it lost
+ * every line of a page the assistant wrote there. Null for any other message.
+ */
+function canvasContent(msg: ChatGPTMessage): string | null {
+  const call = msg.author.role === 'assistant' && msg.recipient?.match(/^canmore\.(create|update)_textdoc$/)
+  if (!call) return null
+
+  const raw = msg.content.text ?? (msg.content.parts ?? []).filter(part => typeof part === 'string').join('')
+  let data: { name?: unknown; type?: unknown; content?: unknown; updates?: unknown }
+  try {
+    data = JSON.parse(raw)
+  } catch {
+    return CANVAS_UNREADABLE
+  }
+
+  if (call[1] === 'create') {
+    if (typeof data?.content !== 'string') return CANVAS_UNREADABLE
+    const title = typeof data.name === 'string' && data.name ? `Canvas: ${data.name}` : 'Canvas'
+    const type = typeof data.type === 'string' ? data.type : ''
+    // A 'document' canvas is writing, such as a reflection, not code.
+    return `${title}\n\n${type.startsWith('code/') ? asCodeBlock(data.content, type.slice('code/'.length)) : data.content}`
+  }
+
+  // An edit gives a search pattern and its replacement. The replacement is what the
+  // assistant wrote; running patterns from an uploaded file isn't worth the risk.
+  const replacements = (Array.isArray(data?.updates) ? data.updates : [])
+    .map(update => (update as { replacement?: unknown } | null)?.replacement)
+    .filter((text): text is string => typeof text === 'string' && text.trim() !== '')
+  if (replacements.length === 0) return null
+  return `Canvas edit\n\n${replacements.map(text => (looksLikeCode(text) ? asCodeBlock(text, '') : text)).join('\n\n')}`
+}
+
+const CANVAS_UNREADABLE = "[The AI wrote something in a canvas here, but it couldn't be read]"
+
+/** Edits don't say whether their canvas is code. */
+function looksLikeCode(text: string): boolean {
+  return /<\/?[a-z][^>]*>|[{};]\s*$|=>/im.test(text)
+}
+
+/** Code holding its own fences would end a fenced block early, so it's tagged instead. */
+function asCodeBlock(code: string, language: string): string {
+  return code.includes('```')
+    ? `<CodeBlock language="${language.replace(/\W/g, '')}">\n${code}\n</CodeBlock>`
+    : `\`\`\`${language.replace(/\W/g, '')}\n${code}\n\`\`\``
+}
+
 /** Message kinds that are never part of the visible conversation. */
 function isHiddenMessage(msg: ChatGPTMessage): boolean {
   // Tool calls: image-generation prompts, code the assistant ran in its sandbox.
@@ -190,10 +240,13 @@ export function parseConversation(conversation: ChatGPTConversation): ParsedChat
     if (!node.message) continue
     const msg = node.message
     if (msg.author.role === 'system' || msg.author.role === 'tool') continue
-    if (isHiddenMessage(msg)) continue
+    const canvas = canvasContent(msg)
+    if (canvas === null && isHiddenMessage(msg)) continue
 
     let content = ''
-    if (msg.content.parts && msg.content.parts.length > 0) {
+    if (canvas !== null) {
+      content = canvas
+    } else if (msg.content.parts && msg.content.parts.length > 0) {
       // Joining an image object used to put "[object Object]" in the transcript.
       content = msg.content.parts.map(part => (typeof part === 'string' ? part : '[image]')).join('\n')
     } else if (msg.content.text) {

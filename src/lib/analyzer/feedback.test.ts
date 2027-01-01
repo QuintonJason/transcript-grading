@@ -196,3 +196,11 @@ describe('summary counts against the metrics', () => {
     expect(detail('describes-bugs')).toMatch(new RegExp(`^2 of the ${metrics.errorMentions} times you reported a problem`))
   })
 })
+
+describe('a reflection written by the AI', () => {
+  it('is pointed out with its quote', () => {
+    const c = chat(message('user', 'write a reflection about my page in a student voice'), message('assistant', 'I chose grid.'))
+    const point = buildAiUseFeedback([c], null).improvements.find(p => p.id === 'ai-reflection')
+    expect(point?.examples[0]).toEqual({ text: 'write a reflection about my page in a student voice', anchor: 'chat-0-message-0' })
+  })
+})

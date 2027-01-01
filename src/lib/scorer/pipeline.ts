@@ -24,7 +24,7 @@ import { applyIntentOverrides, type IntentOverrides } from '../analyzer/intent-o
  * AI-use summary is computed fresh on every view). score-snapshot.test.ts fails
  * if scores move without a bump.
  */
-export const TRANSCRIPT_SCORER_VERSION = '2026-10-17.2'
+export const TRANSCRIPT_SCORER_VERSION = '2027-01-01.1'
 
 export interface ScoredSubmission {
   metrics: ComputedMetrics

@@ -15,6 +15,7 @@ import {
   getCodeSummary,
   ownWords,
 } from './code-extractor'
+import { asksForReflection } from './intent'
 import { highlightChat, messageAnchor, type HighlightedMessage } from './highlighter'
 
 export interface FeedbackQuote {
@@ -36,6 +37,7 @@ export type ImprovementId =
   | 'hands-off-features'
   | 'mostly-ai-code'
   | 'takes-ai-files'
+  | 'ai-reflection'
   | 'bare-pastes'
   | 'terse-prompts'
   | 'no-review'
@@ -90,6 +92,11 @@ export const FINDINGS: Record<FindingId, FindingCopy> = {
     classLabel: 'Take whole files from the AI',
     tag: n => `${n} AI file${n === 1 ? '' : 's'}`,
     teachingTip: 'Ask for changes to be made by hand, with the AI explaining them.',
+  },
+  'ai-reflection': {
+    classLabel: 'Ask the AI to write their reflection',
+    tag: () => 'AI reflection',
+    teachingTip: 'Have students write a short reflection in class, or talk it through with you.',
   },
   'bare-pastes': {
     classLabel: 'Paste code without describing the problem',
@@ -256,6 +263,16 @@ export function buildAiUseFeedback(chats: ParsedChat[], finalCode: string | null
       title: 'Avoid taking whole files from the AI',
       detail: `The AI handed you ${downloads} code file${downloads === 1 ? '' : 's'} to download. Ask it to explain the changes instead, and make them yourself.`,
       examples: [],
+    })
+  }
+  // Off-topic messages count here: a request about the writing isn't about the code.
+  const reflections = messages.filter(m => asksForReflection(m.content))
+  if (reflections.length >= 1) {
+    improvements.push({
+      id: 'ai-reflection', count: reflections.length,
+      title: 'Write your reflection yourself',
+      detail: 'You asked the AI to write or change a reflection. Its purpose is to show your own thinking, so rough and honest is better than polished.',
+      examples: quote(reflections),
     })
   }
   if (barePastes.length >= 3) {
