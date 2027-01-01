@@ -16,6 +16,8 @@ Transcript helps educators assess how effectively students collaborate with AI t
 6. [Understanding the Rubric](#understanding-the-rubric)
 7. [Generating Reports](#generating-reports)
 8. [How Students Export ChatGPT Logs](#how-students-export-chatgpt-logs)
+9. [Student Data](#student-data)
+10. [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -33,7 +35,7 @@ After setup, enter your password to access the dashboard.
 
 ![Login Screen](docs/screenshots/01-login.png)
 
-> **Note:** Your data is stored locally on your computer. The password protects access to the application.
+> **Note:** Your data is stored locally on your computer. The password protects the app's pages, but it doesn't encrypt the files. Anyone who can use your computer account can open them, so lock your computer and don't put the `data` folder on a shared one.
 
 ---
 
@@ -64,7 +66,7 @@ The dashboard provides a quick overview of your grading workload:
 
 ### Step 1: Click "New Assignment"
 
-From the dashboard, click the purple **+ New Assignment** button.
+From the dashboard, click the **+ New Assignment** button.
 
 ### Step 2: Fill in Assignment Details
 
@@ -98,6 +100,8 @@ Click **Create Assignment** to save. You'll be redirected to the assignment deta
 
 ## Adding Student Submissions
 
+> **Check the chat file before you upload it.** The app saves every conversation in the file, including private ones, and there is no step to choose between them. If a student sends their full `conversations.json`, don't upload it. Ask for only the conversations about the assignment.
+
 ### Step 1: Navigate to Assignment
 
 From the dashboard or assignments list, click on an assignment to view its details.
@@ -115,7 +119,7 @@ Click the **+ Add Submission** button in the Submissions section.
 | Field | Description |
 |-------|-------------|
 | **Student Name** | Required. The student's name for identification |
-| **Chat Export** | Required. Upload the ChatGPT JSON export file |
+| **Chat Export** | Upload the JSON files with the conversations about this assignment. Not needed for **Code only** |
 | **Final Code** | Required. Paste the student's submitted code |
 
 ### Step 4: Fill in the Form
@@ -133,6 +137,27 @@ Click **Submit & Analyze** to process the submission. Transcript will:
 3. Calculate metrics (questions asked, iterations, etc.)
 4. Identify key moments (questions, errors, code reviews)
 5. Compare AI-generated code with final submission
+
+### Code-Only Submissions
+
+Choose **Code only** when there's no transcript. Instead of a suggested score, you'll see an **AI-likelihood** number based on comments, stock phrases and tidy formatting. If you set up the assignment's curriculum scope, you'll also see techniques you haven't taught yet.
+
+**Don't treat either as proof, or base a grade on them.** Tidy student work can get a high number. Use them only to decide whether to ask a student about their process. The handout tells students these checks exist, so share it before you use them.
+
+### Adding a Whole Class
+
+**Batch Import** takes a CSV with the columns `student_name`, `chat_file` and, if you need it, `code_file`:
+
+```csv
+student_name,chat_file,code_file
+Jane Smith,jane_chat.json,jane_smith
+Li Wei,li_wei/chat.json,li_wei/index.html
+```
+
+- Put everyone in the class in the CSV, and give each chat file a different name if you can.
+- `code_file` can be a file, folder or zip. Leave it blank to use the folder named after the student.
+- A row marked **Needs review** isn't imported, because the app can't tell whose file it is. To settle it, put the paths of that student's chat and code in the CSV.
+- Check the file names shown for each student before you import.
 
 ---
 
@@ -177,19 +202,25 @@ Quick statistics about the conversation:
 | Avg Prompt Length | Effort in prompts |
 | Iterations | Refinement attempts |
 
-#### 4. Scoring Panel (Bottom)
+#### 4. Scoring Panel
 
-Score each rubric dimension from 1-5:
+Score each rubric dimension from 0% to 100%, in steps of 5. The app combines them using your rubric weights and labels the total:
 
-| Score | Meaning |
-|-------|---------|
-| 1 | Poor - Little to no evidence |
-| 2 | Below Average - Minimal effort |
-| 3 | Average - Meets basic expectations |
-| 4 | Good - Above average collaboration |
-| 5 | Excellent - Exemplary AI collaboration |
+| Total | Label |
+|-------|-------|
+| 90-100% | Excellent |
+| 75-89% | Good |
+| 60-74% | Satisfactory |
+| 40-59% | Needs Improvement |
+| 0-39% | Poor |
 
-The system suggests scores based on metrics, but you can override them.
+**The sliders start at the app's suggestion, so decide your own scores before you look at it.** Read the transcript and code, write down a score for each dimension, then set the sliders. If your total is 10 or more points from the suggestion, the app asks you to write down why.
+
+The suggestion counts things like questions, message length and certain words. It doesn't judge understanding, so watch for these:
+
+- **Other languages:** it only recognizes English wording, so it can score the same work lower in another language. Grade those messages yourself.
+- **Students who needed little help:** never asking for a review scores 10% for Code Review, and having no errors scores 50% for Debugging.
+- **Students who use the right words:** asking for "feedback" and mentioning "errors" raises the score, even if the code was copied. Check Independence and the code comparison.
 
 ---
 
@@ -267,7 +298,7 @@ The system suggests scores based on metrics, but you can override them.
 
 ## Example: Good vs Poor AI Collaboration
 
-### 🟢 Example A: Strong Collaboration (Score: 4.5/5)
+### 🟢 Example A: Strong Collaboration (Score: 90%)
 
 **Student prompt:**
 > "I need to create a responsive card component for a product listing page. Before we write any code, can you explain the best approach for making cards that look good on both mobile and desktop?"
@@ -291,7 +322,7 @@ The system suggests scores based on metrics, but you can override them.
 
 ---
 
-### 🔴 Example B: Weak Collaboration (Score: 1.5/5)
+### 🔴 Example B: Weak Collaboration (Score: 30%)
 
 **Student prompt:**
 > "product card html css"
@@ -324,14 +355,14 @@ Here's how a real submission might be scored:
 
 | Dimension | Score | Evidence |
 |-----------|-------|----------|
-| Problem Articulation | 4/5 | Clear initial question about responsive design with context |
-| Iteration Quality | 5/5 | 8 follow-up messages, each building on CSS concepts learned |
-| Critical Evaluation | 4/5 | Asked "why" about BEM, questioned auto-fit vs auto-fill |
-| Code Review Engagement | 5/5 | Explicitly asked AI to review their modified hover effects |
-| Debugging Process | 3/5 | One CSS issue discussed, but didn't share DevTools findings initially |
-| Independence Shown | 4/5 | Added sale badge, custom color scheme, and JS cart functionality |
+| Problem Articulation | 80% | Clear initial question about responsive design with context |
+| Iteration Quality | 100% | 8 follow-up messages, each building on CSS concepts learned |
+| Critical Evaluation | 80% | Asked "why" about BEM, questioned auto-fit vs auto-fill |
+| Code Review Engagement | 100% | Explicitly asked AI to review their modified hover effects |
+| Debugging Process | 60% | One CSS issue discussed, but didn't share DevTools findings initially |
+| Independence Shown | 80% | Added sale badge, custom color scheme, and JS cart functionality |
 
-**Weighted Score: 4.2/5 (84%)**
+**Weighted Score: 86%**
 
 **Feedback Notes:**
 > "Excellent collaboration overall. Strong iteration and code review engagement. The questions about BEM and CSS Grid showed genuine curiosity. Could improve debugging by sharing browser DevTools output sooner. Great job adding the sale badge and interactive cart features!"
@@ -351,6 +382,8 @@ The report includes:
 - Score distribution chart
 - Individual student results table
 - Overall class performance
+
+> **Don't show or share this report with the class.** It lists students by name and score with your notes, and names students beside each habit.
 
 > **Tip:** Use your browser's print function (Cmd+P / Ctrl+P) to save as PDF.
 
@@ -381,6 +414,8 @@ a.click();
 
 This will download a `grades.csv` file you can open in Excel or Google Sheets.
 
+> **Grade everyone first.** Students marked Pending show the app's suggested score with a `~`, and that isn't a grade.
+
 > **Future Feature:** A built-in "Export CSV" button is planned for a future update.
 
 ---
@@ -389,35 +424,25 @@ This will download a `grades.csv` file you can open in Excel or Google Sheets.
 
 ### Student Handout
 
-📄 **A printable one-page handout for students is available:** [`STUDENT_HANDOUT.md`](STUDENT_HANDOUT.md)
+📄 **A printable handout for students is available:** [`STUDENT_HANDOUT.md`](STUDENT_HANDOUT.md)
+
+Fill in the four blanks at the top, and give it to students before they start the assignment. It makes promises on your behalf, so change anything you can't keep: another way to take part without ChatGPT, a talk before any conclusion about AI use, and a look at what was saved.
 
 This handout explains:
 - What AI collaboration means for their grade
+- What the app saves and checks, and what it can get wrong
+- How to submit only the conversations about the assignment
 - Good vs. poor prompt examples
-- Step-by-step export instructions
-- Tips for effective AI use
+- How to ask about or challenge a result
 
-### Detailed Instructions
+### What to Know About Exports
 
-#### Method 1: ChatGPT Data Export (Recommended)
+- **Exports take time.** ChatGPT can take up to 7 days to send one, and the download link stops working after 24 hours. Tell students well before the due date.
+- **An export is the student's whole history.** The handout shows how to copy out one conversation with VS Code. Offer help to students who find that hard.
+- **The app can't read share links or pasted text.** It needs a JSON file.
+- **School accounts may not allow exports.** In ChatGPT Edu, an administrator has to turn them on.
 
-1. Go to [chat.openai.com](https://chat.openai.com)
-2. Click your profile icon → **Settings**
-3. Click **Data controls**
-4. Click **Export data**
-5. Confirm your email
-6. Download the ZIP file when it arrives
-7. Extract and find `conversations.json`
-8. Submit this file to your instructor
-
-#### Method 2: Single Conversation Export
-
-1. Open the specific conversation in ChatGPT
-2. Click the share icon (top right)
-3. Select **Share link** or copy the conversation
-4. Provide the link or copied content to your instructor
-
-> **Note:** Method 1 provides richer data for analysis. Encourage students to use the full export.
+See OpenAI's [export instructions](https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data) if the steps in the handout no longer match.
 
 ---
 
@@ -425,17 +450,45 @@ This handout explains:
 
 ### For Educators
 
-1. **Set Clear Expectations** - Tell students their AI chat logs will be reviewed
+1. **Set Clear Expectations** - Give students the handout before they start, not when work is due
 2. **Adjust Rubric Weights** - Match weights to assignment learning objectives
 3. **Use Sample Submissions** - Review the sample files in `/docs/` to understand the format
-4. **Grade Consistently** - Use the suggested scores as a baseline, then adjust
+4. **Grade Consistently** - Score the work yourself before looking at the suggestion. In a larger class, re-check the first few at the end
 
 ### For Students
 
-1. **Export Early** - Export chat logs before starting a new conversation
+1. **Export Early** - An export can take up to 7 days
 2. **Use AI as a Tutor** - Ask "why" and "how", not just "what"
 3. **Iterate** - Refine your prompts based on AI responses
 4. **Make It Your Own** - Modify AI code to demonstrate understanding
+
+---
+
+## Student Data
+
+The app saves each student's name, conversations, code, grade and your notes in `data/transcript.db`, on your computer. Backup copies go to `data/backups`, or to the folder set as `TRANSCRIPT_BACKUP_DIR`.
+
+- **Ask your school what rules apply** to keeping, sharing and deleting student work, and whether you may keep backups in a cloud folder.
+- **To show a student what you saved,** open their submission. The printable grade record shows how the grade was decided.
+- **Keep it only as long as you need it,** and match the deletion date you gave students in the handout.
+
+### Deleting a Student's Work Completely
+
+Deleting a submission in the app isn't enough. The app makes a backup first, older backups still have the work, and the deleted text can stay hidden in the database file until you clear it.
+
+1. Delete the submission in the app, then stop the app.
+2. In the `transcript-grading` folder, clear the deleted text from the database:
+   ```bash
+   node -e "require('better-sqlite3')('data/transcript.db', { fileMustExist: true }).exec('VACUUM')"
+   ```
+3. Make a new backup without it:
+   ```bash
+   npm run db:backup
+   ```
+4. Start the app and check that everyone else's grades are right.
+5. Delete every backup older than the one from step 3. If your backup folder is synced, empty that service's trash too.
+
+> **Step 5 can't be undone.** Those backups are also your safety net for everyone else's grades, so don't skip step 4.
 
 ---
 
@@ -467,13 +520,25 @@ Ensure the uploaded file is a valid ChatGPT JSON export. The file should:
 - Contain conversation objects with `mapping` property
 - Include messages with `author.role` and `content.parts`
 
-### "Password incorrect"
+### "Invalid password"
 
-If you've forgotten your password, you can reset by deleting the database:
-```bash
-rm data/transcript.db
-```
-Then restart the server and set a new password.
+If you've forgotten your password, you can set a new one and keep all your grades.
+
+> **Don't delete `data/transcript.db`.** It holds every assignment, submission and grade.
+
+1. Stop the app by pressing Ctrl+C in its terminal.
+2. In the `transcript-grading` folder, back up the database:
+   ```bash
+   npm run db:backup
+   ```
+   Go on only if it says `Backed up the database to` and a file name.
+3. Remove the old password. This doesn't touch anything else:
+   ```bash
+   node -e "require('better-sqlite3')('data/transcript.db', { fileMustExist: true }).exec('DELETE FROM teachers')"
+   ```
+4. Start the app with `npm run dev`, open http://localhost:3200 and create a new password right away.
+
+Browsers that are already signed in stay signed in for up to 24 hours. To sign them all out, change `SESSION_SECRET` in `.env.local` before you restart.
 
 ---
 
