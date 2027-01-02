@@ -170,16 +170,17 @@ export default function SubmitPage() {
           {/* Submission Mode */}
           <Card className="border-0 shadow-lg mb-6">
             <CardHeader>
-              <CardTitle>Submission Type</CardTitle>
+              <CardTitle id="submission-type">Submission Type</CardTitle>
               <CardDescription>
                 Most assignments will have a chat transcript. Use code-only when the
                 assignment never required one, or a student hasn&apos;t produced one yet.
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="grid sm:grid-cols-2 gap-3">
+              <div role="group" aria-labelledby="submission-type" className="grid sm:grid-cols-2 gap-3">
                 <button
                   type="button"
+                  aria-pressed={submissionMode === 'chat'}
                   onClick={() => setSubmissionMode('chat')}
                   className={`text-left p-4 rounded-lg border-2 transition-colors ${
                     submissionMode === 'chat'
@@ -197,6 +198,7 @@ export default function SubmitPage() {
                 </button>
                 <button
                   type="button"
+                  aria-pressed={submissionMode === 'code_only'}
                   onClick={() => setSubmissionMode('code_only')}
                   className={`text-left p-4 rounded-lg border-2 transition-colors ${
                     submissionMode === 'code_only'

@@ -7,7 +7,10 @@ import { FilePicker } from '@/components/ui/file-picker'
 import { Badge } from '@/components/ui/badge'
 import { MessageSquarePlus, Upload, AlertCircle, CheckCircle, X, FileJson, Loader2 } from 'lucide-react'
 import { ConversationPicker } from '@/components/conversation-picker'
-import { needsPick, pickedContent, readChatUpload, type ChatUpload } from '@/lib/upload/conversations'
+import { UploadReport } from '@/components/upload-report'
+import { readChatFiles } from '@/lib/upload/chat-files'
+import { needsPick, pickedContent, type ChatUpload } from '@/lib/upload/conversations'
+import type { SkippedFile } from '@/lib/upload/project-bundle'
 import { formatDateTime } from '@/lib/utils'
 import type { Submission } from '@/lib/db/schema'
 
@@ -30,6 +33,7 @@ export function TranscriptRequestPanel({
   const [marking, setMarking] = useState(false)
   const [uploading, setUploading] = useState(false)
   const [files, setFiles] = useState<ChatUpload[]>([])
+  const [badFiles, setBadFiles] = useState<SkippedFile[]>([])
   const [error, setError] = useState('')
 
   const handleMarkRequested = async () => {
@@ -51,19 +55,16 @@ export function TranscriptRequestPanel({
   }
 
   const handleUpload = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const list = e.target.files
-    if (!list) return
-    for (const file of Array.from(list)) {
-      try {
-        const content = await file.text()
-        JSON.parse(content)
-        const upload = readChatUpload(file.name, content)
-        setFiles(prev => [...prev, upload])
-      } catch {
-        setError(`Invalid JSON file: ${file.name}`)
-      }
-    }
+    const list = Array.from(e.target.files ?? [])
+    // Reset the input, so the same file can be chosen again once it's fixed.
     e.target.value = ''
+    if (list.length === 0) return
+
+    setError('')
+    setBadFiles([])
+    const { uploads, failed } = await readChatFiles(list)
+    setFiles(prev => [...prev, ...uploads])
+    setBadFiles(failed)
   }, [])
 
   const mustPick = files.some(needsPick)
@@ -76,12 +77,21 @@ export function TranscriptRequestPanel({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ chatExports: files.map(pickedContent) }),
+      }).catch(() => {
+        throw new Error("Couldn't reach the app, so nothing was saved. Check that it's running, then try again.")
       })
-      const body = await res.json()
-      if (!res.ok) throw new Error(body.error || 'Failed to add transcript')
-      onUpdated(body)
+
+      // An expired session redirects to the login page.
+      if (res.redirected) {
+        throw new Error("You're signed out, so nothing was saved. Sign in from another tab, then try again here.")
+      }
+      if (!res.ok) {
+        const data = await res.json().catch(() => null)
+        throw new Error(data?.error || "The transcript couldn't be saved. Try again.")
+      }
+      onUpdated(await res.json())
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to add transcript')
+      setError(err instanceof Error ? err.message : "The transcript couldn't be saved. Try again.")
     } finally {
       setUploading(false)
     }
@@ -169,17 +179,22 @@ export function TranscriptRequestPanel({
           </div>
         )}
 
-        <FilePicker
-          accept=".json,application/json"
-          multiple
-          className="block rounded-lg"
-          onChange={handleUpload}
-        >
-          <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-4 text-center hover:border-primary hover:bg-accent/50 transition-colors cursor-pointer">
-            <FileJson className="w-5 h-5 mx-auto mb-1 text-muted-foreground" />
-            <p className="text-xs font-medium">Upload chat export (JSON)</p>
+        <div>
+          <FilePicker
+            accept=".json,application/json"
+            multiple
+            className="block rounded-lg"
+            onChange={handleUpload}
+          >
+            <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-4 text-center hover:border-primary hover:bg-accent/50 transition-colors cursor-pointer">
+              <FileJson className="w-5 h-5 mx-auto mb-1 text-muted-foreground" />
+              <p className="text-xs font-medium">Upload chat export (JSON)</p>
+            </div>
+          </FilePicker>
+          <div role="alert">
+            <UploadReport skipped={badFiles} />
           </div>
-        </FilePicker>
+        </div>
 
         {files.length > 0 && (
           <Button
@@ -202,7 +217,7 @@ export function TranscriptRequestPanel({
           <p className="text-xs text-muted-foreground">Choose which conversations to save first.</p>
         )}
 
-        {error && <p className="text-xs text-destructive">{error}</p>}
+        {error && <p role="alert" className="text-xs text-destructive">{error}</p>}
       </CardContent>
     </Card>
   )
