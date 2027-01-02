@@ -18,7 +18,12 @@ export function UploadReport({ skipped }: { skipped: SkippedFile[] }) {
             <AlertTriangle className="h-4 w-4 shrink-0" />
             Couldn&apos;t use {count(failed.length, 'file')}
           </p>
-          <ul className="mt-2 max-h-48 space-y-2 overflow-y-auto text-xs">
+          {/* Long lists scroll, so Tab has to reach this one. */}
+          <ul
+            tabIndex={0}
+            aria-label="Files that couldn't be used"
+            className="mt-2 max-h-48 space-y-2 overflow-y-auto rounded-sm text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
             {failed.map(({ path, reason }) => (
               <li key={path} className="[overflow-wrap:anywhere]">
                 <span className="font-medium">{path}</span>
